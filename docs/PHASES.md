@@ -46,3 +46,12 @@ The overview passed automated layout checks. Three visual warnings reflect the s
 ## Before publication
 
 Check the intended hosting project and domain. The report is static. Its npm audit still lists five findings in the Astro and SVG tooling chain (two high, three moderate). The suggested forced downgrade changes the framework major version. Recheck upstream fixes before publication and keep the development server local.
+
+## Phase 4 · GitHub release
+
+The release keeps the reviewed six-model snapshot and existing scoring. Use the Gateia homepage domain for canonical URLs. Publish the individual commits to main and leave hosting and DNS settings alone.
+
+- [ ] **4.1** Set the browser theme and provide square browser and home screen icons.
+- [ ] **4.2** Add unique search descriptions, canonical URLs, crawl discovery and structured data.
+- [ ] **4.3** Add a branded link preview and social metadata.
+- [ ] **4.4** Verify production pages, metadata, mobile navigation, data integrity and downloads.
