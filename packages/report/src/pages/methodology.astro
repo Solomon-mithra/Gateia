@@ -1,11 +1,11 @@
 ---
 import Layout from '../components/Layout.astro';
 import Intro from '../components/Intro.astro';
-import { benchmarks, tasks, tracks } from '../report';
+import { benchmarks } from '../report';
 import { ArrowRight } from '@lucide/astro';
 ---
 <Layout title="Engineering benchmark methodology"
-  description="Learn how Gateia tests local AI models on 60 tasks, with fixed token limits, automated checks, scored design memos and a separate code review rubric.">
+  description="Learn how Gateia tests local AI models on 60 tasks, without per-task generation limits, automated checks, scored design memos and a separate code review rubric.">
   <Intro title="Methodology"><p>One laptop, 60 prompts and one attempt per prompt. Each benchmark measures a different part of engineering work.</p></Intro>
   <div class="wrap article">
     <section>
@@ -13,14 +13,8 @@ import { ArrowRight } from '@lucide/astro';
       <div>
         <p>We ran one quantized model at a time on Windows 11 with an NVIDIA GeForce RTX 3050 Laptop GPU (6,144 MiB) and 15.7 GiB of system memory. Ollama 0.40.26 served the models. Docker on Ubuntu under WSL 2 ran the checks.</p>
         <p>Every request used a 4,096-token context, temperature zero and seed 731. We requested thinking off. Models had no tools, test feedback or retries. All tasks use synthetic data or disposable repositories.</p>
-        <p>A short answer can still hit the token cap if the model spends tokens internally. Blank and truncated responses stay in the denominator.</p>
+        <p>Version 2 requests uncapped generation for each answer. The 4,096-token context determines how much text the model can consider at once. It does not set a per-task output budget. Blank and unfinished answers stay in the denominator.</p>
       </div>
-    </section>
-    <section>
-      <h2>Generation limits</h2>
-      <div>{Object.entries(tracks).map(([key,label])=>
-        <p class="scoreLine">{label}<strong>{tasks.find(t=>t.track===key)?.cap.toLocaleString('en-US')} tokens</strong></p>
-      )}</div>
     </section>
     {benchmarks.map(b=><section id={b.id}>
       <h2>{b.name}</h2>
@@ -40,7 +34,7 @@ import { ArrowRight } from '@lucide/astro';
     <section>
       <h2>Reading the results</h2>
       <div>
-        <p>Execution and decisions use automated checks. The LLM judge that wrote the suite also graded design and code review. It saw some model identities and interim results. Another judge could score these differently.</p>
+        <p>Execution and decisions use automated checks. A separate GPT-6.3 Astra session with high reasoning effort grades anonymized design and repair answers. It receives the prompts, criteria and repair test evidence without model labels, speed or prior scores. Another judge could score these differently.</p>
         <p>Speed is the median generation rate across requests. Peak VRAM is the largest observed GPU memory reading during or just after a request. Sampling roughly every half second can miss short spikes and includes other programs. Even a model fully loaded on the GPU can use system RAM.</p>
         <p>Speed and memory do not affect quality scores. We keep pilot runs and longer-budget retries outside the main comparison. Treat small differences cautiously. These results describe specific model packages and settings.</p>
         <a class="more" href="/results.json" download>Download the full evidence (JSON) <ArrowRight size={17}/></a>

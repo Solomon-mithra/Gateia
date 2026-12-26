@@ -37,7 +37,7 @@ const passed = tasks.filter(t=>execution.tracks.some(track=>track===t.track) && 
     </section>
     <section><h2>Run details</h2>
       <div>
-        <p>{60-m.blanks} of 60 prompts received a final answer. The model hit its generation cap {m.capped} {m.capped===1?'time':'times'}.</p>
+        <p>{60-m.blanks} of 60 prompts received a final answer. We set no per-task output limit. {m.capped > 0 && `The runtime reported ${m.capped} length stops.`}</p>
         <p>Median generation speed was {m.speed.toFixed(2)} tokens per second. The highest device reading was {m.peak.toLocaleString('en-US')} MiB {m.sampled?'across periodic and post-request samples':'in post-request samples'}.</p>
         <p>{m.fullGpu?'Ollama reported full GPU placement on every request.':'Some requests did not confirm full GPU placement.'} Host buffers can still use system memory.</p>
         <p>Run started {new Date(m.started).toUTCString()}.</p>

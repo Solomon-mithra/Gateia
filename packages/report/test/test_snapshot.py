@@ -13,6 +13,18 @@ from scripts.snapshot import OUTPUT, collect, merge, update
 class SnapshotTests(unittest.TestCase):
     def setUp(self):
         self.current = json.loads(OUTPUT.read_text(encoding='utf8'))
+        # The live leaderboard can be empty between protocol versions.
+        if not self.current['models']:
+            answers = {}
+            for task in self.current['tasks']:
+                mark = None
+                if task['track'] in ('design', 'repair'):
+                    mark = dict(score=0, criteria=dict.fromkeys('abcd', 0), risk=False, note='Blank')
+                answers[task['id']] = dict(answer='', tokens=1, tps=1, seconds=1, reason='stop',
+                                           passed=None if task['track']=='design' else False, mark=mark)
+            self.current['models'].append(dict(id='fixture',tag='test:4b',digest='0'*64,
+                started='2025-01-01T00:00:00+00:00',answers=answers,execution=0,decisions=0,
+                design=0,review=0,blanks=60,speed=1,capped=0,peak=10,sampled=True,fullGpu=True))
         self.model = self.current['models'][0]
 
     def incoming(self, **changes):
@@ -64,7 +76,7 @@ class SnapshotTests(unittest.TestCase):
                 'max_sample_mib': m['peak'],
                 'full_gpu': m['fullGpu'],
             }
-            save('trial.json', {'smoke': False, 'tag': m['tag']})
+            save('trial.json', {'protocol':'uncapped-v2', 'smoke': False, 'tag': m['tag']})
             save('cleanup.json', {'removed': True})
             marks = []
             with (folder / 'scores.csv').open('w', newline='', encoding='utf8') as f:

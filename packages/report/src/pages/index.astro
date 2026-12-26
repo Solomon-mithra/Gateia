@@ -16,11 +16,17 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
       <h1><span>Small model benchmarks</span></h1>
       <p>We put small AI models through 60 engineering tasks on one laptop, from fixing bugs to designing systems.</p>
       <div class="facts">
-        <span><Cpu/>RTX 3050 6 GB</span><span><Layers/>{models.length} models</span>
+        <span><Cpu/>RTX 3050 6 GB</span><span><Layers/>{models.length ? models.length + (models.length === 1 ? ' model' : ' models') : 'Testing in progress'}</span>
       </div>
     </div>
   </section>
   <div class="wrap report">
+    {!models.length && <section class="reading" id="models">
+      <h2>New evaluations in progress</h2>
+      <div><p>We’re rerunning all 60 tasks without per-task generation limits. Results appear here after automated checks and blind review.</p>
+      <a class="more" href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
+    </section>}
+    <div hidden={!models.length}>
     <div class="tools">
       <h2>Benchmark results</h2>
       <div class="controls" data-ui>
@@ -71,10 +77,11 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
     <section class="reading">
       <h2>What the scores miss</h2>
       <div>
-        <p>Qwen3.5 4B passed four of five checks on a SQL task. One extra join listed some accounts twice, so the whole task scored zero. Bonsai 2 9B passed all five checks on the same prompt.</p>
+        <p>A SQL answer can pass four of five checks and still score zero. For example, an extra join can list an unbilled account twice. Open the answers to see where a query succeeded or failed.</p>
         <a class="more" href="/benchmarks/execution/#unbilled">Compare the SQL answers <ArrowRight size={16}/></a>
       </div>
     </section>
+    </div>
   </div>
 </Layout>
 <script>

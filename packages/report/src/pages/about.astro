@@ -10,12 +10,12 @@ import { models, runDate } from '../report';
   <div class="wrap article">
     <section><h2>Why 6 GB?</h2>
       <div><p>A laptop GPU has to hold model weights, context and working buffers at the same time. We picked a 6 GB RTX 3050 to see what fits and how much useful work each model can deliver within those limits.</p>
-      <p>The {runDate} snapshot covers {models.length} model packages and {models.length*60} attempts. Each model faces the same tasks, from resolving a Git conflict to planning recovery after a database failure.</p>
+      <p>{models.length ? `The ${runDate} snapshot covers ${models.length * 60} attempts.` : 'Fresh evaluations are in progress.'} Each model faces the same tasks, from resolving a Git conflict to planning recovery after a database failure.</p>
       <a class="more" href="/#models">Compare models <ArrowRight size={17}/></a></div>
     </section>
     <section><h2>Why separate scores?</h2>
-      <div><p>Recognizing the right decision and writing a correct fix are different skills. Nemotron 3.5 Bolt E2B chose the right option in 20 of 26 scenarios. Its tenant export fix still missed a check that kept one organization’s data separate from another’s.</p>
-      <p>Qwen3.5 4B passed all 23 checks for that repair. You can open the same prompt and read each answer before deciding which model you would trust for a task.</p>
+      <div><p>Recognizing the right decision and writing a correct fix are different skills. For example, a tenant export fix must check both the organization and the allowed record IDs.</p>
+      <p>You can open the same prompt and read each answer before deciding which model you would trust for a task.</p>
       <a class="more" href="/benchmarks/execution/#tenant_export">Compare the export fixes <ArrowRight size={17}/></a></div>
     </section>
     <section><h2>Using the report</h2>

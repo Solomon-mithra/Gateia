@@ -6,7 +6,7 @@ export function GET() {
     ...models.flatMap(m => tasks.map(t => {
       const a = m.answers[t.id];
       return [m.name,m.tag,t.id,t.track,t.domain,a.passed,a.matched,a.fixtures,a.regression,a.choice,a.correct,
-        a.mark?.score,a.mark?.risk,!a.answer.trim(),a.tokens,t.cap,a.reason,a.seconds,a.tps];
+        a.mark?.score,a.mark?.risk,!a.answer.trim(),a.tokens,t.cap === -1 ? 'uncapped' : t.cap,a.reason,a.seconds,a.tps];
     })),
   ];
   const csv = rows.map(row => row.map(v => '"' + String(v ?? '').replaceAll('"','""') + '"').join(',')).join('\r\n');

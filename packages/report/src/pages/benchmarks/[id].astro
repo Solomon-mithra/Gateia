@@ -35,9 +35,9 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
       {cases.map(t=>
         <details id={t.id} class="task" data-category={b.id==='execution'?t.track:t.domain}>
           <summary>
-            <span>{taskName(t.id)}<small>{t.domain || tracks[t.track]} · {t.cap.toLocaleString('en-US')} token limit</small></span>
+            <span>{taskName(t.id)}<small>{t.domain || tracks[t.track]}</small></span>
             <span class="outcome" data-total>
-              {b.id==='design' ? ranked.filter(m=>m.answers[t.id].mark).length+' graded' : ranked.filter(m=>m.answers[t.id].passed).length+'/'+models.length+' passed'}
+              {!ranked.length ? 'Awaiting results' : b.id==='design' ? ranked.filter(m=>m.answers[t.id].mark).length+' graded' : ranked.filter(m=>m.answers[t.id].passed).length+'/'+models.length+' passed'}
             </span>
             {ranked.map(m=>{
               const a=m.answers[t.id];
@@ -59,7 +59,7 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
               {a.correct && <p>Selected {a.choice ?? 'no option'} · Correct answer {a.correct}</p>}
               {a.detail && <p>{a.detail}</p>}
               <pre>{a.answer.trim() ? a.answer : 'No final answer returned.'}</pre>
-              <small>{a.tokens} generated tokens · {a.seconds.toFixed(2)} s · {a.tps.toFixed(2)} tok/s{a.reason==='length'?' · Generation limit reached':''}</small>
+              <small>{a.tokens} generated tokens · {a.seconds.toFixed(2)} s · {a.tps.toFixed(2)} tok/s{a.reason==='length'?' · Runtime reported a length stop':''}</small>
               {t.track==='repair' && <p>Regression test {a.regression?'verified':'unverified'}</p>}
               {a.mark && <div class="assessment">
                 <strong>{t.track==='repair'?'Code review':'Design'} · {a.mark.score}/4{a.mark.risk?' · Risk flagged':''}</strong>

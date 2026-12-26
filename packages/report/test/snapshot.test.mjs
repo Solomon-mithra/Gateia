@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 const { models, tasks } = JSON.parse(readFileSync(new URL('../src/snapshot.json', import.meta.url)));
 
 test('all models answer the same suite, with reviews nested under repairs', () => {
-  assert.ok(models.length);
+  assert.equal(tasks.length, 60);
+  assert.ok(tasks.every(t => t.cap === -1));
   assert.equal(new Set(models.map(m => m.id)).size, models.length);
   assert.equal(new Set(models.map(m => m.tag.toLowerCase())).size, models.length);
   assert.ok(models.every(m => m.id !== 'candidate' && /^[a-z0-9_-]+$/.test(m.id)));

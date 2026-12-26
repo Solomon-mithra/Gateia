@@ -28,6 +28,7 @@ def collect(results=RESULTS):
     reports = load('comparison.json')
     if 'candidate' in summaries:
         trial = load('trial.json')
+        check(trial.get('protocol') == 'uncapped-v2', 'Expected uncapped v2 trial')
         check(not trial['smoke'] and load('cleanup.json')['removed'], 'Unfinished trial or smoke test')
         check(reports['candidate']['model_tag'] == trial['tag'], 'Trial tag mismatch')
     assessments = load('assessments.json')
@@ -54,6 +55,7 @@ def collect(results=RESULTS):
                 env['before']['total_mib'] == 6144
                 and env['ollama'] == '0.40.26'
                 and raw['options']['num_ctx'] == 4096
+                and raw['options']['num_predict'] == -1
                 and raw['options']['temperature'] == 0
                 and raw['think'] is False
                 and raw['options']['seed'] == 731,
