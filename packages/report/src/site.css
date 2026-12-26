@@ -65,7 +65,7 @@ h3 {font-size:23px}
 .switch [aria-pressed=true] {background:var(--paper);color:var(--blue);outline:1px solid var(--line)}
 .switch button:hover { color:var(--blue) }
 .filters summary { padding:9px 13px; gap:10px; border:1px solid var(--line); border-radius:8px } /* taste-skill-ignore: interactive controls and data table */
-.filters>div {right:0;width:max-content;max-width:calc(100vw - 40px)}
+.filters>div {right:0;width:max-content;max-width:calc(100vw - 40px);max-height:55vh;overflow:auto;overflow-wrap:anywhere}
 input {accent-color:var(--blue);width:17px;height:17px;margin:0}
 .filters button {color:var(--blue);width:100%}
 .charts {display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:13px;overflow:hidden} /* taste-skill-ignore: shared chart enclosure */
@@ -240,7 +240,7 @@ figcaption a {text-decoration:underline}
 .modelLink:hover,.modelLink[aria-current=true] {background:var(--wash);color:var(--blue)}
 .evidence .more {margin:20px 12px}
 select {border:2px solid var(--line);padding:9px 12px;background:var(--paper);border-radius:6px;font-size:14px;max-width:100%}
-#context {font-size:15px;color:var(--dusk);margin-bottom:15px}
+#context {font-size:15px;color:var(--dusk);margin-bottom:15px;overflow-wrap:anywhere}
 .task {border-top:2px solid var(--wash);scroll-margin:20px}
 .task summary {padding-block:16px;font-weight:550}
 .task summary small {display:block;margin-top:4px}

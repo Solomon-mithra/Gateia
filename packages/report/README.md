@@ -44,20 +44,30 @@ REPORT_URL=https://gateia.co/ npm run test:browser -w @gateia/report
 
 ## Refresh the evidence
 
-Use Python 3 and a complete copy of the benchmark's graded results. The importer reads the sibling `engineer-bench/results` directory by default. Supply an absolute path after `--` to read a different cohort.
+The Mac benchmark controller calls `packages/report/scripts/publish.py` automatically at the end of `python3 evaluate.py finish ID`. It waits until Windows and the Mac agree on the results. Only run this workflow with public benchmark evidence. The website publishes prompts, responses, assessment notes and model tags. Local paths, environment logs, private caches and weights stay out of the snapshot.
+
+The publisher fetches `origin/main`, merges the evidence in a temporary Git worktree, runs the report tests and production build, then pushes only the snapshot change to `main`. It checks the live dataset and model pages for up to five minutes. The Mac needs Python 3.11+, Node 24, npm and Git push access. Vercel uses the existing Git integration.
+
+Each package tag has one public row and a stable URL. A newer run of that tag updates its row. The full history stays in the benchmark ledger. New tags get labels automatically. Add optional display names and icons in `src/report.ts`.
+
+Retry a failed publication with the same finish command. If the hosts already agree, the publish step alone can be retried from the repository root. An identical import checks production without creating another commit.
+
+```sh
+python3 -B packages/report/scripts/publish.py ../engineer-bench/runs/ID
+```
+
+For a local preview, the importer reads the sibling `engineer-bench/results` directory by default. Supply an absolute path after `--` to read a different cohort or single trial.
 
 ```sh
 npm run snapshot -w @gateia/report
 git diff --stat -- packages/report/src/snapshot.json
 ```
 
-The import **replaces the snapshot**. Use the full cohort for this comparison. Keep previous models in that directory when adding a model. Review the diff before committing. Update names and provider marks in `src/report.ts` and recheck the worked SQL and export examples if the cohort changes.
-
 - The importer reads `summary.json`, `scores.csv`, raw answers, individual grades, `assessments.json` and `comparison.json`. It checks task identity, protocol, aggregate counts and judgment fingerprints. It never runs submitted code.
-- Completed runs contain 23 execution tasks, 26 decisions and 11 design memos. The review score reuses the four security repairs. Pending judgments have no score. Diagnostics, partial runs and pilots stay out.
+- Completed runs contain 23 execution tasks, 26 decisions and 11 design memos. The review score reuses the four security repairs. All 15 judgments must be complete. Diagnostics, partial runs and pilots stay out.
 - Each build emits `gateia.csv` with one row per attempt and `results.json` with all prompts, responses, assessments, model tags and manifest digests. The site exposes those contents to every reader. Review the dataset before publishing.
 - Model and benchmark pages are generated from the snapshot at build time. A subsequent model run cannot silently change a published build.
 
 ## Visual sources
 
-The overview and About use [Satellite dishes in snowy mountain landscape by Mickey O'neil](https://unsplash.com/photos/6vKyAlLcpsY) under the [Unsplash License](https://unsplash.com/license). About carries the photo credit. Provider icons identify [NVIDIA](https://www.nvidia.com/), [PrismML](https://prismml.com/), [Liquid AI](https://www.liquid.ai/) and [Qwen](https://qwen.ai/), including Qwen-based derivatives. Trademarks belong to their owners. Bricolage Grotesque and Geist are served locally through Fontsource. Interface icons come from Lucide.
+The overview and About use [Satellite dishes in snowy mountain landscape by Mickey O'neil](https://unsplash.com/photos/6vKyAlLcpsY) under the [Unsplash License](https://unsplash.com/license). About carries the photo credit. Provider icons identify [NVIDIA](https://www.nvidia.com/), [PrismML](https://prismml.com/), [Liquid AI](https://www.liquid.ai/), [inclusionAI](https://huggingface.co/inclusionAI) and [Qwen](https://qwen.ai/), including Qwen-based derivatives. Trademarks belong to their owners. Bricolage Grotesque and Geist are served locally through Fontsource. Interface icons come from Lucide.

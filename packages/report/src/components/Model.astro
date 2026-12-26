@@ -5,5 +5,5 @@ const { model, version=false } = Astro.props;
 ---
 <span class="model">
   {model.logo && <img src={'/providers/'+model.logo} width="21" height="21" alt=""/>}
-  <span>{model.name}{version && <small>{model.tag.split(/[:-]/).at(-1)?.toUpperCase()} · {model.provider}</small>}</span>
+  <span>{model.name}{version && model.provider && <small>{model.tag.split(/[:-]/).at(-1)?.toUpperCase()} · {model.provider}</small>}</span>
 </span>

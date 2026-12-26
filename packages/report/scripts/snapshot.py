@@ -1,19 +1,18 @@
-"""Freeze a complete, graded laptop cohort without executing any model output."""
+"""Merge fully graded laptop results without executing any model output."""
+
+import argparse
 import csv
 import hashlib
 import json
+import re
 import statistics
-import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parents[2] / 'engineer-bench/results'
-TRACKS = dict(code=8, repair=4, sql=7, git=4, decision=26, design=11)
-
-
-def load(path):
-    return json.loads((RESULTS / path).read_text(encoding='utf8'))
+RESULTS = ROOT.parents[2] / 'engineer-bench/results'
+OUTPUT = ROOT / 'src/snapshot.json'
+TRACKS = {'code': 8, 'repair': 4, 'sql': 7, 'git': 4, 'decision': 26, 'design': 11}
 
 
 def check(valid, message):
@@ -21,16 +20,24 @@ def check(valid, message):
         raise ValueError(message)
 
 
-def collect():
+def collect(results=RESULTS):
+    def load(path):
+        return json.loads((results / path).read_text(encoding='utf8'))
+
     summaries = load('summary.json')
     reports = load('comparison.json')
-    marks = {(a['model'], a['task']): a for a in load('assessments.json')}
-    with (RESULTS / 'scores.csv').open(encoding='utf8', newline='') as f:
+    if 'candidate' in summaries:
+        trial = load('trial.json')
+        check(not trial['smoke'] and load('cleanup.json')['removed'], 'Unfinished trial or smoke test')
+        check(reports['candidate']['model_tag'] == trial['tag'], 'Trial tag mismatch')
+    assessments = load('assessments.json')
+    marks = {(a['model'], a['task']): a for a in assessments}
+    check(len(marks) == len(assessments) == 15 * len(summaries), 'Expected 15 judgments per model')
+    with (results / 'scores.csv').open(encoding='utf8', newline='') as f:
         rows = list(csv.DictReader(f))
     tasks, models = {}, []
     for model, summary in summaries.items():
-        if not summary['complete']:
-            continue
+        check(summary['complete'], model + ' incomplete')
         check(model.isidentifier(), 'Invalid model ID')
         batch = [r for r in rows if r['model'] == model]
         check(Counter(r['track'] for r in batch) == TRACKS, model + ' incomplete suite')
@@ -43,60 +50,137 @@ def collect():
             env = raw['env']
             check(raw['id'] == key and raw['track'] == track, key)
             check(str(grade['passed']) == (row['passed'] or 'None'), key + ' grade mismatch')
-            check(env['before']['total_mib'] == 6144 and env['ollama'] == '0.40.26'
-                  and raw['options']['num_ctx'] == 4096 and raw['options']['temperature'] == 0
-                  and raw['think'] is False and raw['options']['seed'] == 731, 'Different protocol')
-            task = dict(id=key, track=track, domain=row['domain'], prompt=raw['prompt'],
-                        cap=raw['options']['num_predict'])
+            check(
+                env['before']['total_mib'] == 6144
+                and env['ollama'] == '0.40.26'
+                and raw['options']['num_ctx'] == 4096
+                and raw['options']['temperature'] == 0
+                and raw['think'] is False
+                and raw['options']['seed'] == 731,
+                'Different protocol',
+            )
+            task = {
+                'id': key,
+                'track': track,
+                'domain': row['domain'],
+                'prompt': raw['prompt'],
+                'cap': raw['options']['num_predict'],
+            }
             check(tasks.setdefault(key, task) == task, key + ' changed between models')
             times.append(raw['time'])
             speeds.append(raw['tps'])
             digests.add((env['model'], env['digest']))
             mark = marks.get((model, key))
+            check(bool(mark) == (track in ('design', 'repair')), key + ' invalid judgment coverage')
             if mark:
                 fingerprint = json.dumps([key, model, raw['answer']], sort_keys=True).encode()
-                check(hashlib.sha256(fingerprint).hexdigest()[:10] == mark['alias']
-                      and len(mark['criteria']) == 4 and sum(mark['criteria'].values()) == mark['score'],
-                      key + ' stale assessment')
+                check(
+                    hashlib.sha256(fingerprint).hexdigest()[:10] == mark['alias']
+                    and len(mark['criteria']) == 4
+                    and set(mark['criteria'].values()) <= {0, 0.5, 1}
+                    and sum(mark['criteria'].values()) == mark['score'],
+                    key + ' stale assessment',
+                )
                 mark = {k: mark[k] for k in ('score', 'criteria', 'risk', 'note')}
-            answers[key] = dict(answer=raw['answer'], **{k: raw[k] for k in
-                                ('tokens', 'tps', 'seconds', 'reason')}, mark=mark,
-                                **{k: grade[k] for k in ('passed', 'matched', 'fixtures', 'choice',
-                                'correct', 'regression', 'detail') if k in grade})
+            answers[key] = dict(
+                answer=raw['answer'],
+                **{k: raw[k] for k in ('tokens', 'tps', 'seconds', 'reason')},
+                mark=mark,
+                **{
+                    k: grade[k]
+                    for k in (
+                        'passed',
+                        'matched',
+                        'fixtures',
+                        'choice',
+                        'correct',
+                        'regression',
+                        'detail',
+                    )
+                    if k in grade
+                },
+            )
         check(len(tasks) == 60 and len(digests) == 1, model + ' incompatible results')
         tag, digest = digests.pop()
+        check(re.fullmatch(r'[a-f0-9]{64}', digest), model + ' invalid manifest')
         check(round(statistics.median(speeds), 2) == summary['median_tps'], model + ' speed')
         for track, n in TRACKS.items():
             if track != 'design':
                 hits = sum(a['passed'] for k, a in answers.items() if tasks[k]['track'] == track)
                 check(summary[track] == [hits, n], model + ' ' + track)
-        report = reports.get(model, {})
-        if report:
-            check(report['model_tag'] == tag and all(report[k] == v for k, v in summary.items()),
-                  model + ' inconsistent comparison')
+        report = reports[model]
+        check(
+            report['model_tag'] == tag and all(report[k] == v for k, v in summary.items()),
+            model + ' inconsistent comparison',
+        )
         judged = {}
         for track in ('design', 'repair'):
-            scores = [a['mark']['score'] for k, a in answers.items()
-                      if tasks[k]['track'] == track and a['mark']]
-            judged[track] = sum(scores) if len(scores) == TRACKS[track] else None
-            if track in report.get('judge', {}):
-                check(report['judge'][track] == judged[track], model + ' judge mismatch')
-        models.append(dict(id=model, tag=tag, digest=digest, started=min(times),
-                           execution=sum(summary[t][0] for t in ('code', 'repair', 'sql', 'git')),
-                           decisions=summary['decision'][0], design=judged['design'], review=judged['repair'],
-                           blanks=sum(not a['answer'].strip() for a in answers.values()),
-                           speed=summary['median_tps'], capped=summary['truncated'],
-                           peak=report.get('max_observed_mib', summary['max_sample_mib']),
-                           sampled=bool(report.get('sample_count')), fullGpu=summary['full_gpu'],
-                           answers=answers))
+            judged[track] = sum(
+                a['mark']['score'] for k, a in answers.items() if tasks[k]['track'] == track
+            )
+            check(report['judge'][track] == judged[track], model + ' judge mismatch')
+        models.append(
+            {
+                'id': model,
+                'tag': tag,
+                'digest': digest,
+                'started': min(times),
+                'execution': sum(summary[t][0] for t in ('code', 'repair', 'sql', 'git')),
+                'decisions': summary['decision'][0],
+                'design': judged['design'],
+                'review': judged['repair'],
+                'blanks': sum(not a['answer'].strip() for a in answers.values()),
+                'speed': summary['median_tps'],
+                'capped': summary['truncated'],
+                'peak': report.get('max_observed_mib', summary['max_sample_mib']),
+                'sampled': bool(report.get('sample_count')),
+                'fullGpu': summary['full_gpu'],
+                'answers': answers,
+            }
+        )
     check(models and set(reports) <= {m['id'] for m in models}, 'Missing completed model')
-    return dict(tasks=list(tasks.values()), models=models)
+    return {'tasks': list(tasks.values()), 'models': models}
+
+
+def merge(current, incoming):
+    """Keep the newest run per package tag, preserving public links and unrelated rows."""
+    check(
+        {t['id']: t for t in current['tasks']} == {t['id']: t for t in incoming['tasks']},
+        'Task or prompt changed. Publish a separate benchmark version.',
+    )
+    packages = {m['tag'].lower(): m for m in current['models']}
+    for model in incoming['models']:
+        tag = model['tag'].lower()
+        previous = packages.get(tag)
+        if previous:
+            if previous['started'] > model['started']:
+                continue
+            key = previous['id']
+        elif model['id'] == 'candidate':
+            # The runner reuses "candidate" for every trial. Never expose it as the public ID.
+            slug = re.sub('[^a-z0-9]+', '-', tag.split('/')[-1])[:64].strip('-')
+            key = slug + '-' + hashlib.sha256(tag.encode()).hexdigest()[:10]
+        else:
+            key = model['id']
+        packages[tag] = {**model, 'id': key}
+    models = list(packages.values())
+    check(len({m['id'] for m in models}) == len(models), 'Duplicate model URL')
+    return {'tasks': current['tasks'], 'models': models}
+
+
+def update(incoming, output=OUTPUT):
+    current = json.loads(output.read_text(encoding='utf8'))
+    snapshot = merge(current, incoming)
+    if snapshot != current:
+        body = json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
+        tmp = output.with_suffix('.tmp')
+        tmp.write_text(body, encoding='utf8')
+        tmp.replace(output)
+    return snapshot
 
 
 if __name__ == '__main__':
-    snapshot = collect()
-    output = ROOT / 'src/snapshot.json'
-    body = json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n'
-    if not output.exists() or output.read_text() != body:
-        output.write_text(body, encoding='utf8')
-    print('Imported', len(snapshot['models']), 'models with 60 attempts each')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('results', type=Path, nargs='?', default=RESULTS)
+    snapshot = update(collect(parser.parse_args().results))
+    print('Snapshot contains', len(snapshot['models']), 'models with 60 attempts each')

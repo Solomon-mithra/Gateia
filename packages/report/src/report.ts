@@ -7,7 +7,7 @@ const packages: Record<string, [string, string, string]> = {
   qwen: ['Qwen3.5 4B', 'Qwen', 'qwen.ico'],
   liquid: ['LFM3 1.7B', 'Liquid AI', 'liquid.png'],
   qwopus: ['Qwopus3.5 9B Coder Flash v2', 'Qwen derivative', 'qwen.ico'],
-  unimerge: ['Uni-Merge Qwen3.5 9B 10in1', 'Qwen derivative', 'qwen.ico'],
+  unimerge: ['Uni-Merge Qwen3.5 9B 10in1', 'inclusionAI', 'inclusion.webp'],
 };
 export const benchmarks = [
   { id: 'decisions', name: 'Decisions', total: 26, note: '26 multiple-choice scenarios',
@@ -39,7 +39,8 @@ export interface Attempt {
 }
 export const tasks = snapshot.tasks;
 export const models = snapshot.models.map(m => {
-  const [name, provider, logo] = packages[m.id] ?? [m.tag, '', ''];
+  const label = m.tag.replace(/^hf\.co\//i, '').replace(/-gguf:/i, ':').replace(':', ' · ');
+  const [name, provider, logo] = Object.hasOwn(packages, m.id) ? packages[m.id] : [label, '', ''];
   return { ...m, name, provider, logo, answers: m.answers as Record<string,Attempt> };
 }).sort((a,b) => b.execution-a.execution || b.decisions-a.decisions || a.name.localeCompare(b.name));
 export type Model = (typeof models)[number];
