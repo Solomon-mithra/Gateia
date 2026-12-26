@@ -17,7 +17,7 @@ A developer deciding which small model to run on a 6 GB laptop can compare every
 An independent worker checks source evidence. The maintainer verifies the numbers, builds the UI and checks desktop, tablet and phone layouts. Acceptance requires 60 unique attempts per model, agreement with the source, honest denominators, working navigation and controls, a successful production build and local preview.
 
 ## Phase 0 · Plan
-- [ ] **0.1** Define scope, decisions and checks.
+- [x] **0.1** Define scope, decisions and checks. (ed26338)
 
 ## Phase 1 · Foundation
 - [ ] **1.1** Generate an npm workspace for the report and confirm a static build.
