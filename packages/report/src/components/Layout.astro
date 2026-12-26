@@ -8,11 +8,14 @@ interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
+const pageTitle = title + ' | Gateia';
+const preview = new URL('/gateia-benchmarks.jpg', Astro.site).href;
+const previewAlt = 'Gateia small model benchmarks. 60 engineering tasks on a 6 GB laptop GPU, with satellite dishes below snowy peaks.';
 const site = { '@type': 'WebSite', name: 'Gateia', url: Astro.site!.href };
 const metadata = {
   '@context': 'https://schema.org',
   '@type': path === '/about/' ? 'AboutPage' : 'WebPage',
-  name: title, description, url: canonical, inLanguage: 'en', isPartOf: site,
+  name: title, description, url: canonical, image: preview, inLanguage: 'en', isPartOf: site,
   ...(path === '/' && {
     mainEntity: {
       '@type': 'Dataset', name: title, description, url: canonical,
@@ -37,13 +40,30 @@ const metadata = {
   <meta name="description" content={description}/>
   <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'}/>
   {!noindex && <link rel="canonical" href={canonical}/>}
+  {!noindex && <>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content={site.name}/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:title" content={pageTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={preview}/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content={previewAlt}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content={pageTitle}/>
+    <meta name="twitter:description" content={description}/>
+    <meta name="twitter:image" content={preview}/>
+    <meta name="twitter:image:alt" content={previewAlt}/>
+  </>}
   <link rel="sitemap" type="application/xml" href="/sitemap-index.xml"/>
   {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(metadata).replaceAll('<','\\u003c')}/>}
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"/>
   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
   <link rel="manifest" href="/site.webmanifest"/>
-  <title>{title} | Gateia</title>
+  <title>{pageTitle}</title>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
