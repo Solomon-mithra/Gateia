@@ -7,7 +7,8 @@ export function getStaticPaths() {
   return models.map(model=>({params:{id:model.id},props:{model}}));
 }
 const {model:m}=Astro.props;
-const passed = tasks.filter(t=>t.track!=='decision' && m.answers[t.id].passed);
+const execution = benchmarks.find(b=>b.id==='execution')!;
+const passed = tasks.filter(t=>execution.tracks.some(track=>track===t.track) && m.answers[t.id].passed);
 ---
 <Layout title={m.name}>
   <Intro title={m.name}><p>{m.tag}</p></Intro>
@@ -25,7 +26,7 @@ const passed = tasks.filter(t=>t.track!=='decision' && m.answers[t.id].passed);
     </section>
     <section><h2>Execution breakdown</h2>
       <div>
-        {benchmarks[0].tracks.map(track=>{
+        {execution.tracks.map(track=>{
           const group=tasks.filter(t=>t.track===track);
           return <p class="scoreLine">{tracks[track]}<strong>{group.filter(t=>m.answers[t.id].passed).length}/{group.length}</strong></p>
         })}

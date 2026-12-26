@@ -24,7 +24,9 @@ try {
   await visit('/');
   assert.equal(await page.locator('.result').count(),3*count);
   await page.getByRole('button',{name:'Points'}).click();
-  for (const [index, metric, total] of [[0,'execution',23],[1,'decisions',26],[2,'design',44]]) {
+  assert.deepEqual(await page.locator('.chart h3 a').allTextContents(), ['Decisions','System design','Execution']);
+  assert.deepEqual((await page.locator('thead button').allTextContents()).slice(1,4).map(s=>s.trim()), ['Decisions','Design','Execution']);
+  for (const [index, metric, total] of [[0,'decisions',26],[1,'design',44],[2,'execution',23]]) {
     for (const m of snapshot.models) {
       const row = page.locator('.chart').nth(index).locator('[data-model="'+m.id+'"] strong');
       assert.equal(await row.innerText(),m[metric]===null?'Pending':m[metric]+'/'+total);
@@ -42,7 +44,7 @@ try {
   const [download] = await Promise.all([page.waitForEvent('download'),page.locator('.download').click()]);
   assert.equal(readFileSync(await download.path(),'utf8').trim().split(/\r?\n/).length,1+count*60);
   assert.deepEqual(await (await page.request.get('/results.json')).json(),snapshot);
-  await page.locator('.chart').first().locator('[data-model="qwen"]').click();
+  await page.locator('.chart').last().locator('[data-model="qwen"]').click();
   await page.waitForSelector('[data-choice="qwen"][aria-current="true"]');
   await page.selectOption('#category','repair');
   assert.equal(await page.locator('.task:visible').count(),4);
@@ -56,6 +58,10 @@ try {
   for (const route of ['/','/about/','/methodology/','/benchmarks/execution/#unbilled',
       '/benchmarks/decisions/','/benchmarks/design/',...snapshot.models.map(m=>'/models/'+m.id+'/')]) {
     await visit(route);
+    if (route.startsWith('/models/')) {
+      assert.deepEqual(await page.locator('p.scoreLine').evaluateAll(rows=>rows.map(row=>row.firstChild.textContent.trim())),
+        ['Algorithms','Security repairs','SQL','Git']);
+    }
     if(route.includes('/benchmarks/')) {
       if(route.includes('#')) assert.ok(await page.locator('#unbilled').evaluate(t=>t.open));
       else await page.locator('.task summary').first().click();

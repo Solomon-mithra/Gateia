@@ -5,7 +5,8 @@ import Chart from '../components/Chart.astro';
 import { benchmarks, models, score } from '../report';
 import { Cpu, Layers, ArrowDownUp, ArrowDown, ChevronDown, SlidersHorizontal, ArrowRight, Check } from '@lucide/astro';
 const metrics = [...benchmarks, {id:'review',name:'Review',total:16}] as const;
-const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks', 'Speed', 'Peak VRAM'];
+const headers = ['Model', ...metrics.map(b=>b.id==='design'?'Design':b.name), 'Blanks', 'Speed', 'Peak VRAM'];
+const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
 ---
 <Layout title="Small model benchmarks">
   <section class="hero">
@@ -49,7 +50,7 @@ const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks'
             <button data-col={i}>{name} <ArrowDownUp class="unsorted" size={14}/><ArrowDown class="sorted" size={14}/></button>
           </th>)}</tr></thead>
           <tbody>
-            {models.map(m => <tr data-model={m.id}>
+            {comparison.map(m => <tr data-model={m.id}>
               <th scope="row" data-sort={m.name}><a href={'/models/'+m.id+'/'}><ModelLabel model={m} version/></a></th>
               {metrics.map(b => <td data-sort={m[b.id]??-1} data-label={b.id==='design'?'Design':b.name}>
                 {m[b.id]===null ? 'Pending' : <>

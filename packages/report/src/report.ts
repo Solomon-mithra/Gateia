@@ -10,15 +10,15 @@ const packages: Record<string, [string, string, string]> = {
   unimerge: ['Uni-Merge Qwen3.5 9B 10in1', 'Qwen derivative', 'qwen.ico'],
 };
 export const benchmarks = [
-  { id: 'execution', name: 'Execution', total: 23, note: '23 tasks · All checks must pass',
-    tracks: ['code','repair','sql','git'],
-    description: 'Can a model deliver a working solution? We run its first answer against hidden tests for algorithms, security fixes, SQL queries and Git conflicts.' },
   { id: 'decisions', name: 'Decisions', total: 26, note: '26 multiple-choice scenarios',
     tracks: ['decision'],
     description: 'Can a model choose a safe next step? Each cloud, database, delivery or security scenario has four options. Only the first answer letter counts.' },
   { id: 'design', name: 'System design', total: 44, note: '11 design memos · 44 points',
     tracks: ['design'],
     description: 'Can a model explain a technical decision under pressure? An LLM judge grades each architecture or incident memo against four criteria, with half credit for partial answers.' },
+  { id: 'execution', name: 'Execution', total: 23, note: '23 tasks · All checks must pass',
+    tracks: ['code','repair','sql','git'],
+    description: 'Can a model deliver a working solution? We run its first answer against hidden tests for algorithms, security fixes, SQL queries and Git conflicts.' },
 ] as const;
 export type Benchmark = (typeof benchmarks)[number];
 export type Metric = Benchmark['id'] | 'review';
