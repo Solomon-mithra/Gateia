@@ -2,19 +2,19 @@
 import Layout from '../components/Layout.astro';
 import ModelLabel from '../components/Model.astro';
 import Chart from '../components/Chart.astro';
-import { benchmarks, models, runDate, score } from '../report';
-import { CalendarDays, Cpu, Layers, ArrowDownUp, ArrowDown, ChevronDown, SlidersHorizontal, ArrowRight, Check } from '@lucide/astro';
+import { benchmarks, models, score } from '../report';
+import { Cpu, Layers, ArrowDownUp, ArrowDown, ChevronDown, SlidersHorizontal, ArrowRight, Check } from '@lucide/astro';
 const metrics = [...benchmarks, {id:'review',name:'Review',total:16}] as const;
 const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks', 'Speed', 'Peak VRAM'];
 ---
 <Layout title="Small model benchmarks">
   <section class="hero">
-    <div class="scene"><img src="/array.jpg" fetchpriority="high" alt="Satellite dishes facing the sky beneath snowy peaks" /></div>
+    <div class="scene"><img src="/array-blue.webp" fetchpriority="high" alt="Satellite dishes facing the sky beneath snowy peaks" /></div>
     <div class="wrap">
       <h1><span>Small model benchmarks</span></h1>
-      <p>We test how well small AI models solve 60 engineering tasks on a laptop with just 6 GB of GPU memory.</p>
+      <p>We put small AI models through 60 engineering tasks on one laptop, from fixing bugs to designing systems.</p>
       <div class="facts">
-        <span><Cpu/>RTX 3050 6 GB</span><span><Layers/>{models.length} models</span><span><CalendarDays/>{runDate}</span>
+        <span><Cpu/>RTX 3050 6 GB</span><span><Layers/>{models.length} models</span>
       </div>
     </div>
   </section>
