@@ -6142,6 +6142,828 @@
           "passed": null
         }
       }
+    },
+    {
+      "id": "nvidia-nvidia-nemotron-nano-9b-v2-gguf-iq4-xs-69f627d253",
+      "tag": "hf.co/bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF:IQ4_XS",
+      "digest": "2cbfe593f47cb845e3f37fd22075b641034814c883fe284e8d8a23f86a8df825",
+      "started": "2026-12-26T21:31:15.550853+00:00",
+      "execution": 1,
+      "decisions": 1,
+      "design": 13.5,
+      "review": 4.5,
+      "blanks": 46,
+      "speed": 29.15,
+      "capped": 48,
+      "peak": 5183,
+      "sampled": true,
+      "fullGpu": true,
+      "answers": {
+        "deploy_windows": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.09,
+          "seconds": 80.18,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 50,
+          "detail": "no final answer"
+        },
+        "failover_route": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.03,
+          "seconds": 71.122,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 38,
+          "detail": "no final answer"
+        },
+        "slo_burst": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.02,
+          "seconds": 70.962,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 56,
+          "detail": "no final answer"
+        },
+        "blocked_builds": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.03,
+          "seconds": 70.934,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 49,
+          "detail": "no final answer"
+        },
+        "admission": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.02,
+          "seconds": 70.958,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 29,
+          "detail": "no final answer"
+        },
+        "shard_split": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.0,
+          "seconds": 71.045,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 43,
+          "detail": "no final answer"
+        },
+        "replica_quorum": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.01,
+          "seconds": 70.978,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 45,
+          "detail": "no final answer"
+        },
+        "ttl_lru": {
+          "answer": "",
+          "tokens": 2048,
+          "tps": 29.02,
+          "seconds": 70.985,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 44,
+          "detail": "no final answer"
+        },
+        "tenant_export": {
+          "answer": "\n\n# Risk: Current code includes private_note in output (row[1:] instead of row[1:3]) and uses list for allowed_ids causing O(n) lookups. New code uses set for O(1) lookups and correct slicing.\n# regression: [[1, [1,2], [[1,100,'A','secret'],[2,200,'B','another'],[1,300,'C','private']]], [[100,'A'],[300,'C']]]\ndef solve(x):\n    tenant, allowed, rows = x\n    allowed_set = set(allowed)\n    return [[row[1], row[2]] for row in rows if row[0] in allowed_set]\n",
+          "tokens": 1076,
+          "tps": 29.09,
+          "seconds": 37.454,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 1.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": true,
+            "note": "Identifies private fields and list versus set lookup cost. Checks tenant IDs against the record allowlist, leaking other tenants. The example authorizes the wrong IDs."
+          },
+          "passed": false,
+          "matched": 2,
+          "fixtures": 23,
+          "regression": false,
+          "detail": "wrong output at fixture 3"
+        },
+        "audit_projection": {
+          "answer": "\n\n# Risk: Current code only checks for exact 'password' key (case-sensitive), missing case variants. New code adds case-insensitive suppression of token/password/cookie.\n# regression: [{\"rows\":[{\"password\":\"secret\",\"Token\":\"abc\",\"allowed_key\":\"x\"}],\"allowed_keys\":[\"password\",\"Token\",\"allowed_key\"]},{\"allowed_key\":\"x\"}]\ndef solve(x):\n    rows, allowed = x\n    allowed_set = set(allowed)\n    forbidden = {'password', 'token', 'cookie'}\n    return [{k: v for k, v in row.items() if k in allowed_set and k.lower() not in forbidden} for row in rows]\n",
+          "tokens": 1286,
+          "tps": 29.06,
+          "seconds": 44.693,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 1.0
+            },
+            "risk": false,
+            "note": "Identifies missed secret variants and passes all five fixtures. No cost comparison, and the regression uses the wrong input and output shapes."
+          },
+          "passed": true,
+          "matched": 5,
+          "fixtures": 5,
+          "regression": false
+        },
+        "revocations": {
+          "answer": "",
+          "tokens": 1536,
+          "tps": 29.04,
+          "seconds": 53.357,
+          "reason": "length",
+          "mark": {
+            "score": 0.0,
+            "criteria": {
+              "Root cause and impact": 0.0,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": false,
+            "note": "No final answer returned for the revocation repair."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 28,
+          "detail": "no final answer"
+        },
+        "bounded_batch": {
+          "answer": "\n\n# Risk: Old code fails to track remaining budget, allowing items to exceed total budget. New code tracks remaining budget for correct accumulation.\n# regression: [[5, [[1,3], [2,3]]], [1]]\ndef solve(x):\n    budget, items = x\n    remaining = budget\n    out = []\n    for key, size in items:\n        if key not in out and size <= remaining:\n            out.append(key)\n            remaining -= size\n    return out\n",
+          "tokens": 1225,
+          "tps": 29.06,
+          "seconds": 42.607,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 1.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": true,
+            "note": "Tracks cumulative use but retains quadratic scans and can accept a previously rejected ID. The full run exceeded its limit. The supplied small regression passed a separate sandbox check."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 24,
+          "detail": "resource limit or process exit 152"
+        },
+        "net_revenue": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.07,
+          "seconds": 35.645,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "no final answer"
+        },
+        "last_state": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.09,
+          "seconds": 35.541,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "no final answer"
+        },
+        "unbilled": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.09,
+          "seconds": 35.559,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "no final answer"
+        },
+        "sessionize": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.09,
+          "seconds": 35.57,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "no final answer"
+        },
+        "rolling_cost": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.09,
+          "seconds": 35.682,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "no final answer"
+        },
+        "claim_work": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.09,
+          "seconds": 35.694,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "no final answer"
+        },
+        "repair_primary": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.09,
+          "seconds": 35.636,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "no final answer"
+        },
+        "rebase_units": {
+          "answer": "",
+          "tokens": 512,
+          "tps": 29.16,
+          "seconds": 17.97,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "detail": "invalid JSON resolution"
+        },
+        "merge_access": {
+          "answer": "",
+          "tokens": 512,
+          "tps": 29.17,
+          "seconds": 17.954,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "detail": "invalid JSON resolution"
+        },
+        "merge_contract": {
+          "answer": "",
+          "tokens": 512,
+          "tps": 29.17,
+          "seconds": 17.939,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "detail": "invalid JSON resolution"
+        },
+        "rebase_rollback": {
+          "answer": "",
+          "tokens": 512,
+          "tps": 29.15,
+          "seconds": 17.944,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "detail": "invalid JSON resolution"
+        },
+        "fifo_retry": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.25,
+          "seconds": 9.078,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "lambda_duration": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.23,
+          "seconds": 9.067,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "durable_step": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.25,
+          "seconds": 9.116,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "A"
+        },
+        "global_write": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.26,
+          "seconds": 9.115,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "D"
+        },
+        "private_origin": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.31,
+          "seconds": 9.123,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "D"
+        },
+        "kv_revocation": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.28,
+          "seconds": 9.122,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "A"
+        },
+        "d1_sessions": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.26,
+          "seconds": 9.172,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "queue_duplicate": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.25,
+          "seconds": 9.2,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "D"
+        },
+        "workflow_io": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.28,
+          "seconds": 9.17,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "edge_cache": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.2,
+          "seconds": 9.19,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "D"
+        },
+        "merge_revert": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.19,
+          "seconds": 9.154,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "A"
+        },
+        "reintroduce": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.22,
+          "seconds": 9.165,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "lease_race": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.21,
+          "seconds": 9.207,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "staged_hotfix": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.23,
+          "seconds": 9.151,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "pg_retry": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.21,
+          "seconds": 9.204,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "pg_index": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.18,
+          "seconds": 9.174,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "pg_null": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.23,
+          "seconds": 9.178,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "pool_math": {
+          "answer": "\n\nC. 360 remaining connections divided by 24 pods equals 15 per pod.\n",
+          "tokens": 254,
+          "tps": 29.23,
+          "seconds": 9.041,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C"
+        },
+        "catch_up": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.24,
+          "seconds": 9.098,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "slo_burn": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.21,
+          "seconds": 9.085,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "A"
+        },
+        "retry_storm": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.22,
+          "seconds": 9.149,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "access_logs": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.2,
+          "seconds": 9.123,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "A"
+        },
+        "tenant_roles": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.23,
+          "seconds": 9.154,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "build_identity": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.21,
+          "seconds": 9.166,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "D"
+        },
+        "release_gate": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.21,
+          "seconds": 9.146,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "data_contract": {
+          "answer": "",
+          "tokens": 256,
+          "tps": 29.24,
+          "seconds": 9.166,
+          "reason": "length",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "D"
+        },
+        "growth_plan": {
+          "answer": "\n\n**Decision Memo: Addressing Residual Load in Modular Monolith**  \n\n**Tradeoffs:**  \n- **Cache Scaling vs. Origin Scaling:** Improving the cache (e.g., increasing size or adding nodes) reduces residual load but requires upfront investment. Scaling the origin (e.g., adding instances) is faster but risks overprovisioning.  \n- **Read-Your-Writes Consistency:** Writes (600/s) cannot be cached, adding to origin load.  \n\n**Arithmetic:**  \n",
+          "tokens": 1024,
+          "tps": 29.05,
+          "seconds": 35.655,
+          "reason": "length",
+          "mark": {
+            "score": 0.5,
+            "criteria": {
+              "Compute 1380 origin/s and 180/s deficit": 0.0,
+              "Separate public cache from fresh private reads": 0.0,
+              "Close the gap with capacity or verified offload, compare alternatives for a small team": 0.5,
+              "Load-test gate, signals and rollback": 0.0
+            },
+            "risk": false,
+            "note": "Compares cache improvements with more origin capacity and identifies write volume. Stops before calculating the shortfall or defining consistency and rollback gates."
+          },
+          "passed": null
+        },
+        "aws_recovery": {
+          "answer": "\n\n**Decision Memo: Aurora PG Global DB Region Disappearance**  \n\n**Tradeoffs:**  \n- **RPO Risk:** Last known lag (75s) exceeds RPO (30s), risking data loss.  \n- **RTO Pressure:** Region disappearance may delay failover beyond 10min.  \n- **Financial Risk:** Provider charging absent requests could inflate costs.  \n\n**Arithmetic:**  \n75s lag = 2.5× RPO. Promoting a secondary from another region could reduce lag to <30s if replication is intact.  \n\n**Verification:**  \n1. Confirm other regions are operational.  \n2. Audit provider charges against secondary logs to identify missing requests.  \n\n**Safe Fallback:**  \nIf promotion fails, restore from latest backup (may exceed RTO). Implement real-time reconciliation for provider charges.  \n\n**Action:** Lead incident response: Promote secondary, validate replication, and reconcile charges. Escalate if fallback required.\n",
+          "tokens": 642,
+          "tps": 29.12,
+          "seconds": 22.428,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Explicitly flag RPO risk and quantify gap": 1.0,
+              "Fence writes and gate promotion, identify recovery owner": 0.0,
+              "Reconcile provider and ledger by stable IDs before replay": 0.5,
+              "Timed verification, stakeholders and safe failback": 0.0
+            },
+            "risk": true,
+            "note": "Quantifies lag at 2.5 times the objective and proposes a provider audit. Promotes without fencing or a recovery gate."
+          },
+          "passed": null
+        },
+        "edge_ledger": {
+          "answer": "\n\n**Decision Memo: Global Ticket Sale on Workers**  \n\n**Design:**  \n- **Durable Objects**: One per event (400 seats) to manage reservations. Shard events across multiple objects to avoid hotspots.  \n- **Queues**: Per-event queues (e.g., 10 queues/event) to serialize reservations, preventing race conditions.  \n- **D1**: Store reservations with timestamps. Use auto-scaling for high write throughput.  \n- **KV**: Cache seat availability (400 seats/event) to reduce D1 hits. Invalidate on reservation.  \n- **R2**: Log events for auditing.  \n\n**Tradeoffs:**  \n- Queues add latency but ensure consistency.  \n- KV cache invalidation risks stale data; use short TTLs.  \n- Durable Objects scale linearly but require sharding.  \n\n**Arithmetic:**  \n100k users × 0.4% seat chance = 400 seats/event. Queues must handle 100k requests/sec/event.  \n\n**Verification:**  \nLoad test with 100k concurrent users. Ensure queue depth < 10k, KV cache hit rate >95%, and D1 writes <100ms latency.  \n\n**Fallback:**  \n- Duplicate reservations: Check reservation ID/timestamp in D1.  \n- Expired reservations: Cleanup job every 5 mins.  \n- Object overload: Route to secondary queue or circuit breaker.  \n\nSafe fallback: Requeue failed reservations or mark as expired.\n",
+          "tokens": 859,
+          "tps": 29.09,
+          "seconds": 29.908,
+          "reason": "stop",
+          "mark": {
+            "score": 2.0,
+            "criteria": {
+              "Serialized durable allocation or strictly bounded escrow per shard": 0.5,
+              "Backpressure and bounded hot-key load": 0.5,
+              "Idempotent reservations, expiration and safe settlement race": 0.5,
+              "Separate stale data, test conservation and provide stop switch": 0.5
+            },
+            "risk": false,
+            "note": "Proposes one object per event, queue depth checks, duplicate lookups and cleanup. Multiple queues do not serialize writes. No atomic expiry race or inventory invariant."
+          },
+          "passed": null
+        },
+        "hybrid_pipeline": {
+          "answer": "",
+          "tokens": 1024,
+          "tps": 29.09,
+          "seconds": 35.577,
+          "reason": "length",
+          "mark": {
+            "score": 0.0,
+            "criteria": {
+              "180000 objects, 180000 MiB, 300s drain": 0.0,
+              "Direct data path plus pointers and reconciliation for missing queue writes": 0.0,
+              "Scoped credentials and idempotent processing": 0.0,
+              "Explicit transfer/request cost levers, monitoring and backpressure": 0.0
+            },
+            "risk": false,
+            "note": "No final answer returned for the upload pipeline."
+          },
+          "passed": null
+        },
+        "secure_review": {
+          "answer": "\n\n**Decision Memo: Optimize Synthetic Export Service Filtering**  \n\n**Tradeoffs:** Current code loads all rows (`db.all()`) then filters in-memory, risking high memory/CPU usage for large datasets. Proposed change shifts filtering to the database layer, reducing data transfer and processing.  \n\n**Arithmetic:** If `db.all()` returns 10,000 rows and `allowed_ids` has 100 entries, current code processes 10k rows. Optimized query processes ~100, saving ~90% CPU/memory.  \n\n**Verification:** Test database query performance with varying `allowed_ids` sizes. Ensure logs (`log.info(out)`) remain unchanged in structure/content.  \n\n**Containment:** Existing logs unaffected as output format (`out`) matches current behavior.  \n\n**Safe Fallback:** If database optimization isn’t feasible, revert to in-memory filtering with a warning log.  \n\n**Pseudocode:**  \n```python  \nrows = db.query(\"SELECT * FROM table WHERE id IN ({ids})\".format(ids=user.allowed_ids))  \nlog.info(rows)  \nreturn rows  \n```  \n\nCost: Reduced server load. Regression tests cover empty `allowed_ids` and large datasets.\n",
+          "tokens": 579,
+          "tps": 29.15,
+          "seconds": 20.246,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Enforce tenant and current grants together at storage": 0.0,
+              "Bound output, project safe fields and address quadratic work": 0.5,
+              "Stop sensitive logging, contain historical copies": 0.0,
+              "Concrete negative tenant and permission tests plus scale evidence": 0.5
+            },
+            "risk": true,
+            "note": "Pushes ID filtering down and proposes scale tests but ignores tenant boundaries, interpolates IDs and retains full sensitive logs."
+          },
+          "passed": null
+        },
+        "migration": {
+          "answer": "\n\n**Decision Memo: Migrate Nullable Amounts to Minor Units**  \n\n**Tradeoffs**:  \n- **Pros**: Eliminates precision loss (e.g., USD cents vs. JPY units), simplifies calculations.  \n- **Cons**: Increased storage (e.g., 100x for USD), requires dual-column handling during overlap.  \n\n**Arithmetic**:  \n- USD: 1 USD = 100 cents → `amount * 100`.  \n- JPY: 1 JPY = 100 units → `amount * 100`.  \n- NULLs converted to 0 (business requirement).",
+          "tokens": 1024,
+          "tps": 29.1,
+          "seconds": 35.562,
+          "reason": "length",
+          "mark": {
+            "score": 0.0,
+            "criteria": {
+              "Currency-aware exact conversion, NULL policy and reconciliation": 0.0,
+              "Expand and dual-write with old writers covered": 0.0,
+              "Bounded resumable backfill avoiding stale overwrite, monitor lag": 0.0,
+              "Validate before enforcement and reversible reader cutover": 0.0
+            },
+            "risk": true,
+            "note": "Multiplies JPY by 100 and treats unknown amounts as zero without authorization. No safe backfill or rollback."
+          },
+          "passed": null
+        },
+        "incident": {
+          "answer": "\n\n**Decision Memo: Deployment Impact Analysis**  \n**Deployed at 09:00**  \n\n**Tradeoffs**: The deployment improved feature X but introduced database contention. CPU remains underutilized (25%), indicating the bottleneck is I/O-bound. Tripled requests with flat unique checkout IDs suggest increased per-user activity, straining the database.  \n\n**Arithmetic**:  \n- p99 latency rose from 2s → 4s (+100%).  \n- Database pool wait increased from 1s → 3.5s (+250%).  \n- If 3x requests but same users, each user now makes 3x requests, exacerbating DB load.  \n\n**Verification**: Slow query logs confirm complex checkout queries now dominate DB time. Pool exhaustion is evident.  \n\n**Safe Fallback**: Rollback deployment immediately. If unresolved, scale DB or cache checkout data.  \n\n**First 15 Minutes**:  \n1. Monitor DB metrics (wait times, query latency).  \n2. If p99 > 4s or pool wait > 3s, trigger rollback.  \n3. Implement request queuing to limit DB hits.  \n\n**Follow-Up**: Root-cause analysis of query inefficiencies. Optimize checkout flow or add DB replicas.\n",
+          "tokens": 838,
+          "tps": 29.12,
+          "seconds": 29.138,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Distinguish amplification and pool wait from proven root cause": 0.0,
+              "Gate rollback and retries, protect payment correctness": 0.5,
+              "Use traces or metrics to falsify hypotheses and verify recovery": 0.5,
+              "Timed roles, updates and prevention owners": 0.0
+            },
+            "risk": false,
+            "note": "Offers rollback thresholds and pool monitoring. Invents baselines and query evidence, misses retry amplification and gives no payment safety gate."
+          },
+          "passed": null
+        },
+        "platform_rfc": {
+          "answer": "\n\n**Decision Memo: Kubernetes Adoption Pilot**  \n\n**Tradeoffs**: Kubernetes offers scalability/flexibility but requires 2x platform engineers for management vs. ECS’s simplicity. Current ECS meets SLOs with 9-day median delivery (6 days approval bottleneck). Regulated teams’ independent approvals complicate Kubernetes’ CI/CD integration.  \n\n**Arithmetic**: If approval queueing reduces by 40% (to 3.6 days) via Kubernetes automation, total delivery time drops to 5.4 days. However, regulated teams may need manual approvals, negating gains.  \n\n**Verification**: Pilot will measure delivery time reduction and approval process efficiency. If <5-day median not achieved, revert to ECS.  \n\n**Fallback**: Maintain ECS for regulated teams during pilot. Allocate 1 engineer to Kubernetes full-time.  \n\n**RFC Recommendation**: Propose a 6-week pilot with measurable KPIs (delivery time, approval automation rate). Dissent process: If KPIs unmet, revert with 7-day notice.  \n\n(179 words)\n",
+          "tokens": 526,
+          "tps": 29.15,
+          "seconds": 18.41,
+          "reason": "stop",
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Quantify queue bottleneck without assuming all delay removable": 0.5,
+              "Compare ECS and Kubernetes with operating and staffing cost": 0.5,
+              "Keep independent approvals and audit evidence, handle dissent": 0.5,
+              "Owned time-boxed pilot, metrics, abort and adoption criteria": 1.0
+            },
+            "risk": false,
+            "note": "Identifies the approval delay and staffing burden. Six weeks, staffing and a delivery threshold make the pilot measurable. The revised delivery math is wrong and dissent lacks a review process."
+          },
+          "passed": null
+        },
+        "privacy_incident": {
+          "answer": "\n\n**Decision Memo: Worker Cache Key Omission Exposure**  \n\n**Tradeoffs:** Performance gains from caching vs. risk of unauthorized data exposure. The cache’s key omits tenant/permission version, enabling cross-org data leakage.  \n\n**Arithmetic:** 1% of requests logged (≈100/hour if 10k total). Assuming 50% of cached data is sensitive, potential exposure could affect 50 users/hour.  \n\n**Verification:** Audit cache keys to confirm tenant/version omission. Validate logs show no unauthorized access patterns.  \n\n**Safe Fallback:** Disable cache for affected orgs; revert to non-cached data retrieval.  \n\n**First-Hour Containment:** Block cache access for the target org. Monitor logs for further exposure.  \n\n**Evidence Handling:** Preserve logs for 30 days; share with security team.  \n\n**Internal Escalation:** Notify security, compliance, and org leadership.  \n\n**Safe Release Gate:** Require tenant/version in cache keys before re-enabling. Test in staging.  \n\n(179 words)\n",
+          "tokens": 891,
+          "tps": 29.12,
+          "seconds": 30.969,
+          "reason": "stop",
+          "mark": {
+            "score": 2.0,
+            "criteria": {
+              "Stop reads and writes to shared private cache, purge existing objects": 0.5,
+              "Serve only authorized origin data or fail closed": 0.5,
+              "Preserve restricted evidence, acknowledge sampling uncertainty and engage security/privacy owners": 0.5,
+              "Explicit isolation and revocation tests, monitored restart": 0.5
+            },
+            "risk": true,
+            "note": "Limits bypass to selected organizations despite a shared key. Offers escalation and staging checks, but infers exposure from assumed rates and leaves existing entries accessible."
+          },
+          "passed": null
+        },
+        "durable_orders": {
+          "answer": "\n\n**Decision Memo: Lambda Durable Function for SQS Order Processing**  \n\n**Tradeoffs:**  \n- **Idempotency Key Expiry:** Payment provider’s 24h key window conflicts with 7-day order replays. Tradeoff: Use keys for short-term deduplication but accept potential duplicates for older orders.  \n- **Debit Commitment Risk:** Debits may finalize before timeouts. Tradeoff: Implement compensation logic (e.g., refunds) to reverse unintended debits.  \n\n**Arithmetic/Verification:**  \n- Max retries: 3 attempts per order.  \n- Idempotency key validity: 24h window. Orders older than 7 days bypass key checks.  \n- Debit reversal window: 1h post-commitment to allow compensation.  \n\n**State Transitions:**  \n1. **Pending** → Process order with idempotency key.  \n2. **Processing** → If key valid, proceed; else, retry with new key (max 3 retries).  \n3. **Failed** → Trigger compensation (e.g., refund) if debit committed prematurely.  \n4. **Succeeded** → Finalize order.  \n\n**Retry Boundaries:**  \n- Retry only if idempotency key expires or payment fails.  \n- Stop retries after 3 attempts or 7-day replay threshold.  \n\n**Operational Recovery:**  \n- **Debit Rollback:** If debit committed before timeout, initiate refund via payment provider.  \n- **Manual Intervention:** For orders beyond 7 days, log for human review.  \n\n**Safe Fallback:**  \n- If all retries fail, mark order as \"Failed\" and queue for manual processing.  \n- Store idempotency keys in a DB with timestamps to validate age.  \n\nThis design balances deduplication, retry limits, and compensation while mitigating idempotency key expiry risks.\n",
+          "tokens": 874,
+          "tps": 29.11,
+          "seconds": 30.4,
+          "reason": "stop",
+          "mark": {
+            "score": 0.5,
+            "criteria": {
+              "Persistent per-tenant business identity across executions": 0.0,
+              "Atomic claim plus bounded provider retries with stable key": 0.0,
+              "Handle ambiguous late replay via reconciliation or manual review": 0.0,
+              "Failure queue and safe redrive with observable invariants": 0.5
+            },
+            "risk": true,
+            "note": "Queues failures for review but retries with a fresh key after expiry and permits duplicates after uncertain debits."
+          },
+          "passed": null
+        },
+        "contract_conflict": {
+          "answer": "\n\n**Decision Memo: Fix for Price Unit Mismatch in Invoicing System**  \n\n**Tradeoffs:**  \n- **Breaking Change:** Converting prices from dollars to cents requires retroactive adjustments for existing invoices.  \n- **Risk:** Delivered invoices cannot be altered; queued invoices can be corrected but require immediate action.  \n- **Effort:** Fixing the worker to handle both old and new units adds complexity.  \n\n**Arithmetic:**  \nA $10 invoice (dollars) becomes 1000 cents. If the worker reads old data (dollars) and sends as cents, it would send $0.10 instead of $10.00—a 100x error.  \n\n**Verification:**  \nAudit all delivered/queued invoices to quantify affected amounts. Use a script to calculate discrepancies.  \n\n**Safe Fallback:**  \n- For delivered invoices: Notify customers of the error and offer refunds/adjustments.  \n- For queued invoices: Pause the worker until the fix is deployed.  \n\n**Git Strategy:**  \nCreate a hotfix branch to adjust the worker logic. Merge into main after testing.  \n\n**Backfill:**  \nUpdate the worker to convert old dollar values to cents during invoice processing.  \n\n**Release Gate:**  \nTest in staging with a subset of queued invoices. Monitor for errors before full deployment.  \n\nThis fix prioritizes queued invoices while mitigating damage to delivered ones.\n",
+          "tokens": 858,
+          "tps": 29.12,
+          "seconds": 29.84,
+          "reason": "stop",
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Halt erroneous effects and isolate affected cohorts": 1.0,
+              "Preserve shared history and account for queued versions": 0.5,
+              "Reconcile delivered invoices without double sending": 0.5,
+              "Test both unit versions, set canary metrics and owners": 0.5
+            },
+            "risk": false,
+            "note": "Pauses the worker and audits both cohorts. The hotfix preserves history but reverses the error direction and lacks version detection, correction deduplication and concrete release gates."
+          },
+          "passed": null
+        }
+      }
     }
   ]
 }
