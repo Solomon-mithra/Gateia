@@ -29,12 +29,20 @@ An independent worker checks source evidence. The maintainer verifies the number
 
 ## Phase 3 · Verification
 - [ ] **3.1** Check data, responsive layouts, navigation, downloads and interactions. Record reproducible checks and refresh instructions.
-
 - [x] **3.2** Refresh newly completed runs and keep pending scores distinct from zero. (38c2888)
 - [x] **3.3** Improve readable chart spacing, mobile sorting and comparison notes after screenshot review. (e6b6990)
-
-- [ ] **3.4** Resolve the build dependency conflict with the older library test runner and verify a clean install.
+- [x] **3.4** Resolve the build dependency conflict with the older library test runner and verify a clean install. (63e1862)
 
 ## Rounds
 
-Record measurements and fixes as verification proceeds.
+| Round | Evidence | Outcome |
+| --- | --- | --- |
+| 1 | Five completed runs. Desktop, tablet and mobile screenshots. | Validated 300 attempts. Relaxed headline tracking and aligned mobile units. |
+| 2 | Six completed runs. Individual prompts, grades and judgments. | Added the Qwopus assessments and sampled peak. Enabled mobile sorting and linked task filters. |
+| 3 | Clean Node 24 install, type check, production build and real Chrome at 320, 390, 768, 1024 and 1440 px. | 20 library tests and 7 report tests passed. Checked all 12 pages, all three charts, 360 CSV records, JSON contents and navigation. |
+
+The overview passed automated layout checks. Three visual warnings reflect the single chart enclosure, use of one panoramic photograph and absence of video. Keeping the charts visible takes priority over more imagery.
+
+## Before publication
+
+Check the intended hosting project and domain. The report is static. Its npm audit still lists five findings in the Astro and SVG tooling chain (two high, three moderate). The suggested forced downgrade changes the framework major version. Recheck upstream fixes before publication and keep the development server local.

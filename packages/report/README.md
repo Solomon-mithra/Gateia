@@ -1,43 +1,45 @@
-# Astro Starter Kit: Minimal
+# Gateia engineering report
+
+The static report includes a checked-in dataset. Viewing or building it requires no benchmark runner, account, cloud resources or inference server.
+
+## Local preview
+
+Use Node 24 and npm from the repository root.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev -w @gateia/report -- --host 127.0.0.1 --port 4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open [the report](http://127.0.0.1:4321/). Use `npm run dev -w @gateia/report -- stop` to stop the background server.
 
-## 🚀 Project Structure
+## Verify
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm test
+npm run check -w @gateia/report
+npm run build -w @gateia/report
+npm run test:browser -w @gateia/report
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The last command uses an installed Chrome and the running local site. Set `REPORT_URL` to check a different local preview. It tests the rendered scores against the snapshot, exercises the controls, verifies downloads and opens every report page at five widths. The production output is `packages/report/dist`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Refresh the evidence
 
-Any static assets, like images, can be placed in the `public/` directory.
+Use Python 3 and a complete copy of the benchmark's graded results. The importer reads the sibling `engineer-bench/results` directory by default. Supply an absolute path after `--` to read a different cohort.
 
-## 🧞 Commands
+```sh
+npm run snapshot -w @gateia/report
+git diff --stat -- packages/report/src/snapshot.json
+```
 
-All commands are run from the root of the project, from a terminal:
+The import **replaces the snapshot**. Use the full cohort for this comparison. Keep previous models in that directory when adding a model. Review the diff before committing. Update names and provider marks in `src/report.ts` and recheck the worked SQL and export examples if the cohort changes.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- The importer reads `summary.json`, `scores.csv`, raw answers, individual grades, `assessments.json` and `comparison.json`. It checks task identity, protocol, aggregate counts and judgment fingerprints. It never runs submitted code.
+- Completed runs contain 23 execution tasks, 26 decisions and 11 design memos. The review score reuses the four security repairs. Pending judgments have no score. Diagnostics, partial runs and pilots stay out.
+- Each build emits `gateia.csv` with one row per attempt and `results.json` with all prompts, responses, assessments, model tags and manifest digests. The site exposes those contents to every reader. Review the dataset before publishing.
+- Model and benchmark pages are generated from the snapshot at build time. A subsequent model run cannot silently change a published build.
 
-## 👀 Want to learn more?
+## Visual sources
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The overview and About use [Satellite dishes in snowy mountain landscape by Mickey O'neil](https://unsplash.com/photos/6vKyAlLcpsY) under the [Unsplash License](https://unsplash.com/license). About carries the photo credit. Provider icons identify [NVIDIA](https://www.nvidia.com/), [PrismML](https://prismml.com/), [Liquid AI](https://www.liquid.ai/) and [Qwen](https://qwen.ai/), including Qwen-based derivatives. Trademarks belong to their owners. Bricolage Grotesque and Geist are served locally through Fontsource. Interface icons come from Lucide.
