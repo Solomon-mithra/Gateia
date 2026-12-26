@@ -3,7 +3,7 @@ import Layout from '../components/Layout.astro';
 import ModelLabel from '../components/Model.astro';
 import Chart from '../components/Chart.astro';
 import { benchmarks, models, runDate, score } from '../report';
-import { CalendarDays, Cpu, Layers, ArrowDownUp, ChevronDown, SlidersHorizontal, ArrowRight, Check } from '@lucide/astro';
+import { CalendarDays, Cpu, Layers, ArrowDownUp, ArrowDown, ChevronDown, SlidersHorizontal, ArrowRight, Check } from '@lucide/astro';
 const metrics = [...benchmarks, {id:'review',name:'Review',total:16}] as const;
 const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks', 'Speed', 'Peak VRAM'];
 ---
@@ -38,10 +38,15 @@ const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks'
     <div class="charts">{benchmarks.map(b => <Chart benchmark={b}/>)}</div>
     <section class="comparison" id="models">
       <div class="tools"><h2>Model comparison</h2><a href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
+      <div class="mobileSort">
+        <label for="sort">Sort by</label>
+        <select id="sort">{headers.map((label,i)=><option value={i} selected={i===1}>{label}</option>)}</select>
+        <button id="direction" aria-label="Sort ascending"><ArrowDown size={18}/></button>
+      </div>
       <div class="tablebox" data-ui>
         <table>
           <thead><tr>{headers.map((name,i) => <th scope="col" aria-sort={i===1?'descending':undefined}>
-            <button data-col={i}>{name} <ArrowDownUp size={14}/></button>
+            <button data-col={i}>{name} <ArrowDownUp class="unsorted" size={14}/><ArrowDown class="sorted" size={14}/></button>
           </th>)}</tr></thead>
           <tbody>
             {models.map(m => <tr data-model={m.id}>
@@ -59,7 +64,14 @@ const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks'
           </tbody>
         </table>
       </div>
-      <p class="note">Review scores the four security repairs already counted in execution. Speed is the median generation rate. Peak VRAM includes other processes on the GPU.</p>
+      <p class="note">Review covers the four security repairs in execution. Speed and memory use are measured separately from quality.</p>
+    </section>
+    <section class="reading">
+      <h2>What the scores miss</h2>
+      <div>
+        <p>Qwen3.5 4B passed four of five checks on a SQL task. One extra join listed some accounts twice, so the whole task scored zero. Bonsai 2 9B passed all five checks on the same prompt.</p>
+        <a class="more" href="/benchmarks/execution/#unbilled">Compare the SQL answers <ArrowRight size={16}/></a>
+      </div>
     </section>
   </div>
 </Layout>
@@ -84,10 +96,15 @@ const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks'
   };
   filter();
   const body = root.querySelector('tbody')!;
-  root.querySelectorAll<HTMLButtonElement>('thead button').forEach(button=>button.onclick=()=>{
-    const col = Number(button.dataset.col);
-    const th = button.parentElement!;
+  const picker = root.querySelector<HTMLSelectElement>('#sort')!;
+  const reverse = root.querySelector<HTMLButtonElement>('#direction')!;
+  const headers = [...root.querySelectorAll<HTMLButtonElement>('thead button')];
+  function sort(col: number) {
+    const th = headers[col].parentElement!;
     const direction = th.getAttribute('aria-sort') === 'descending' || (!th.hasAttribute('aria-sort') && !col) ? 1 : -1;
+    picker.value=String(col);
+    reverse.setAttribute('aria-label', direction===1?'Sort descending':'Sort ascending');
+    reverse.classList.toggle('ascending',direction===1);
     root.querySelectorAll('th[aria-sort]').forEach(h=>h.removeAttribute('aria-sort'));
     th.setAttribute('aria-sort', direction===1?'ascending':'descending');
     const rows = [...body.rows].sort((a,b)=>{
@@ -96,5 +113,7 @@ const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks'
       return direction*(col ? Number(x)-Number(y) : x.localeCompare(y));
     });
     body.append(...rows);
-  });
+  }
+  headers.forEach(button=>button.onclick=()=>sort(Number(button.dataset.col)));
+  picker.onchange=reverse.onclick=()=>sort(Number(picker.value));
 </script>

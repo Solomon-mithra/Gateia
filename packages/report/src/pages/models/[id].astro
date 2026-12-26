@@ -17,7 +17,7 @@ const passed = tasks.filter(t=>t.track!=='decision' && m.answers[t.id].passed);
         {benchmarks.map(b => <a class="scoreLine" href={'/benchmarks/'+b.id+'/?model='+m.id}>
           {b.name}<strong>{score(m[b.id],b.total)} {m[b.id]!==null && '('+m[b.id]+'/'+b.total+')'}</strong><ArrowRight size={18}/>
         </a>)}
-        <a class="scoreLine" href={'/benchmarks/execution/?model='+m.id+'#tenant_export'}>
+        <a class="scoreLine" href={'/benchmarks/execution/?model='+m.id+'&category=repair'}>
           Code review<strong>{score(m.review,16)} {m.review!==null && '('+m.review+'/16)'}</strong><ArrowRight size={18}/>
         </a>
         <p class="note">The four code reviews cover the same repairs as the execution benchmark.</p>

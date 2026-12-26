@@ -20,7 +20,7 @@ body,h1,h2,h3,p,pre,ul { margin:0 }
 a,button,summary,label { color:inherit; cursor:pointer; text-decoration:none; transition:color .15s,background-color .15s,transform .15s }
 button, input, select { font:inherit; color:inherit }
 button { background:none; padding:0; border:0 }
-a:hover,summary:hover,button:hover,.active,[aria-current] { color:var(--blue) }
+a:hover,summary:hover,button:hover,.active,[aria-current=page] { color:var(--blue) }
 button:active,.download:active { transform:scale(.97) }
 :focus-visible { outline:3px solid var(--cornflower); outline-offset:3px }
 [hidden],.mobileMenu {display:none!important}
@@ -68,8 +68,9 @@ h3 {font-size:23px}
 .filters>div {right:0;width:max-content;max-width:calc(100vw - 40px)}
 input {accent-color:var(--blue);width:17px;height:17px;margin:0}
 .filters button {color:var(--blue);width:100%}
-.charts {display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);padding:1px;border-radius:13px;overflow:hidden}
-.chart {background:var(--paper);padding:25px clamp(20px,2vw,34px) 21px;min-width:0}
+.charts {display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:13px;overflow:hidden} /* taste-skill-ignore: shared chart enclosure */
+.chart+.chart {border-left:1px solid var(--line)} /* taste-skill-ignore: chart columns */
+.chart {padding:25px clamp(20px,2vw,34px) 21px;min-width:0}
 
 .chart h3 a {gap:10px}
 .chart h3 svg {color:var(--blue)}
@@ -77,7 +78,7 @@ input {accent-color:var(--blue);width:17px;height:17px;margin:0}
 .chart h3 a:hover .arrow {transform:translate(2px,-2px); color:var(--blue)}
 .chart p { font-size:14px; color:var(--dusk); margin:7px 0 14px }
 .result { display:grid; grid-template-columns:1fr auto; align-items:center; gap:7px 10px; padding:10px 0; font-size:15px }
-.model { gap:10px; font-weight:500; letter-spacing:-.015em; line-height:1.38 }
+.model { overflow-wrap:anywhere; gap:10px; font-weight:500; letter-spacing:-.015em; line-height:1.38 }
 .model img {object-fit:contain;flex:none}
 .result strong {font-weight:630}
 .track { grid-column:1/-1; background:var(--wash); border-radius:3px; overflow:hidden; height:9px }
@@ -97,12 +98,13 @@ td:last-child,th:last-child {padding-right:22px}
 th button {gap:5px; margin-left:auto}
 th:first-child button {margin-left:0}
 thead svg {color:var(--dusk)}
+th[aria-sort=ascending] svg {transform:rotate(180deg)}
 th[aria-sort] button,th[aria-sort] svg {color:var(--blue)}
 tbody tr {border-top:1px solid var(--line)} /* taste-skill-ignore: interactive controls and data table */
 tbody tr:hover {background:var(--mist)}
 small,.note {font-size:14px; font-weight:400; color:var(--dusk)}
 .model small {display:block;margin-top:3px}
-.note {margin-top:18px;max-width:84ch}
+.note {font-size:16px;margin-top:18px;max-width:56ch;color:var(--ink)}
 footer {background:var(--mist)}
 footer .wrap {gap:28px;padding-block:38px;flex-wrap:wrap;font-size:14px}
 footer a {gap:7px}
@@ -111,6 +113,7 @@ footer .brand {margin-right:auto;font-size:25px}
   :root {--gutter:3.5vw}
   .chart { padding-inline:18px }
   .result,table,thead {font-size:14px}
+  .result .model {min-height:39px}
   td,th {padding-inline:8px}
   .hero p {max-width:51%}
   .scene {left:44%}
@@ -126,7 +129,6 @@ footer .brand {margin-right:auto;font-size:25px}
   .model {gap:6px}
   .model img {width:18px;height:18px}
   .result {gap:7px}
-  .result .model {min-height:38px}
   .hero h1 {max-width:11em}
   .hero p {max-width:55%}
   .scene {left:48%}
@@ -138,7 +140,7 @@ footer .brand {margin-right:auto;font-size:25px}
   tbody tr th:first-child {grid-column:1/-1;padding:14px 0 0;border-top:1px solid var(--line);font-size:16px} /* taste-skill-ignore: interactive controls and data table */
   tbody td,tbody td:last-child {padding:0;display:block;text-align:left}
   td:before {display:block;content:attr(data-label);font-size:13px;color:var(--dusk)}
-  td small {font-size:13px}
+  td small {font-size:13px;display:block}
 }
 @media (max-width:800px) {
   .top {height:66px;gap:18px}
@@ -176,6 +178,7 @@ footer .brand {margin-right:auto;font-size:25px}
   .filters summary {padding:11px 10px;gap:7px}
   .charts {grid-template-columns:1fr}
   .chart {padding:22px 19px 16px}
+  .chart+.chart {border-left:0;border-top:1px solid var(--line)} /* taste-skill-ignore: chart separator */
 
   .chart h3 a {gap:9px}
   .chart h3 svg:first-child {display:block}
@@ -267,4 +270,17 @@ article pre {background:var(--mist);padding:18px;margin-bottom:12px;border-radiu
   .task summary small {font-size:13px}
   .prompt,.assessment,article pre {padding:14px}
   .article {padding-bottom:30px}
+}
+.reading {padding:34px 3%;background:var(--wash);display:grid;grid-template-columns:35% 1fr;gap:28px;margin-top:40px}
+.reading p {max-width:55ch;margin-bottom:16px}
+@media(max-width:750px) {
+  .reading {grid-template-columns:1fr;padding:22px;gap:16px}
+}
+.mobileSort,th .sorted,th[aria-sort] .unsorted {display:none}
+th[aria-sort] .sorted {display:block}
+@media(max-width:980px) {
+  .mobileSort {display:flex;gap:10px;align-items:center;font-size:14px;padding-bottom:10px}
+  #sort {flex:1}
+  #direction {display:grid;place-items:center;background:var(--wash);width:42px;height:42px;border-radius:6px}
+  #direction.ascending svg {transform:rotate(180deg)}
 }

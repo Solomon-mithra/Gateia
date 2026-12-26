@@ -79,6 +79,8 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
   const category = document.querySelector<HTMLSelectElement>('#category')!;
   function update() {
     const params = new URLSearchParams(location.search);
+    const value = params.get('category');
+    category.value = [...category.options].some(o=>o.value===value) ? value! : '';
     const selected = choices.find(c=>c.dataset.choice===params.get('model')) ?? choices[0];
     const model = selected.dataset.choice;
     choices.forEach(c=>c.setAttribute('aria-current', String(c===selected)));
@@ -93,11 +95,20 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
   choices.forEach(choice => choice.onclick=e=>{
     if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    history.pushState(null,'',choice.href);
+    const url = new URL(choice.href);
+    if(category.value) url.searchParams.set('category',category.value);
+    history.pushState(null,'',url);
     update();
   });
   window.addEventListener('popstate',update);
-  category.onchange=update;
+  category.onchange=()=>{
+    const url = new URL(location.href);
+    url.hash='';
+    if(category.value) url.searchParams.set('category',category.value);
+    else url.searchParams.delete('category');
+    history.replaceState(null,'',url);
+    update();
+  };
   update();
   const linked = cases.find(t=>'#'+t.id===location.hash);
   if(linked) {

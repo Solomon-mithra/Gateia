@@ -30,8 +30,10 @@ An independent worker checks source evidence. The maintainer verifies the number
 ## Phase 3 · Verification
 - [ ] **3.1** Check data, responsive layouts, navigation, downloads and interactions. Record reproducible checks and refresh instructions.
 
-- [ ] **3.2** Refresh newly completed runs and keep pending scores distinct from zero.
+- [x] **3.2** Refresh newly completed runs and keep pending scores distinct from zero. (38c2888)
 - [ ] **3.3** Improve readable chart spacing, mobile sorting and comparison notes after screenshot review.
+
+- [ ] **3.4** Resolve the build dependency conflict with the older library test runner and verify a clean install.
 
 ## Rounds
 
