@@ -54,4 +54,6 @@ The release keeps the reviewed six-model snapshot and existing scoring. Use the 
 - [x] **4.1** Set the browser theme and provide square browser and home screen icons. (3e81dc9)
 - [x] **4.2** Add unique search descriptions, canonical URLs, crawl discovery and structured data. (dd728c4)
 - [x] **4.3** Add a branded link preview and social metadata. (b2dfbbf)
-- [ ] **4.4** Verify production pages, metadata, mobile navigation, data integrity and downloads.
+- [x] **4.4** Verify production pages, metadata, mobile navigation, data integrity and downloads. (fb1bdc0)
+
+The production build passed the 27 workspace tests and browser checks at five widths. The sitemap lists all 12 report pages and excludes the custom error page. The CSV and JSON files match the previous build byte for byte. The report workspace audit still lists the five SVG build dependency findings recorded above.

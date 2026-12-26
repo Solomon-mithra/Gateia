@@ -12,6 +12,8 @@
 
 </div>
 
+**[Small AI model benchmarks](packages/report/README.md)** compare local models across 60 engineering tasks on a 6 GB laptop GPU. The report includes interactive scores, individual answers and downloadable results.
+
 ---
 
 **Gateia** is a deterministic verification layer for AI applications. It acts as a final, immutable security gate between your models and your customers.
