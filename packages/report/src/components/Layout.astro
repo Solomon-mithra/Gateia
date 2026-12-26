@@ -13,14 +13,20 @@ const path = Astro.url.pathname;
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#1b2cc1"/>
+  <meta name="application-name" content="Gateia"/>
+  <meta name="apple-mobile-web-app-title" content="Gateia"/>
   <meta name="description" content={description}/>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <link rel="manifest" href="/site.webmanifest"/>
   <title>{title} | Gateia</title>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="wrap top">
-    <a class="brand" href="/"><img src="/favicon.svg" width="36" height="33" alt=""/>Gateia</a>
+    <a class="brand" href="/"><img src="/gateia.svg" width="36" height="33" alt=""/>Gateia</a>
     <button class="mobileMenu" aria-expanded="false" aria-controls="nav" aria-label="Navigation"><Menu/></button>
     <nav id="nav">
       <a href="/" aria-current={path==='/'?'page':undefined}>Overview</a>
@@ -37,7 +43,7 @@ const path = Astro.url.pathname;
   </header>
   <main id="content"><slot/></main>
   <footer><div class="wrap">
-    <a class="brand" href="/"><img src="/favicon.svg" width="30" height="27" alt=""/>Gateia</a>
+    <a class="brand" href="/"><img src="/gateia.svg" width="30" height="27" alt=""/>Gateia</a>
     <a href="/methodology/">Methodology</a>
     <a href="/about/">About the project</a>
     <a href="/results.json" download>Full data (JSON) <Download size={15}/></a>
