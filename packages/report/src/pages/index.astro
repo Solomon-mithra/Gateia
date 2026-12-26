@@ -3,9 +3,9 @@ import Layout from '../components/Layout.astro';
 import ModelLabel from '../components/Model.astro';
 import Chart from '../components/Chart.astro';
 import { benchmarks, models, score } from '../report';
-import { Cpu, Layers, ArrowDownUp, ArrowDown, ChevronDown, SlidersHorizontal, ArrowRight, Check } from '@lucide/astro';
-const metrics = [...benchmarks, {id:'review',name:'Review',total:16}] as const;
-const headers = ['Model', ...metrics.map(b=>b.id==='design'?'Design':b.name), 'Blanks', 'Speed', 'Peak VRAM'];
+import { Cpu, Layers, ArrowDownUp, ArrowDown, ChevronDown, SlidersHorizontal, ArrowRight, Check, Search } from '@lucide/astro';
+const metrics = benchmarks;
+const headers = ['Model', ...metrics.map(b=>b.id==='design'?'Design':b.id==='review'?'Review':b.name), 'Blanks', 'Speed', 'Peak VRAM'];
 const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
 ---
 <Layout title="Small AI model benchmarks on a 6 GB laptop GPU"
@@ -21,16 +21,23 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
     </div>
   </section>
   <div class="wrap report">
-    {!models.length && <section class="reading" id="models">
-      <h2>New evaluations in progress</h2>
-      <div><p>We’re rerunning all 60 tasks without per-task generation limits. Results appear here after automated checks and blind review.</p>
-      <a class="more" href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
-    </section>}
-    <div hidden={!models.length}>
+    <div class="finder" hidden={!models.length}>
+      <label class="searchBox"><Search size={19}/><input id="find-model" type="search" autocomplete="off" placeholder="Search models by name or provider" aria-label="Find a model" aria-controls="matches" aria-expanded="false" role="combobox" aria-autocomplete="list" disabled={!models.length}/></label>
+      <div id="matches" role="listbox" aria-label="Model matches" hidden>
+        {models.map(m=><a id={'match-'+m.id} data-query={[m.name,m.provider,m.tag].join(' ')} role="option" tabindex="-1" aria-selected="false" href={'/models/'+m.id+'/'}>
+          <ModelLabel model={m} version/><ArrowRight size={16}/>
+        </a>)}
+        <p role="status" hidden>No matching models</p>
+      </div>
+    </div>
     <div class="tools">
       <h2>Benchmark results</h2>
-      <div class="controls" data-ui>
-        <div class="switch" role="group" aria-label="Score display">
+      <div class="controls" data-ui hidden={!models.length}>
+        <div class="switch order" role="group" aria-label="Ranking">
+          <button aria-pressed="true" value="top">Top</button>
+          <button aria-pressed="false" value="recent" title="Most recently tested">Recent</button>
+        </div>
+        <div class="switch units" role="group" aria-label="Score display">
           <button aria-pressed="true" value="percent">Percentage</button>
           <button aria-pressed="false" value="points">Points</button>
         </div>
@@ -44,8 +51,18 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
       </div>
     </div>
     <div class="charts">{benchmarks.map(b => <Chart benchmark={b}/>)}</div>
-    <section class="comparison" id="models">
+    {!models.length && <section class="reading" id="models">
+      <h2>New evaluations in progress</h2>
+      <div><p>We’re rerunning all 60 tasks without per-task generation limits. Results appear here after automated checks and blind review.</p>
+      <a class="more" href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
+    </section>}
+    <div hidden={!models.length}>
+    <section class="comparison" id={models.length ? "models" : undefined}>
       <div class="tools"><h2>Model comparison</h2><a href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
+      <div class="tableSearch">
+        <label class="searchBox"><Search size={18}/><input id="compare-models" type="search" autocomplete="off" placeholder="Filter models" aria-label="Filter model comparison"/></label>
+        <span role="status" id="match-count"></span>
+      </div>
       <div class="mobileSort">
         <label for="sort">Sort by</label>
         <select id="sort">{headers.map((label,i)=><option value={i} selected={i===1}>{label}</option>)}</select>
@@ -57,9 +74,9 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
             <button data-col={i}>{name} <ArrowDownUp class="unsorted" size={14}/><ArrowDown class="sorted" size={14}/></button>
           </th>)}</tr></thead>
           <tbody>
-            {comparison.map(m => <tr data-model={m.id}>
+            {comparison.map(m => <tr data-model={m.id} data-query={[m.name,m.provider,m.tag].join(" ")}>
               <th scope="row" data-sort={m.name}><a href={'/models/'+m.id+'/'}><ModelLabel model={m} version/></a></th>
-              {metrics.map(b => <td data-sort={m[b.id]??-1} data-label={b.id==='design'?'Design':b.name}>
+              {metrics.map(b => <td data-sort={m[b.id]??-1} data-label={b.id==='design'?'Design':b.id==='review'?'Review':b.name}>
                 {m[b.id]===null ? 'Pending' : <>
                   <span class="percent">{score(m[b.id],b.total)}</span>
                   <span class="points">{m[b.id]}/{b.total}</span>
@@ -72,6 +89,7 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
           </tbody>
         </table>
       </div>
+      <button class="expand" id="more-models" hidden>Load more models</button>
       <p class="note">Review covers the four security repairs in execution. Speed and memory use are measured separately from quality.</p>
     </section>
     <section class="reading">
@@ -86,19 +104,102 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
 </Layout>
 <script>
   const root = document.querySelector('.report')!;
-  const modes = root.querySelectorAll<HTMLButtonElement>('.switch button');
+  const modes = root.querySelectorAll<HTMLButtonElement>('.units button');
   modes.forEach(button => button.onclick = () => {
     modes.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
     root.classList.toggle('showPoints', button.value==='points');
   });
+  const finder = root.querySelector<HTMLElement>('.finder')!;
+  const field = finder.querySelector('input')!;
+  const matches = finder.querySelector<HTMLElement>('#matches')!;
+  const links = [...matches.querySelectorAll('a')];
+  const matchesQuery = (el: HTMLElement, value: string) => value.trim().toLowerCase().split(/\s+/)
+    .every(word => el.dataset.query!.toLowerCase().includes(word));
+  let active: HTMLAnchorElement | undefined;
+  function highlight(link?: HTMLAnchorElement) {
+    active?.setAttribute('aria-selected','false');
+    active = link;
+    if (!link) return field.removeAttribute('aria-activedescendant');
+    link.setAttribute('aria-selected','true');
+    field.setAttribute('aria-activedescendant',link.id);
+    link.scrollIntoView({block:'nearest'});
+  }
+  function popup(open: boolean) {
+    matches.hidden = !open;
+    field.setAttribute('aria-expanded',String(open));
+    highlight();
+    if (!open) return;
+    links.forEach(link => link.hidden = !matchesQuery(link,field.value));
+    matches.querySelector('p')!.hidden = links.some(l=>!l.hidden);
+    matches.scrollTop = 0;
+  }
+  field.onfocus = field.onclick = field.oninput = () => popup(true);
+  field.onkeydown = e => {
+    if (e.key==='Escape') { e.preventDefault(); popup(false); return; }
+    if (e.key==='Tab') return popup(false);
+    if (!['ArrowDown','ArrowUp','Enter'].includes(e.key)) return;
+    e.preventDefault();
+    if (matches.hidden) popup(true);
+    const visible = links.filter(l=>!l.hidden);
+    if (!visible.length) return;
+    if (e.key==='Enter') return (active ?? visible[0]).click();
+    const step = e.key==='ArrowDown' ? 1 : -1;
+    const pos = active ? visible.indexOf(active) : step===1 ? -1 : 0;
+    highlight(visible[(pos + step + visible.length) % visible.length]);
+  };
+  document.addEventListener('pointerdown', e => { if (!finder.contains(e.target as Node)) popup(false); });
+  const tableField = root.querySelector<HTMLInputElement>('#compare-models')!;
+  const more = root.querySelector<HTMLButtonElement>('#more-models')!;
+  const charts = [...root.querySelectorAll<HTMLElement>('.chart')];
+  const order = [...root.querySelectorAll<HTMLButtonElement>('.order button')];
   const inputs = [...root.querySelectorAll<HTMLInputElement>('.filters input')];
+  let tableLimit = 10;
   function filter() {
     const shown = new Set(inputs.filter(i=>i.checked).map(i=>i.value));
     for (const input of inputs) input.disabled = shown.size === 1 && input.checked;
     document.querySelector('#selection')!.textContent = shown.size===inputs.length ? 'All models' : shown.size + (shown.size===1?' model':' models');
-    root.querySelectorAll<HTMLElement>('[data-model]').forEach(el => el.hidden=!shown.has(el.dataset.model!));
+    for (const chart of charts) {
+      let count = 0;
+      const limit = Number(chart.dataset.limit || 5);
+      for (const item of chart.querySelectorAll<HTMLElement>('.result')) {
+        item.hidden = !shown.has(item.dataset.model!) || ++count > limit;
+      }
+      const button = chart.querySelector<HTMLButtonElement>('.expand')!;
+      button.hidden = count<=5;
+      button.textContent = count>limit ? 'Load more' : 'Show fewer';
+      button.setAttribute('aria-label',button.textContent+' '+chart.querySelector('h3')!.textContent!.trim()+' results');
+    }
+    let total = 0;
+    root.querySelectorAll<HTMLElement>('tbody tr').forEach(row => {
+      row.hidden = !shown.has(row.dataset.model!) || !matchesQuery(row,tableField.value) || ++total > tableLimit;
+    });
+    more.hidden = total <= 10;
+    more.textContent = total>tableLimit ? 'Load more models' : 'Show fewer models';
+    root.querySelector('#match-count')!.textContent = total ? 'Showing '+Math.min(total,tableLimit)+' of '+total : 'No matching models';
   }
-  inputs.forEach(i=>i.onchange=filter);
+  order.forEach(button => button.onclick = () => {
+    order.forEach(b => b.setAttribute('aria-pressed',String(b===button)));
+    charts.forEach(chart => {
+      const list = chart.querySelector('.standings')!;
+      const rows = [...list.querySelectorAll<HTMLElement>('.result')];
+      rows.sort((a,b)=>button.value==='recent'
+        ? Date.parse(b.dataset.started!) - Date.parse(a.dataset.started!)
+        : Number(a.dataset.rank) - Number(b.dataset.rank));
+      list.append(...rows);
+      chart.dataset.limit='5';
+    });
+    filter();
+  });
+  charts.forEach(chart=>{
+    const expand = chart.querySelector<HTMLButtonElement>('.expand')!;
+    expand.onclick = () => {
+      chart.dataset.limit=String(expand.textContent==='Load more' ? Number(chart.dataset.limit||5)+5 : 5);
+      filter();
+    };
+  });
+  tableField.oninput=()=>{ tableLimit=10; filter(); };
+  more.onclick=()=>{ tableLimit=more.textContent==='Load more models' ? tableLimit+10 : 10; filter(); };
+  inputs.forEach(i=>i.onchange=()=>{ tableLimit=10; filter(); });
   document.querySelector<HTMLButtonElement>('#all')!.onclick = () => {
     inputs.forEach(input => input.checked=true);
     filter();
@@ -122,6 +223,7 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
       return direction*(col ? Number(x)-Number(y) : x.localeCompare(y));
     });
     body.append(...rows);
+    filter();
   }
   headers.forEach(button=>button.onclick=()=>sort(Number(button.dataset.col)));
   picker.onchange=reverse.onclick=()=>sort(Number(picker.value));

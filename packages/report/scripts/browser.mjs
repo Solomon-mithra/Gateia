@@ -24,7 +24,7 @@ try {
   await visit('/');
   const theme = await page.locator('meta[name="theme-color"]').getAttribute('content');
   assert.equal(theme, '#1b2cc1');
-  assert.equal(await page.locator('.track span').first().evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(27, 44, 193)');
+  if(count) assert.equal(await page.locator('.track span').first().evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(27, 44, 193)');
   const manifest = await (await page.request.get('/site.webmanifest')).json();
   assert.equal(manifest.theme_color, theme);
   for (const icon of manifest.icons) assert.ok((await page.request.get(icon.src)).ok());
@@ -35,41 +35,79 @@ try {
     return [img.naturalWidth,img.naturalHeight];
   });
   assert.deepEqual(dimensions,[1200,630]);
-  assert.equal(await page.locator('.result').count(),3*count);
-  await page.getByRole('button',{name:'Points'}).click();
-  assert.deepEqual(await page.locator('.chart h3 a').allTextContents(), ['Decisions','System design','Execution']);
-  assert.deepEqual((await page.locator('thead button').allTextContents()).slice(1,4).map(s=>s.trim()), ['Decisions','Design','Execution']);
-  for (const [index, metric, total] of [[0,'decisions',26],[1,'design',44],[2,'execution',23]]) {
-    for (const m of snapshot.models) {
-      const row = page.locator('.chart').nth(index).locator('[data-model="'+m.id+'"] strong');
-      assert.equal(await row.innerText(),m[metric]===null?'Pending':m[metric]+'/'+total);
+  assert.equal(await page.locator('.result').count(),4*count);
+  if (count) {
+    const firstChart = page.locator('.chart').first();
+    assert.equal(await page.locator('.result:visible').count(),4*Math.min(5,count));
+    assert.equal(await page.locator('tbody tr:visible').count(),Math.min(count,10));
+    if (count>5) {
+      await firstChart.locator('.expand').click();
+      assert.equal(await firstChart.locator('.result:visible').count(),Math.min(count,10));
+      assert.equal(await page.locator('.chart').last().locator('.result:visible').count(),5);
     }
+    if (count>10) {
+      await page.locator('#more-models').click();
+      assert.equal(await page.locator('tbody tr:visible').count(),Math.min(count,20));
+    }
+    await page.getByRole('button',{name:'Recent'}).click();
+    const recent = await firstChart.locator('.result:visible').evaluateAll(rows=>rows.map(el=>Date.parse(el.dataset.started)));
+    assert.deepEqual(recent, snapshot.models.map(m=>Date.parse(m.started)).sort((a,b)=>b-a).slice(0,5));
+    await page.getByRole('button',{name:'Top',exact:true}).click();
+    await page.getByRole('button',{name:'Points'}).click();
+    assert.deepEqual(await page.locator('.chart h3 a').allTextContents(), ['Decisions','System design','Execution','Code review']);
+    for (const [index, metric, total] of [[0,'decisions',26],[1,'design',44],[2,'execution',23],[3,'review',16]]) {
+      const data = await page.locator('.chart').nth(index).locator('.result').evaluateAll(rows=>rows.map(row=>[row.dataset.model,row.querySelector('.points').textContent]));
+      const values = data.map(([id,points])=>{
+        const value = snapshot.models.find(m=>m.id===id)[metric];
+        assert.equal(points, value+'/'+total);
+        return value;
+      });
+      assert.deepEqual(values, [...values].sort((a,b)=>b-a));
+    }
+    if(count>1){
+      await page.locator('.filters summary').click();
+      await page.locator('.filters input').first().uncheck();
+      assert.equal(await page.locator('.result:visible').count(),4*Math.min(count-1,5));
+      assert.equal(await page.locator('tbody tr:visible').count(),Math.min(count-1,10));
+      await page.locator('#all').click();
+      await page.keyboard.press('Escape');
+    }
+    const search=page.locator('#compare-models');
+    await search.fill('nonexistent-model-000');
+    assert.equal(await page.locator('tbody tr:visible').count(),0);
+    const target=snapshot.models[0];
+    await search.fill(target.tag);
+    assert.equal(await page.locator('tbody tr:visible').count(),1);
+    await search.fill('');
+    await page.getByRole('button',{name:'Speed'}).click();
+    assert.equal(Number(await page.locator('tbody tr:first-child td[data-label="Speed"]').getAttribute('data-sort')),Math.max(...snapshot.models.map(m=>m.speed)));
+    const jump=page.locator('#find-model');
+    await jump.fill(target.tag);
+    await jump.press('ArrowDown');
+    await jump.press('Enter');
+    await page.waitForURL('**/models/'+target.id+'/');
+    await visit('/');
+    const result=page.locator('.chart').last().locator('.result:visible').first();
+    const id=await result.getAttribute('data-model');
+    await result.click();
+    await page.waitForSelector('[data-choice="'+id+'"][aria-current="true"]');
+    assert.equal(await page.locator('.task:visible').count(),4);
+    await page.locator('#tenant_export summary').click();
+    assert.equal(await page.locator('#tenant_export article:visible').count(),1);
+    assert.match(await page.locator('#tenant_export article:visible').innerText(),/Code review/);
+    await page.locator('[data-choice=""]').click();
+    assert.equal(await page.locator('#tenant_export article:visible').count(),count);
+    await page.goBack();
+    await page.waitForSelector('[data-choice="'+id+'"][aria-current="true"]');
+    await visit('/');
+  } else {
+    assert.ok(await page.getByText('New evaluations in progress').isVisible());
   }
-  await page.locator('.filters summary').click();
-  await page.locator('.filters input').first().uncheck();
-  assert.equal(await page.locator('.result:visible').count(),3*(count-1));
-  assert.equal(await page.locator('tbody tr:visible').count(),count-1);
-  await page.locator('#all').click();
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('tbody tr:visible').count(),count);
-  await page.getByRole('button',{name:'Speed'}).click();
-  assert.equal(Number(await page.locator('tbody tr:first-child td[data-label="Speed"]').getAttribute('data-sort')),Math.max(...snapshot.models.map(m=>m.speed)));
   const [download] = await Promise.all([page.waitForEvent('download'),page.locator('.download').click()]);
   assert.equal(readFileSync(await download.path(),'utf8').trim().split(/\r?\n/).length,1+count*60);
   assert.deepEqual(await (await page.request.get('/results.json')).json(),snapshot);
-  await page.locator('.chart').last().locator('[data-model="qwen"]').click();
-  await page.waitForSelector('[data-choice="qwen"][aria-current="true"]');
-  await page.selectOption('#category','repair');
-  assert.equal(await page.locator('.task:visible').count(),4);
-  await page.locator('#tenant_export summary').click();
-  assert.equal(await page.locator('#tenant_export article:visible').count(),1);
-  assert.match(await page.locator('#tenant_export article:visible').innerText(),/23\/23 checks passed/);
-  await page.locator('[data-choice=""]').click();
-  assert.equal(await page.locator('#tenant_export article:visible').count(),count);
-  await page.goBack();
-  await page.waitForSelector('[data-choice="qwen"][aria-current="true"]');
   const routes = ['/','/about/','/methodology/','/benchmarks/execution/#unbilled',
-      '/benchmarks/decisions/','/benchmarks/design/',...snapshot.models.map(m=>'/models/'+m.id+'/')];
+      '/benchmarks/decisions/','/benchmarks/design/','/benchmarks/review/',...snapshot.models.map(m=>'/models/'+m.id+'/')];
   const titles = new Set(), descriptions = new Set();
   for (const route of routes) {
     await visit(route);
@@ -112,18 +150,20 @@ try {
   assert.equal(titles.size,routes.length);
   assert.equal(descriptions.size,routes.length);
   await visit('/');
+  if (count) {
   await page.selectOption("#sort","6");
   const speed = () => page.locator("tbody tr:first-child td[data-label=Speed]").getAttribute("data-sort");
   assert.equal(Number(await speed()),Math.max(...snapshot.models.map(m=>m.speed)));
   await page.locator("#direction").click();
   assert.equal(Number(await speed()),Math.min(...snapshot.models.map(m=>m.speed)));
+  }
   await page.locator('.mobileMenu').click();
   await page.locator('nav summary').click();
   await page.getByRole('link',{name:'Decisions',exact:true}).first().click();
   await page.waitForURL('**/benchmarks/decisions/');
   assert.equal(await page.locator('.task').count(),26);
   assert.deepEqual(errors,[]);
-  console.log('Passed browser checks for',count,'models, 3 benchmarks, 5 widths, model filters, sorting, history, navigation and downloads.');
+  console.log('Passed browser checks for',count,'models, 4 benchmarks, 5 widths, model filters, sorting, history, navigation and downloads.');
 } finally {
   await browser.close();
 }

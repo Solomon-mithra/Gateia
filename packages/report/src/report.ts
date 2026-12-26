@@ -25,9 +25,12 @@ export const benchmarks = [
   { id: 'execution', name: 'Execution', total: 23, note: '23 tasks · All checks must pass',
     tracks: ['code','repair','sql','git'],
     description: 'Can a model deliver a working solution? We run its first answer against hidden tests for algorithms, security fixes, SQL queries and Git conflicts.' },
+  { id: 'review', name: 'Code review', total: 16, note: '4 security repairs · 16 points',
+    tracks: ['repair'],
+    description: 'Can a model diagnose a security issue and explain a safe fix? A blind judge scores diagnosis, complexity, regression tests and implementation quality separately from automated execution.' },
 ] as const;
 export type Benchmark = (typeof benchmarks)[number];
-export type Metric = Benchmark['id'] | 'review';
+export type Metric = Benchmark['id'];
 export interface Attempt {
   answer: string;
   tokens: number;

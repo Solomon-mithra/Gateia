@@ -1,19 +1,20 @@
 ---
-import { ArrowUpRight, CodeXml, Workflow, Waypoints } from '@lucide/astro';
+import { ArrowUpRight, ClipboardCheck, CodeXml, Workflow, Waypoints } from '@lucide/astro';
 import { models, score, type Benchmark } from '../report';
 import ModelLabel from './Model.astro';
 interface Props { benchmark: Benchmark }
 const { benchmark: b } = Astro.props;
-const Icon = { execution: CodeXml, decisions: Waypoints, design: Workflow }[b.id];
+const Icon = { review: ClipboardCheck, execution: CodeXml, decisions: Waypoints, design: Workflow }[b.id];
 const ordered = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
 const url = '/benchmarks/'+b.id+'/';
 ---
 <section class="chart" data-ui>
   <h3><a href={url}><Icon size={23}/>{b.name}<ArrowUpRight class="arrow" size={19}/></a></h3>
   <p>{b.note}</p>
-  {ordered.map(m => {
+  <div class="standings">
+  {ordered.map((m,i) => {
     const v = m[b.id];
-    return <a class="result" data-model={m.id} href={url+'?model='+m.id}>
+    return <a class="result" data-model={m.id} data-rank={i} data-started={m.started} hidden={i>=5} href={url+'?model='+m.id}>
       <ModelLabel model={m}/>
       <strong>{v===null ? 'Pending' : <>
         <span class="percent">{score(v,b.total)}</span>
@@ -22,4 +23,6 @@ const url = '/benchmarks/'+b.id+'/';
       <span aria-hidden="true" class="track"><span style={{width: ((v ?? 0)*100/b.total)+'%'}}></span></span>
     </a>
   })}
+  </div>
+  <button class="expand" hidden={ordered.length<=5} aria-label={'Load more '+b.name+' results'}>Load more</button>
 </section>

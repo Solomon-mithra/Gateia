@@ -10,6 +10,7 @@ export function getStaticPaths() {
 }
 const { b } = Astro.props;
 const cases = tasks.filter(t => b.tracks.some(track=>track===t.track));
+const judged = b.id === 'design' || b.id === 'review';
 const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
 ---
 <Layout title={b.name+' benchmark for small AI models'} description={b.description}>
@@ -37,12 +38,12 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
           <summary>
             <span>{taskName(t.id)}<small>{t.domain || tracks[t.track]}</small></span>
             <span class="outcome" data-total>
-              {!ranked.length ? 'Awaiting results' : b.id==='design' ? ranked.filter(m=>m.answers[t.id].mark).length+' graded' : ranked.filter(m=>m.answers[t.id].passed).length+'/'+models.length+' passed'}
+              {!ranked.length ? 'Awaiting results' : judged ? ranked.filter(m=>m.answers[t.id].mark).length+' graded' : ranked.filter(m=>m.answers[t.id].passed).length+'/'+models.length+' passed'}
             </span>
             {ranked.map(m=>{
               const a=m.answers[t.id];
               return <span hidden class="outcome" data-single={m.id}>
-                {!a.answer.trim()?'Blank':t.track==='design' ? (a.mark ? a.mark.score+'/4' : 'Pending') : a.passed?'Passed':'Failed'}
+                {!a.answer.trim()?'Blank':judged ? (a.mark ? a.mark.score+'/4' : 'Pending') : a.passed?'Passed':'Failed'}
               </span>
             })}
             <ChevronDown size={18}/>
@@ -53,7 +54,7 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
             return <article data-attempt={m.id}>
               <div class="tools">
                 <a href={'/models/'+m.id+'/'}><ModelLabel model={m}/></a>
-                <strong>{t.track==='design' ? (a.mark ? a.mark.score+'/4 points' : 'Pending') : a.passed?'Passed':'Failed'}</strong>
+                <strong>{judged ? (a.mark ? a.mark.score+'/4 points' : 'Pending') : a.passed?'Passed':'Failed'}</strong>
               </div>
               {a.fixtures != null && <p>{a.matched}/{a.fixtures} checks passed</p>}
               {a.correct && <p>Selected {a.choice ?? 'no option'} · Correct answer {a.correct}</p>}

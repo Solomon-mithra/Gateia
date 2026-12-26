@@ -23,14 +23,10 @@ import { ArrowRight } from '@lucide/astro';
         {b.id==='execution' && <p>Each of the 8 algorithm problems, 4 security repairs, 7 SQLite tasks and 4 Git conflicts earns one point only if every required check passes. A solution that passes four of five checks earns zero.</p>}
         {b.id==='decisions' && <p>Each match earns one point out of 26. A malformed response earns zero. A uniform random guess would average 25%. The explanation remains available for inspection.</p>}
         {b.id==='design' && <p>Eleven memos earn up to 44 points. Each criterion earns 1 for a specific correct answer, 0.5 for useful but incomplete evidence and 0 for missing, wrong or unsafe advice. Calculations need the right quantities and units.</p>}
+        {b.id==='review' && <p>Each repair can earn four points. A regression earns full credit only when verified against the original, repaired and reference behavior. These four tasks also count toward execution.</p>}
         <a class="more" href={'/benchmarks/'+b.id+'/'}>Explore {b.name.toLowerCase()} <ArrowRight size={17}/></a>
       </div>
     </section>)}
-    <section>
-      <h2>Code review</h2>
-      <div><p>The judge also scores the four security repairs on diagnosis, complexity, regression tests and implementation quality. A regression earns full credit only when verified against the old, new and reference behavior.</p>
-      <p>These 16 points describe the same submissions tested under execution. We report them separately. Risk flags identify specific unsafe recommendations and carry no extra penalty.</p></div>
-    </section>
     <section>
       <h2>Reading the results</h2>
       <div>
