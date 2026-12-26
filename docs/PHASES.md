@@ -20,7 +20,7 @@ An independent worker checks source evidence. The maintainer verifies the number
 - [x] **0.1** Define scope, decisions and checks. (ed26338)
 
 ## Phase 1 · Foundation
-- [ ] **1.1** Generate an npm workspace for the report and confirm a static build.
+- [x] **1.1** Generate an npm workspace for the report and confirm a static build. (22ad04a)
 - [ ] **1.2** Import a validated, portable snapshot with per-task evidence.
 
 ## Phase 2 · Report

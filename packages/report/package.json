@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "snapshot": "python3 scripts/snapshot.py",
+    "check": "astro check"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.0",
