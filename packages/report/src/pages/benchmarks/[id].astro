@@ -1,0 +1,107 @@
+---
+import { ChevronDown, ArrowRight } from '@lucide/astro';
+import Layout from '../../components/Layout.astro';
+import Intro from '../../components/Intro.astro';
+import ModelLabel from '../../components/Model.astro';
+import { benchmarks, tasks, tracks, taskName, models, score } from '../../report';
+
+export function getStaticPaths() {
+  return benchmarks.map(b => ({params:{id:b.id},props:{b}}));
+}
+const { b } = Astro.props;
+const cases = tasks.filter(t => b.tracks.some(track=>track===t.track));
+const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
+---
+<Layout title={b.name+' benchmark'} description={b.description}>
+  <Intro title={b.name}><p>{b.description}</p></Intro>
+  <div class="wrap evidence">
+    <aside>
+      <h2>Models</h2>
+      <a class="modelLink" href="?" data-choice="">All models</a>
+      {ranked.map(m => <a class="modelLink" href={'?model='+m.id} data-choice={m.id}>
+        <ModelLabel model={m}/><strong>{score(m[b.id],b.total)}</strong>
+      </a>)}
+      <a class="more" href="/methodology/">Scoring methodology <ArrowRight size={16}/></a>
+    </aside>
+    <section>
+      <div class="tools"><h2>Task results</h2>
+        <select id="category" aria-label="Filter task results">
+          <option value="">All tasks</option>
+          {b.id==='execution' && b.tracks.map(track=><option value={track}>{tracks[track]}</option>)}
+          {b.id!=='execution' && [...new Set(cases.map(t=>t.domain))].filter(Boolean).map(domain=><option value={domain}>{domain}</option>)}
+        </select>
+      </div>
+      <p id="context" aria-live="polite">Showing {cases.length} tasks across {models.length} models</p>
+      {cases.map(t=>
+        <details id={t.id} class="task" data-category={b.id==='execution'?t.track:t.domain}>
+          <summary>
+            <span>{taskName(t.id)}<small>{t.domain || tracks[t.track]} · {t.cap.toLocaleString('en-US')} token limit</small></span>
+            <span class="outcome" data-total>
+              {b.id==='design' ? ranked.filter(m=>m.answers[t.id].mark).length+' graded' : ranked.filter(m=>m.answers[t.id].passed).length+'/'+models.length+' passed'}
+            </span>
+            {ranked.map(m=>{
+              const a=m.answers[t.id];
+              return <span hidden class="outcome" data-single={m.id}>
+                {!a.answer.trim()?'Blank':t.track==='design' ? (a.mark ? a.mark.score+'/4' : 'Pending') : a.passed?'Passed':'Failed'}
+              </span>
+            })}
+            <ChevronDown size={18}/>
+          </summary>
+          <div class="prompt"><h3>Prompt</h3><pre>{t.prompt}</pre></div>
+          {ranked.map(m=>{
+            const a=m.answers[t.id];
+            return <article data-attempt={m.id}>
+              <div class="tools">
+                <a href={'/models/'+m.id+'/'}><ModelLabel model={m}/></a>
+                <strong>{t.track==='design' ? (a.mark ? a.mark.score+'/4 points' : 'Pending') : a.passed?'Passed':'Failed'}</strong>
+              </div>
+              {a.fixtures != null && <p>{a.matched}/{a.fixtures} checks passed</p>}
+              {a.correct && <p>Selected {a.choice ?? 'no option'} · Correct answer {a.correct}</p>}
+              {a.detail && <p>{a.detail}</p>}
+              <pre>{a.answer.trim() ? a.answer : 'No final answer returned.'}</pre>
+              <small>{a.tokens} generated tokens · {a.seconds.toFixed(2)} s · {a.tps.toFixed(2)} tok/s{a.reason==='length'?' · Generation limit reached':''}</small>
+              {t.track==='repair' && <p>Regression test {a.regression?'verified':'unverified'}</p>}
+              {a.mark && <div class="assessment">
+                <strong>{t.track==='repair'?'Code review':'Design'} · {a.mark.score}/4{a.mark.risk?' · Risk flagged':''}</strong>
+                <p>{a.mark.note}</p>
+                <ul>{Object.entries(a.mark.criteria).map(([text,points])=><li>{text} <b>{points}/1</b></li>)}</ul>
+              </div>}
+            </article>
+          })}
+        </details>
+      )}
+    </section>
+  </div>
+</Layout>
+<script>
+  const choices = [...document.querySelectorAll<HTMLAnchorElement>('[data-choice]')];
+  const cases = [...document.querySelectorAll<HTMLDetailsElement>('.task')];
+  const category = document.querySelector<HTMLSelectElement>('#category')!;
+  function update() {
+    const params = new URLSearchParams(location.search);
+    const selected = choices.find(c=>c.dataset.choice===params.get('model')) ?? choices[0];
+    const model = selected.dataset.choice;
+    choices.forEach(c=>c.setAttribute('aria-current', String(c===selected)));
+    document.querySelectorAll<HTMLElement>('[data-attempt]').forEach(a=>a.hidden=!!model && a.dataset.attempt!==model);
+    document.querySelectorAll<HTMLElement>('[data-total]').forEach(a=>a.hidden=!!model);
+    document.querySelectorAll<HTMLElement>('[data-single]').forEach(a=>a.hidden=a.dataset.single!==model);
+    cases.forEach(t=>t.hidden=!!category.value && t.dataset.category!==category.value);
+    const count = cases.filter(t=>!t.hidden).length;
+    document.querySelector('#context')!.textContent = count + (count===1?' task':' tasks') + ' · ' +
+      (selected.querySelector('.model')?.textContent?.trim() ?? 'All models');
+  }
+  choices.forEach(choice => choice.onclick=e=>{
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    history.pushState(null,'',choice.href);
+    update();
+  });
+  window.addEventListener('popstate',update);
+  category.onchange=update;
+  update();
+  const linked = cases.find(t=>'#'+t.id===location.hash);
+  if(linked) {
+    linked.open=true;
+    linked.scrollIntoView();
+  }
+</script>

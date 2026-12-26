@@ -1,0 +1,46 @@
+---
+import Layout from '../../components/Layout.astro';
+import Intro from '../../components/Intro.astro';
+import { ArrowRight } from '@lucide/astro';
+import { benchmarks, models, score, tasks, tracks, taskName } from '../../report';
+export function getStaticPaths() {
+  return models.map(model=>({params:{id:model.id},props:{model}}));
+}
+const {model:m}=Astro.props;
+const passed = tasks.filter(t=>t.track!=='decision' && m.answers[t.id].passed);
+---
+<Layout title={m.name}>
+  <Intro title={m.name}><p>{m.tag}</p></Intro>
+  <div class="wrap article">
+    <section><h2>Benchmark scores</h2>
+      <div>
+        {benchmarks.map(b => <a class="scoreLine" href={'/benchmarks/'+b.id+'/?model='+m.id}>
+          {b.name}<strong>{score(m[b.id],b.total)} {m[b.id]!==null && '('+m[b.id]+'/'+b.total+')'}</strong><ArrowRight size={18}/>
+        </a>)}
+        <a class="scoreLine" href={'/benchmarks/execution/?model='+m.id+'#tenant_export'}>
+          Code review<strong>{score(m.review,16)} {m.review!==null && '('+m.review+'/16)'}</strong><ArrowRight size={18}/>
+        </a>
+        <p class="note">The four code reviews cover the same repairs as the execution benchmark.</p>
+      </div>
+    </section>
+    <section><h2>Execution breakdown</h2>
+      <div>
+        {benchmarks[0].tracks.map(track=>{
+          const group=tasks.filter(t=>t.track===track);
+          return <p class="scoreLine">{tracks[track]}<strong>{group.filter(t=>m.answers[t.id].passed).length}/{group.length}</strong></p>
+        })}
+        <p class="note">{passed.length?'Passed every check on these tasks':'No task passed every check.'}</p>
+        {passed.map(t=><a class="more" href={'/benchmarks/execution/?model='+m.id+'#'+t.id}>{taskName(t.id)} <ArrowRight size={15}/></a>)}
+      </div>
+    </section>
+    <section><h2>Run details</h2>
+      <div>
+        <p>{60-m.blanks} of 60 prompts received a final answer. The model hit its generation cap {m.capped} {m.capped===1?'time':'times'}.</p>
+        <p>Median generation speed was {m.speed.toFixed(2)} tokens per second. The highest device reading was {m.peak.toLocaleString('en-US')} MiB {m.sampled?'across periodic and post-request samples':'in post-request samples'}.</p>
+        <p>{m.fullGpu?'Ollama reported full GPU placement on every request.':'Some requests did not confirm full GPU placement.'} Host buffers can still use system memory.</p>
+        <p>Run started {new Date(m.started).toUTCString()}.</p>
+        <small>Ollama manifest digest</small><pre>{m.digest}</pre>
+      </div>
+    </section>
+  </div>
+</Layout>

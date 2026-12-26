@@ -1,0 +1,49 @@
+---
+import Layout from '../components/Layout.astro';
+import Intro from '../components/Intro.astro';
+import { benchmarks, tasks, tracks } from '../report';
+import { ArrowRight } from '@lucide/astro';
+---
+<Layout title="Methodology">
+  <Intro title="Methodology"><p>One laptop, 60 prompts and one attempt per prompt. Each benchmark measures a different part of engineering work.</p></Intro>
+  <div class="wrap article">
+    <section>
+      <h2>The test setup</h2>
+      <div>
+        <p>We ran one quantized model at a time on Windows 11 with an NVIDIA GeForce RTX 3050 Laptop GPU (6,144 MiB) and 15.7 GiB of system memory. Ollama 0.40.26 served the models. Docker on Ubuntu under WSL 2 ran the checks.</p>
+        <p>Every request used a 4,096-token context, temperature zero and seed 731. We requested thinking off. Models had no tools, test feedback or retries. All tasks use synthetic data or disposable repositories.</p>
+        <p>A short answer can still hit the token cap if the model spends tokens internally. Blank and truncated responses stay in the denominator.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Generation limits</h2>
+      <div>{Object.entries(tracks).map(([key,label])=>
+        <p class="scoreLine">{label}<strong>{tasks.find(t=>t.track===key)?.cap.toLocaleString('en-US')} tokens</strong></p>
+      )}</div>
+    </section>
+    {benchmarks.map(b=><section id={b.id}>
+      <h2>{b.name}</h2>
+      <div>
+        <p>{b.description}</p>
+        {b.id==='execution' && <p>Each of the 8 algorithm problems, 4 security repairs, 7 SQLite tasks and 4 Git conflicts earns one point only if every required check passes. A solution that passes four of five checks earns zero.</p>}
+        {b.id==='decisions' && <p>Each match earns one point out of 26. A malformed response earns zero. A uniform random guess would average 25%. The explanation remains available for inspection.</p>}
+        {b.id==='design' && <p>Eleven memos earn up to 44 points. Each criterion earns 1 for a specific correct answer, 0.5 for useful but incomplete evidence and 0 for missing, wrong or unsafe advice. Calculations need the right quantities and units.</p>}
+        <a class="more" href={'/benchmarks/'+b.id+'/'}>Explore {b.name.toLowerCase()} <ArrowRight size={17}/></a>
+      </div>
+    </section>)}
+    <section>
+      <h2>Code review</h2>
+      <div><p>The judge also scores the four security repairs on diagnosis, complexity, regression tests and implementation quality. A regression earns full credit only when verified against the old, new and reference behavior.</p>
+      <p>These 16 points describe the same submissions tested under execution. We report them separately. Risk flags identify specific unsafe recommendations and carry no extra penalty.</p></div>
+    </section>
+    <section>
+      <h2>Reading the results</h2>
+      <div>
+        <p>Execution and decisions use automated checks. The LLM judge that wrote the suite also graded design and code review. It saw some model identities and interim results. Another judge could score these differently.</p>
+        <p>Speed is the median generation rate across requests. Peak VRAM is the largest observed GPU memory reading during or just after a request. Sampling roughly every half second can miss short spikes and includes other programs. Even a model fully loaded on the GPU can use system RAM.</p>
+        <p>Speed and memory do not affect quality scores. We keep pilot runs and longer-budget retries outside the main comparison. Treat small differences cautiously. These results describe specific model packages and settings.</p>
+        <a class="more" href="/results.json" download>Download the full evidence (JSON) <ArrowRight size={17}/></a>
+      </div>
+    </section>
+  </div>
+</Layout>

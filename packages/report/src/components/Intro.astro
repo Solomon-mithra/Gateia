@@ -1,0 +1,12 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<section class="intro">
+  <div class="wrap">
+    <a href="/" class="more"><ArrowLeft size={17}/> Overview</a>
+    <h1>{title}</h1>
+    <slot/>
+  </div>
+</section>

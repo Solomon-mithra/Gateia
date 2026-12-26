@@ -24,7 +24,7 @@ An independent worker checks source evidence. The maintainer verifies the number
 - [x] **1.2** Import a validated, portable snapshot with per-task evidence. (7785cdb)
 
 ## Phase 2 · Report
-- [ ] **2.1** Build the branded overview, interactive comparisons and model table.
+- [x] **2.1** Build the branded overview, interactive comparisons and model table. (fb6a79b)
 - [ ] **2.2** Add benchmark detail, evidence browsing, methodology and project pages.
 
 ## Phase 3 · Verification
