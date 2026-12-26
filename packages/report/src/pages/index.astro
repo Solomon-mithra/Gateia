@@ -8,7 +8,8 @@ const metrics = [...benchmarks, {id:'review',name:'Review',total:16}] as const;
 const headers = ['Model', ...metrics.map(b=>b.id==='design'?'Design':b.name), 'Blanks', 'Speed', 'Peak VRAM'];
 const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
 ---
-<Layout title="Small model benchmarks">
+<Layout title="Small AI model benchmarks on a 6 GB laptop GPU"
+  description="Compare small AI models on 60 software engineering tasks. Explore coding results, technical decisions, system design, speed and GPU memory use on an RTX 3050.">
   <section class="hero">
     <div class="scene"><img src="/array-blue.webp" fetchpriority="high" alt="Satellite dishes facing the sky beneath snowy peaks" /></div>
     <div class="wrap">

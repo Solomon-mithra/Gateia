@@ -51,7 +51,7 @@ Check the intended hosting project and domain. The report is static. Its npm aud
 
 The release keeps the reviewed six-model snapshot and existing scoring. Use the Gateia homepage domain for canonical URLs. Publish the individual commits to main and leave hosting and DNS settings alone.
 
-- [ ] **4.1** Set the browser theme and provide square browser and home screen icons.
+- [x] **4.1** Set the browser theme and provide square browser and home screen icons. (3e81dc9)
 - [ ] **4.2** Add unique search descriptions, canonical URLs, crawl discovery and structured data.
 - [ ] **4.3** Add a branded link preview and social metadata.
 - [ ] **4.4** Verify production pages, metadata, mobile navigation, data integrity and downloads.

@@ -10,7 +10,8 @@ const {model:m}=Astro.props;
 const execution = benchmarks.find(b=>b.id==='execution')!;
 const passed = tasks.filter(t=>execution.tracks.some(track=>track===t.track) && m.answers[t.id].passed);
 ---
-<Layout title={m.name}>
+<Layout title={m.name+' engineering benchmark'}
+  description={`See how ${m.name} performed on 60 engineering tasks on an RTX 3050. Explore code, decisions, system design, speed and memory use.`}>
   <Intro title={m.name}><p>{m.tag}</p></Intro>
   <div class="wrap article">
     <section><h2>Benchmark scores</h2>

@@ -4,9 +4,27 @@ import '@fontsource-variable/geist';
 import '../site.css';
 import { Download, ChevronDown, Menu, ArrowUpRight } from '@lucide/astro';
 import { benchmarks } from '../report';
-interface Props { title: string; description?: string }
-const { title, description = 'Compare small AI models on 60 software engineering tasks using a laptop GPU with 6 GB of memory.' } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const site = { '@type': 'WebSite', name: 'Gateia', url: Astro.site!.href };
+const metadata = {
+  '@context': 'https://schema.org',
+  '@type': path === '/about/' ? 'AboutPage' : 'WebPage',
+  name: title, description, url: canonical, inLanguage: 'en', isPartOf: site,
+  ...(path === '/' && {
+    mainEntity: {
+      '@type': 'Dataset', name: title, description, url: canonical,
+      creator: { '@type': 'Organization', name: site.name, url: site.url },
+      measurementTechnique: new URL('/methodology/', Astro.site).href,
+      distribution: [
+        { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/gateia.csv', Astro.site).href },
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/results.json', Astro.site).href },
+      ],
+    },
+  }),
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +35,10 @@ const path = Astro.url.pathname;
   <meta name="application-name" content="Gateia"/>
   <meta name="apple-mobile-web-app-title" content="Gateia"/>
   <meta name="description" content={description}/>
+  <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'}/>
+  {!noindex && <link rel="canonical" href={canonical}/>}
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml"/>
+  {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(metadata).replaceAll('<','\\u003c')}/>}
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"/>
   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
@@ -33,7 +55,7 @@ const path = Astro.url.pathname;
       <details class="popup">
         <summary class:list={[{active:path.startsWith('/benchmarks/')}]}>Benchmarks <ChevronDown size={15}/></summary>
         <div>
-          {benchmarks.map(b => <a href={'/benchmarks/'+b.id+'/'}>{b.name}<ArrowUpRight size={16}/></a>)}
+          {benchmarks.map(b => <a href={'/benchmarks/'+b.id+'/'} aria-current={path==='/benchmarks/'+b.id+'/'?'page':undefined}>{b.name}<ArrowUpRight size={16}/></a>)}
         </div>
       </details>
       <a href="/methodology/" aria-current={path==='/methodology/'?'page':undefined}>Methodology</a>

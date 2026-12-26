@@ -1,3 +1,8 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-export default defineConfig({ devToolbar: { enabled: false } });
+export default defineConfig({
+  site: 'https://gateia.co',
+  integrations: [sitemap()],
+  devToolbar: { enabled: false },
+});

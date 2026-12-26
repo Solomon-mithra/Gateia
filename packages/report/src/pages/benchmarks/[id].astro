@@ -12,7 +12,7 @@ const { b } = Astro.props;
 const cases = tasks.filter(t => b.tracks.some(track=>track===t.track));
 const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
 ---
-<Layout title={b.name+' benchmark'} description={b.description}>
+<Layout title={b.name+' benchmark for small AI models'} description={b.description}>
   <Intro title={b.name}><p>{b.description}</p></Intro>
   <div class="wrap evidence">
     <aside>

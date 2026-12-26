@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro';
+import Intro from '../components/Intro.astro';
+import { benchmarks } from '../report';
+import { ArrowRight } from '@lucide/astro';
+---
+<Layout title="Page not found" description="Find the benchmark results or return to the Gateia overview." noindex>
+  <Intro title="Page not found"><p>This link may be out of date. Choose a benchmark below or return to the overview.</p></Intro>
+  <div class="wrap article">
+    <section>
+      <h2>Benchmark results</h2>
+      <div>
+        {benchmarks.map(b => <a class="scoreLine" href={'/benchmarks/'+b.id+'/'}>
+          {b.name}<ArrowRight size={18}/>
+        </a>)}
+      </div>
+    </section>
+  </div>
+</Layout>
