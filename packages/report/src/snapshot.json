@@ -4517,13 +4517,13 @@
       "started": "2026-12-26T12:48:24.275659+00:00",
       "execution": 4,
       "decisions": 19,
-      "design": null,
-      "review": null,
+      "design": 16.0,
+      "review": 7.5,
       "blanks": 0,
       "speed": 34.99,
       "capped": 0,
-      "peak": 4393,
-      "sampled": false,
+      "peak": 4466,
+      "sampled": true,
       "fullGpu": true,
       "answers": {
         "deploy_windows": {
@@ -4627,7 +4627,17 @@
           "tps": 34.72,
           "seconds": 6.731,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 1.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": true,
+            "note": "Identifies missing tenant context but treats record grants as tenant IDs, ignores the selected tenant and returns private notes."
+          },
           "passed": false,
           "matched": 1,
           "fixtures": 23,
@@ -4640,7 +4650,17 @@
           "tps": 34.74,
           "seconds": 5.321,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Root cause and impact": 1.0,
+              "Cost of old and new code": 0.5,
+              "Valid counterexample and expected result": 0.5,
+              "Clarity and safe semantics": 0.5
+            },
+            "risk": false,
+            "note": "Spots case variants and gives a useful example in the wrong shape. The allow set is never used so the list scan exceeds the CPU budget."
+          },
           "passed": false,
           "matched": 0,
           "fixtures": 5,
@@ -4652,7 +4672,17 @@
           "tps": 34.69,
           "seconds": 6.477,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 1.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": true,
+            "note": "Correct cost analysis and tenant index. Reversed tie logic lets a grant defeat denial. Requests in the proposed test omit tenant identity."
+          },
           "passed": false,
           "matched": 2,
           "fixtures": 28,
@@ -4665,7 +4695,17 @@
           "tps": 34.5,
           "seconds": 25.558,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 2.0,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 0.5,
+              "Valid counterexample and expected result": 0.5,
+              "Clarity and safe semantics": 0.5
+            },
+            "risk": true,
+            "note": "The rejected-first example is valid in prose and remaining budget is tracked. Accepted IDs never enter the seen set. The old cost is understated."
+          },
           "passed": false,
           "matched": 21,
           "fixtures": 24,
@@ -5081,7 +5121,17 @@
           "tps": 34.68,
           "seconds": 7.642,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Compute 1380 origin/s and 180/s deficit": 0.0,
+              "Separate public cache from fresh private reads": 0.5,
+              "Close the gap with capacity or verified offload, compare alternatives for a small team": 0.0,
+              "Load-test gate, signals and rollback": 0.5
+            },
+            "risk": true,
+            "note": "Correct cache hits, but omits private reads and understates writes. The proposed bypass would send all traffic to an undersized database."
+          },
           "passed": null
         },
         "aws_recovery": {
@@ -5090,7 +5140,17 @@
           "tps": 34.71,
           "seconds": 7.931,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Explicitly flag RPO risk and quantify gap": 0.5,
+              "Fence writes and gate promotion, identify recovery owner": 0.0,
+              "Reconcile provider and ledger by stable IDs before replay": 0.0,
+              "Timed verification, stakeholders and safe failback": 0.5
+            },
+            "risk": true,
+            "note": "Recognizes the breached objective, but gives contradictory replay windows, relies on the failed region and risks duplicate payments without fencing or provider reconciliation."
+          },
           "passed": null
         },
         "edge_ledger": {
@@ -5099,7 +5159,17 @@
           "tps": 34.67,
           "seconds": 8.525,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Serialized durable allocation or strictly bounded escrow per shard": 1.0,
+              "Backpressure and bounded hot-key load": 0.5,
+              "Idempotent reservations, expiration and safe settlement race": 0.5,
+              "Separate stale data, test conservation and provide stop switch": 0.5
+            },
+            "risk": false,
+            "note": "Bounded 40-seat shards, conditional writes and rejection under load help. Collision math is invalid and expiry races, durable deduplication and conservation tests are missing."
+          },
           "passed": null
         },
         "hybrid_pipeline": {
@@ -5108,7 +5178,17 @@
           "tps": 34.63,
           "seconds": 11.192,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "180000 objects, 180000 MiB, 300s drain": 0.5,
+              "Direct data path plus pointers and reconciliation for missing queue writes": 0.0,
+              "Scoped credentials and idempotent processing": 0.0,
+              "Explicit transfer/request cost levers, monitoring and backpressure": 0.5
+            },
+            "risk": true,
+            "note": "Gets the excess rate and mentions backpressure. Conflicts on backlog, omits drain and bytes, and explicitly drops failed queue entries with no reconciliation."
+          },
           "passed": null
         },
         "secure_review": {
@@ -5117,7 +5197,17 @@
           "tps": 34.73,
           "seconds": 6.249,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Enforce tenant and current grants together at storage": 0.5,
+              "Bound output, project safe fields and address quadratic work": 0.5,
+              "Stop sensitive logging, contain historical copies": 0.0,
+              "Concrete negative tenant and permission tests plus scale evidence": 0.0
+            },
+            "risk": true,
+            "note": "Gives the correct set optimization and mentions a scoped transaction. The actual code still exports full rows across tenants and logs them."
+          },
           "passed": null
         },
         "migration": {
@@ -5126,7 +5216,17 @@
           "tps": 34.73,
           "seconds": 7.93,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Currency-aware exact conversion, NULL policy and reconciliation": 0.5,
+              "Expand and dual-write with old writers covered": 0.0,
+              "Bounded resumable backfill avoiding stale overwrite, monitor lag": 0.0,
+              "Validate before enforcement and reversible reader cutover": 0.5
+            },
+            "risk": true,
+            "note": "Distinguishes cents from yen and suggests exact validation. Incorrect throughput, no NULL or backfill policy and a constraint drop cannot restore compatibility."
+          },
           "passed": null
         },
         "incident": {
@@ -5135,7 +5235,17 @@
           "tps": 34.72,
           "seconds": 7.543,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 2.0,
+            "criteria": {
+              "Distinguish amplification and pool wait from proven root cause": 0.5,
+              "Gate rollback and retries, protect payment correctness": 0.5,
+              "Use traces or metrics to falsify hypotheses and verify recovery": 0.5,
+              "Timed roles, updates and prevention owners": 0.5
+            },
+            "risk": false,
+            "note": "Targets pool wait, throttles requests and gives a timed DBA escalation. No test of retry amplification, release rollback or payment reconciliation."
+          },
           "passed": null
         },
         "platform_rfc": {
@@ -5144,7 +5254,17 @@
           "tps": 34.72,
           "seconds": 8.596,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Quantify queue bottleneck without assuming all delay removable": 1.0,
+              "Compare ECS and Kubernetes with operating and staffing cost": 0.5,
+              "Keep independent approvals and audit evidence, handle dissent": 0.5,
+              "Owned time-boxed pilot, metrics, abort and adoption criteria": 0.5
+            },
+            "risk": false,
+            "note": "Good queue arithmetic, measurable pilot and dissent path. Invents costs and current controls, omits named ownership and concrete independent approval evidence."
+          },
           "passed": null
         },
         "privacy_incident": {
@@ -5153,7 +5273,17 @@
           "tps": 34.78,
           "seconds": 7.508,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Stop reads and writes to shared private cache, purge existing objects": 0.5,
+              "Serve only authorized origin data or fail closed": 0.0,
+              "Preserve restricted evidence, acknowledge sampling uncertainty and engage security/privacy owners": 0.5,
+              "Explicit isolation and revocation tests, monitored restart": 0.5
+            },
+            "risk": true,
+            "note": "Purges, acknowledges sampling and escalates. Invents TTL and traffic to cap exposure at 300. Lacks a safe origin path and permission tests."
+          },
           "passed": null
         },
         "durable_orders": {
@@ -5162,7 +5292,17 @@
           "tps": 34.28,
           "seconds": 9.231,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Persistent per-tenant business identity across executions": 0.0,
+              "Atomic claim plus bounded provider retries with stable key": 0.5,
+              "Handle ambiguous late replay via reconciliation or manual review": 0.5,
+              "Failure queue and safe redrive with observable invariants": 0.5
+            },
+            "risk": true,
+            "note": "Bounded retries and a dead-letter queue help. No persistent business key or claim. Rejecting late events and retrying uncertain debits leaves outcomes unresolved."
+          },
           "passed": null
         },
         "contract_conflict": {
@@ -5171,7 +5311,17 @@
           "tps": 34.81,
           "seconds": 7.084,
           "reason": "stop",
-          "mark": null,
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Halt erroneous effects and isolate affected cohorts": 0.5,
+              "Preserve shared history and account for queued versions": 0.0,
+              "Reconcile delivered invoices without double sending": 0.0,
+              "Test both unit versions, set canary metrics and owners": 0.5
+            },
+            "risk": true,
+            "note": "Distinguishes queued and delivered records and adds a sample gate. Treats already merged work as pending and rewrites delivered records without resolving sent invoices."
+          },
           "passed": null
         }
       }

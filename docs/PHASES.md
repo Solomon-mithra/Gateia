@@ -25,10 +25,13 @@ An independent worker checks source evidence. The maintainer verifies the number
 
 ## Phase 2 · Report
 - [x] **2.1** Build the branded overview, interactive comparisons and model table. (fb6a79b)
-- [ ] **2.2** Add benchmark detail, evidence browsing, methodology and project pages.
+- [x] **2.2** Add benchmark detail, evidence browsing, methodology and project pages. (f1f99e2)
 
 ## Phase 3 · Verification
 - [ ] **3.1** Check data, responsive layouts, navigation, downloads and interactions. Record reproducible checks and refresh instructions.
+
+- [ ] **3.2** Refresh newly completed runs and keep pending scores distinct from zero.
+- [ ] **3.3** Improve readable chart spacing, mobile sorting and comparison notes after screenshot review.
 
 ## Rounds
 
