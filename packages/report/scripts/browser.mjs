@@ -22,6 +22,19 @@ try {
     [...document.images].every(i=>i.loading==='lazy'||i.naturalWidth>0)
   ), 'Overflow or broken image on '+ page.url());
   await visit('/');
+  const theme = await page.locator('meta[name="theme-color"]').getAttribute('content');
+  assert.equal(theme, '#1b2cc1');
+  assert.equal(await page.locator('.track span').first().evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(27, 44, 193)');
+  const manifest = await (await page.request.get('/site.webmanifest')).json();
+  assert.equal(manifest.theme_color, theme);
+  for (const icon of manifest.icons) assert.ok((await page.request.get(icon.src)).ok());
+  const dimensions = await page.evaluate(async () => {
+    const img = new Image();
+    img.src = new URL(document.querySelector('meta[property="og:image"]').content).pathname;
+    await img.decode();
+    return [img.naturalWidth,img.naturalHeight];
+  });
+  assert.deepEqual(dimensions,[1200,630]);
   assert.equal(await page.locator('.result').count(),3*count);
   await page.getByRole('button',{name:'Points'}).click();
   assert.deepEqual(await page.locator('.chart h3 a').allTextContents(), ['Decisions','System design','Execution']);
@@ -55,9 +68,30 @@ try {
   assert.equal(await page.locator('#tenant_export article:visible').count(),count);
   await page.goBack();
   await page.waitForSelector('[data-choice="qwen"][aria-current="true"]');
-  for (const route of ['/','/about/','/methodology/','/benchmarks/execution/#unbilled',
-      '/benchmarks/decisions/','/benchmarks/design/',...snapshot.models.map(m=>'/models/'+m.id+'/')]) {
+  const routes = ['/','/about/','/methodology/','/benchmarks/execution/#unbilled',
+      '/benchmarks/decisions/','/benchmarks/design/',...snapshot.models.map(m=>'/models/'+m.id+'/')];
+  const titles = new Set(), descriptions = new Set();
+  for (const route of routes) {
     await visit(route);
+    const canonical = 'https://gateia.co' + route.split('#')[0];
+    const meta = await page.locator('head meta').evaluateAll(tags=>Object.fromEntries(
+      tags.map(tag=>[tag.name || tag.getAttribute('property'),tag.content])
+    ));
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),canonical);
+    assert.equal(meta['og:url'],canonical);
+    assert.equal(meta['theme-color'],theme);
+    assert.equal(meta['twitter:card'],'summary_large_image');
+    assert.ok(meta.description && !meta.robots.includes('noindex'));
+    for(const prefix of ['og','twitter']) {
+      assert.equal(meta[prefix+':title'],await page.title());
+      assert.equal(meta[prefix+':description'],meta.description);
+      assert.equal(meta[prefix+':image'],'https://gateia.co/gateia-benchmarks.jpg');
+    }
+    const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    assert.equal(schema.url,canonical);
+    if(route==='/') assert.equal(schema.mainEntity['@type'],'Dataset');
+    titles.add(await page.title());
+    descriptions.add(meta.description);
     if (route.startsWith('/models/')) {
       assert.deepEqual(await page.locator('p.scoreLine').evaluateAll(rows=>rows.map(row=>row.firstChild.textContent.trim())),
         ['Algorithms','Security repairs','SQL','Git']);
@@ -75,6 +109,8 @@ try {
       }
     }
   }
+  assert.equal(titles.size,routes.length);
+  assert.equal(descriptions.size,routes.length);
   await visit('/');
   await page.selectOption("#sort","6");
   const speed = () => page.locator("tbody tr:first-child td[data-label=Speed]").getAttribute("data-sort");
