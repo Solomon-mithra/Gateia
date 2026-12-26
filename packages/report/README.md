@@ -22,13 +22,25 @@ npm run build -w @gateia/report
 npm run test:browser -w @gateia/report
 ```
 
-The last command uses an installed Chrome and the running local site. Set `REPORT_URL` to check a different local preview. It tests the rendered scores against the snapshot, exercises the controls, verifies downloads and opens every report page at five widths. The production output is `packages/report/dist`.
+The last command uses an installed Chrome and the running local site. Set `REPORT_URL` to check a different preview or the live site. It tests the rendered scores against the snapshot, exercises the controls, verifies downloads and opens every report page at five widths. The production output is `packages/report/dist`.
 
 ## Public URLs and sharing
 
 The Astro site setting uses `https://gateia.co` for the canonical URLs, sitemap, structured data and sharing previews. Serve the contents of `packages/report/dist` at the host root. Filtered views share the canonical benchmark URL. Every indexable page has a distinct title and description and uses the 1200 × 630 [preview image](public/gateia-benchmarks.jpg).
 
 The page and web manifest request the same blue as the score bars. Browser support for coloring the toolbar varies. The browser test checks that these colors stay aligned.
+
+## Production
+
+The Vercel project `gateia-website` builds [Solomon-mithra/Gateia](https://github.com/Solomon-mithra/Gateia) from the repository root on Node 24. Push to `main` to update [gateia.co](https://gateia.co/). Each successful production build replaces the previous report. No manual upload is needed.
+
+The root [vercel.json](../../vercel.json) selects the report workspace and disables automatic Git deployments for other branches. The project's Ignored Build Step also skips branches other than `main`, including older branches without this file.
+
+After Vercel marks the deployment ready, match its source commit to GitHub and check the live report from the repository root.
+
+```sh
+REPORT_URL=https://gateia.co/ npm run test:browser -w @gateia/report
+```
 
 ## Refresh the evidence
 
