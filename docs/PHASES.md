@@ -21,7 +21,7 @@ An independent worker checks source evidence. The maintainer verifies the number
 
 ## Phase 1 · Foundation
 - [x] **1.1** Generate an npm workspace for the report and confirm a static build. (22ad04a)
-- [ ] **1.2** Import a validated, portable snapshot with per-task evidence.
+- [x] **1.2** Import a validated, portable snapshot with per-task evidence. (7785cdb)
 
 ## Phase 2 · Report
 - [ ] **2.1** Build the branded overview, interactive comparisons and model table.

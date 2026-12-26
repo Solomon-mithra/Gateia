@@ -1,16 +1,100 @@
 ---
+import Layout from '../components/Layout.astro';
+import ModelLabel from '../components/Model.astro';
+import Chart from '../components/Chart.astro';
+import { benchmarks, models, runDate, score } from '../report';
+import { CalendarDays, Cpu, Layers, ArrowDownUp, ChevronDown, SlidersHorizontal, ArrowRight, Check } from '@lucide/astro';
+const metrics = [...benchmarks, {id:'review',name:'Review',total:16}] as const;
+const headers = ['Model', 'Execution', 'Decisions', 'Design', 'Review', 'Blanks', 'Speed', 'Peak VRAM'];
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Small model benchmarks">
+  <section class="hero">
+    <div class="scene"><img src="/array.jpg" fetchpriority="high" alt="Satellite dishes facing the sky beneath snowy peaks" /></div>
+    <div class="wrap">
+      <h1><span>Small model benchmarks</span></h1>
+      <p>We test how well small AI models solve 60 engineering tasks on a laptop with just 6 GB of GPU memory.</p>
+      <div class="facts">
+        <span><Cpu/>RTX 3050 6 GB</span><span><Layers/>{models.length} models</span><span><CalendarDays/>{runDate}</span>
+      </div>
+    </div>
+  </section>
+  <div class="wrap report">
+    <div class="tools">
+      <h2>Benchmark results</h2>
+      <div class="controls" data-ui>
+        <div class="switch" role="group" aria-label="Score display">
+          <button aria-pressed="true" value="percent">Percentage</button>
+          <button aria-pressed="false" value="points">Points</button>
+        </div>
+        <details class="popup filters">
+          <summary><SlidersHorizontal size={16}/><span id="selection">All models</span><ChevronDown size={16}/></summary>
+          <div>
+            {models.map(m => <label><input type="checkbox" value={m.id} checked/>{m.name}</label>)}
+            <button id="all"><Check size={16}/> Select all</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="charts">{benchmarks.map(b => <Chart benchmark={b}/>)}</div>
+    <section class="comparison" id="models">
+      <div class="tools"><h2>Model comparison</h2><a href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
+      <div class="tablebox" data-ui>
+        <table>
+          <thead><tr>{headers.map((name,i) => <th scope="col" aria-sort={i===1?'descending':undefined}>
+            <button data-col={i}>{name} <ArrowDownUp size={14}/></button>
+          </th>)}</tr></thead>
+          <tbody>
+            {models.map(m => <tr data-model={m.id}>
+              <th scope="row" data-sort={m.name}><a href={'/models/'+m.id+'/'}><ModelLabel model={m} version/></a></th>
+              {metrics.map(b => <td data-sort={m[b.id]??-1} data-label={b.id==='design'?'Design':b.name}>
+                {m[b.id]===null ? 'Pending' : <>
+                  <span class="percent">{score(m[b.id],b.total)}</span>
+                  <span class="points">{m[b.id]}/{b.total}</span>
+                </>}
+              </td>)}
+              <td data-label="Blanks" data-sort={m.blanks}>{m.blanks}/60</td>
+              <td data-label="Speed" data-sort={m.speed}>{m.speed.toFixed(2)} <small>tok/s</small></td>
+              <td data-label="Peak VRAM" data-sort={m.peak}>{m.peak.toLocaleString('en-US')} <small>MiB</small></td>
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Review scores the four security repairs already counted in execution. Speed is the median generation rate. Peak VRAM includes other processes on the GPU.</p>
+    </section>
+  </div>
+</Layout>
+<script>
+  const root = document.querySelector('.report')!;
+  const modes = root.querySelectorAll<HTMLButtonElement>('.switch button');
+  modes.forEach(button => button.onclick = () => {
+    modes.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
+    root.classList.toggle('showPoints', button.value==='points');
+  });
+  const inputs = [...root.querySelectorAll<HTMLInputElement>('.filters input')];
+  function filter() {
+    const shown = new Set(inputs.filter(i=>i.checked).map(i=>i.value));
+    for (const input of inputs) input.disabled = shown.size === 1 && input.checked;
+    document.querySelector('#selection')!.textContent = shown.size===inputs.length ? 'All models' : shown.size + (shown.size===1?' model':' models');
+    root.querySelectorAll<HTMLElement>('[data-model]').forEach(el => el.hidden=!shown.has(el.dataset.model!));
+  }
+  inputs.forEach(i=>i.onchange=filter);
+  document.querySelector<HTMLButtonElement>('#all')!.onclick = () => {
+    inputs.forEach(input => input.checked=true);
+    filter();
+  };
+  filter();
+  const body = root.querySelector('tbody')!;
+  root.querySelectorAll<HTMLButtonElement>('thead button').forEach(button=>button.onclick=()=>{
+    const col = Number(button.dataset.col);
+    const th = button.parentElement!;
+    const direction = th.getAttribute('aria-sort') === 'descending' || (!th.hasAttribute('aria-sort') && !col) ? 1 : -1;
+    root.querySelectorAll('th[aria-sort]').forEach(h=>h.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', direction===1?'ascending':'descending');
+    const rows = [...body.rows].sort((a,b)=>{
+      const x = a.cells[col].dataset.sort!, y = b.cells[col].dataset.sort!;
+      if(x==='-1' || y==='-1') return Number(x==='-1')-Number(y==='-1');
+      return direction*(col ? Number(x)-Number(y) : x.localeCompare(y));
+    });
+    body.append(...rows);
+  });
+</script>
