@@ -28,7 +28,11 @@ def collect(results=RESULTS):
     reports = load('comparison.json')
     if 'candidate' in summaries:
         trial = load('trial.json')
-        check(trial.get('protocol') == 'uncapped-v2', 'Expected uncapped v2 trial')
+        check(trial.get('protocol') == 'uncapped-v2' and trial.get('route') == 'llama.cpp-direct',
+              'Expected uncapped llama.cpp trial')
+        audit = load('judge.json')
+        check(audit.get('model') == 'gpt-6.3-astra' and audit.get('effort') == 'high'
+              and audit.get('tool_calls') == 0, 'Expected blind Astra High review')
         check(not trial['smoke'] and load('cleanup.json')['removed'], 'Unfinished trial or smoke test')
         check(reports['candidate']['model_tag'] == trial['tag'], 'Trial tag mismatch')
     assessments = load('assessments.json')
@@ -56,6 +60,9 @@ def collect(results=RESULTS):
                 and env['ollama'] == '0.40.26'
                 and raw['options']['num_ctx'] == 4096
                 and raw['options']['num_predict'] == -1
+                and env.get('generation', {}).get('n_predict') == -1
+                and env['generation'].get('name') == 'llama.cpp'
+                and raw['reason'] == 'stop'
                 and raw['options']['temperature'] == 0
                 and raw['think'] is False
                 and raw['options']['seed'] == 731,

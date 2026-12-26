@@ -76,7 +76,8 @@ class SnapshotTests(unittest.TestCase):
                 'max_sample_mib': m['peak'],
                 'full_gpu': m['fullGpu'],
             }
-            save('trial.json', {'protocol':'uncapped-v2', 'smoke': False, 'tag': m['tag']})
+            save('judge.json', {'model':'gpt-6.3-astra','effort':'high','tool_calls':0})
+            save('trial.json', {'protocol':'uncapped-v2', 'route':'llama.cpp-direct', 'smoke': False, 'tag': m['tag']})
             save('cleanup.json', {'removed': True})
             marks = []
             with (folder / 'scores.csv').open('w', newline='', encoding='utf8') as f:
@@ -122,6 +123,7 @@ class SnapshotTests(unittest.TestCase):
                                 'digest': m['digest'],
                                 'before': {'total_mib': 6144},
                                 'ollama': '0.40.26',
+                                'generation': {'name':'llama.cpp', 'n_predict': -1},
                             },
                         ),
                     )
