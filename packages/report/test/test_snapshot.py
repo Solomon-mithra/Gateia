@@ -119,6 +119,7 @@ class SnapshotTests(unittest.TestCase):
                             fields,
                             id=key,
                             prompt=t['prompt'],
+                            prompt_tokens=100,
                             track=track,
                             time=m['started'],
                             think=False,
@@ -133,7 +134,7 @@ class SnapshotTests(unittest.TestCase):
                                 'digest': m['digest'],
                                 'before': {'total_mib': 6144},
                                 'ollama': '0.40.26',
-                                'generation': {'name':'llama.cpp', 'n_predict': -1},
+                                'generation': {'name':'llama.cpp', 'n_predict': -1, 'n_keep': -1},
                             },
                         ),
                     )

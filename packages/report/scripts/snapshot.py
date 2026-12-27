@@ -73,8 +73,11 @@ def collect(results=RESULTS):
                 and raw['options']['num_predict'] == -1
                 and env.get('generation', {}).get('n_predict') == -1
                 and env['generation'].get('name') == 'llama.cpp'
+                and (raw['tokens'] + raw['prompt_tokens'] < raw['options']['num_ctx']
+                     or env['generation'].get('n_keep') == -1)
                 and valid_stop(raw)
                 and not raw['answer'].lstrip().startswith('<think>')
+                and '</think>' not in raw['answer']
                 and raw['options']['temperature'] == 0
                 and raw['think'] is False
                 and raw['options']['seed'] == 731,
