@@ -4496,6 +4496,826 @@
           "passed": null
         }
       }
+    },
+    {
+      "id": "deepseek-ai-deepseek-r1-0528-qwen3-8b-gguf-q4-k-m-c41510940b",
+      "tag": "hf.co/bartowski/deepseek-ai_DeepSeek-R1-0528-Qwen3-8B-GGUF:Q4_K_M",
+      "digest": "c90a33bf6e27ec9885236302e0a8d87edd4e7c8f8e5e700863de6e5a190449fa",
+      "started": "2026-12-27T04:26:56.188615+00:00",
+      "execution": 0,
+      "decisions": 19,
+      "design": 12.5,
+      "review": 2.0,
+      "blanks": 0,
+      "speed": 30.81,
+      "capped": 0,
+      "peak": 4965,
+      "sampled": true,
+      "fullGpu": true,
+      "answers": {
+        "deploy_windows": {
+          "answer": "To maximize the number of clusters. The total number of deployments are not necessarily the, so the intervals are [start, end] and min the intervals are not all integers, and then the standard way to  intervals are half may maximize, but if needed for the interval, and the total benefit. The start and end<, so start<end, min, no duplicates allowed, and x is up code\nWe must return [start<00, integer start, end, so start and end<5000] Endpoints are not overlapping if start>=x] is the minimum total maximum benefit of the deployments for the cluster.  [ are intervals - not necessarily using one cluster]  [start] to take] is a list of intervals, and the number of intervals, no overlapping allowed, no comments. Only return [x,  start] is a proposed deployment, and you is a list of a cluster of intervals, and output is up to intervals are, but must be able to use, no I'm not sure if that's not the same as other intervals] and the output must be the benefit of the same start<end, and is the a single values. Int0000, start<end] and the minimum start, etc] for the problem, and the total benefit, but the code must be efficient. The input is up to  a single cluster, and there are no, no need to print the maximum total benefit to the standard library. Duplicates are up to 800  x is up and end the same cluster, and each benefit is the same. The problem is a list of intervals] [start,end] are provided as [start,end,benefity] are allowed, and benefit is integer benefit. Start with concordance. Intervals,] and [start,end] with the same maximum number of intervals] but, end time] benefit] for the suite of cases [maximize total benefit. x function must be the standard integers are the standard benefit: intervals are up, one cluster, benefit is up to 4000] (x is up to 400000, benefit of the suite of inputs. Intervals are unbounded intervals, no analysis, no I.e. [solve(x) is up to 400proposed deployments, start and end. No need to no duplicates, no comments or anything else, only source code only benefit, total benefit,, integer values to 40004] and x is up to  between 300; [.\n\nIntervals are up must intervals, but the same cluster has been achieved by the function for the suite of x is up to 10000 [ benefit] s] of intervals,] of the same interval [start,end, benefit] and then the suite of inputs.\n\nThe problem is to list of intervals. No time-based functions are cluster benefit. We must. D0 cluster benefit. The value,, and cluster, benefit] and the intervals, and the standard conc maximum case is not needed, no duplicates are start, and are possible cluster may be a list of integers, integers, no specific version of  [start, y, but not one interval, no\n```python\nTo write a cluster.100\nIIMDbtul13. Input: Solve the problem, no more than 3. May not necessarily\n  x, no duplicates, no other no need up to  as well as the function, no more analysis, no I/O ands. D x is the function definition of the test input the standard case, end, and the proposed cluster, no longer than output, only integers [min] that is anotp\nThe user input and no overlapping intervals possible, and no, the solution(some time, that is the benefit(x). \n\nYou may not explained, each deployment, small integers, input. The source of the standard library, but the total number of interval may not to  that is allowed by the standard library\n\n# Dtc. The function is up to 5009000\nTo maximize [1t] [ benefit] and not code [intervals are integers, 5\ndef solve the only.] of the suite of inputs, no, no, no third party]\n\nThe user] and the way to 5\nTo maximize, integer of inputs, no I to 5000000.13. DODSolve the problem is up to handle the output is closed interval, min number of only. Use the suite, no cluster, no analysis: [benefits are the interval] is a cluster, but one cluster deployment, so that are up to 1, and not necessarily, and not necessarily large] and, un input, minimum] and the input sorted intervals, no other than the def is not necessarily] and return the possible benefit, [possible deployments, and the benefit is integer benefit] that's the same as well as the number of it is that is that is the problem: [endpoints] 5000000000000 interval , no need for the minimum number of deployments, is the benefit of the suite of inputs. x is a may not] and then, no analysis, no start proposed clusters. no additional information about the number] for the case for the benefit of the first part. Intervals are half-open] proposed and output, no, start<The input is upProp, large] x: \n\n[start, end of the standard library. \n\nThe problem is a large list of intervals are half benefit, and the, no overlap:.] \n\nThe problem is about total benefit, and [start,<brackets, end,benefit] is the intervals are. \n\nThe input maximize the code] an integer benefit is not intervals. No analysis] , x, no analysis, no input is cluster, but only the cluster, no x. No input, and output only the proposed deployments number of intervals. Use the suite is the standard library, no input: the input is the input is up. Solve the standard library.\n\nWe are one source the s is the suite of the total number of deployments, but up to 3. No matter allowed: large case is not required in one, and the, and minimum of the maximum] of] 13. No external deployments [end, so if there might be a cluster of intervals, no. No introduction of 2-open cluster_interval_end] so the interval [start]D you may not, you may take only large I. DPA\nNo] open the latest case where the that can't be the standard seconds, the maximum benefit benefit of the total benefit. The standard may. D.13.13.10] you only, no comments] \n\nI] benefit] of the same line, [start\nIntelli allowed, no code. def is 0, output is not to solve the output]9999\nNo error, no input benefit is the code must be handled on the large, integer and I/O up to 28\nYou are allowed] deployments are not allowed to be s of the standard form: [n] \n\ndef] of the program.\n\nThe output should be large. D: 1 second<cluster] of the suite of the function] to the output is possible suite of the suite. No not possible. \n\nThe input, no 首",
+          "tokens": 14865,
+          "tps": 29.2,
+          "seconds": 509.179,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 50,
+          "detail": "SyntaxError: unmatched ']'"
+        },
+        "failover_route": {
+          "answer": "  using the. \n 0, n-1 n-2] is allowed. Find from 0..m-1. No other nodes, but node n-1, directed graph, so no negative edges, so no negative cycles allowed, no cost, no self-loops and -1 if no comments, but the suite of inputs. \n\nExample: x is the input. Must be 0..0..n costs, nodes 60 seconds. We are to n-1] with at most one edges allowed, but costs: x0..n-1, nodes<=200 cases. We are allowed at most one edge at most. \nn1 to 30000. Output only the minimum cost, n-1, where at most one edge traversed at 0, n-1, and at most one edge to  from 2000, n-1 in a graph with 0 to n-1, directed graph. Nodes to n-1 to 0.1, 0 to n-1, and there are nonnegative integer costs, nodes 0 to n.l lat links allowed, nonnegative costs. We: 0..13\nn<= +1, n=20000000, so we have a directed graph with parallel links [0, edges,links] with n-1. The problem is to solve the minimum cost from  and output. The nodes are standard library, no I and 0..n-1 is the graph with at[source, nonnegative costs] from , nodes 0 to n=3000, n links from 0..x is not  links = the suite of edges with, at m, at most one at edge to 2000..n-1, s0..n,1..13..1\n-1] \n\nWe, the input is from 0\nExample input analysis, [0 to  example, I only\nfrom 0 to solve for 0 to n-131\ns. No mantras\nWebsites allowed, only. The algorithm, no analysis, but no output should be defined in the graph as large numbers\ndef latency is allowed parallel with atz3. Costs and loops<=] to 5..v1] or 5..n1..1. n, to.. \nedges from 1..n-1..n0..n-1.. to 1..n-1 from nJ\nWrite the 0/10.. Return the last year 1, no explanation. non, but the from 20 to 3. x[0 to 20..n-1ed from [00 if zero\n 10..60..m,  -10. Cost from 1..20\n-1 to 00000 to  sys.set\nNo comments, no reach 100..n input case, links, no separate the second link costs. Return -1 as large_scale solution\n  and  non costs. \n\nThe function. Output: the link costs. At most the code, no loops and -1] I at most  link from 1. Return only the suite of the function. only. to  for the suite of the same time, costs. only. min cost [ no comments are -1..01] is a graph:edges are not I to 10..] to be100..n-10.12010.. [ links are allowed to 1..1.\n\nWe are given the code. Solve the case may not from 100000\nWe are given. Costs, otherwise, but I loops, so the suite of inputs, and -1 if at most 50\nnegative, costs from the suite\njson\nn=0..n-1 to the definition of the suite. No code.",
+          "tokens": 14333,
+          "tps": 28.96,
+          "seconds": 495.144,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 38,
+          "detail": "SyntaxError: unmatched ']'"
+        },
+        "slo_burst": {
+          "answer": "    ... (or\nimport\n-3. No additional import only error, 200.10\n(changes):5. The task is a list of the threshold, up to, but the first_budget\nNeste seconds, no time\n 8 in the change changeless deb, no additional case on8 in tie source is called x, [] and, and negatives are only slice,stop [end error-based index, is preferred. deb up with large_case  only, or [B. If we, no input list the program, no library is a slice, and end [50] on upEar as possible, returns the suiter\n  to standard I'mthinking...\nWebsite",
+          "tokens": 16143,
+          "tps": 29.16,
+          "seconds": 553.689,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 56,
+          "detail": "SyntaxError: unterminated string literal (detected at line 7)"
+        },
+        "blocked_builds": {
+          "answer": "To solve this problem.\n\nThe problem is a graph of the input. The IDs are sorted. The function is built with n<=300Requires first dependencies are dependencies. where n is the number of services, n<=3001000. No I/O or duplicate dependencies. Solve for the input. Self dependencies are provided in the input. Return only.\n\nThe problem is about dependency chains. Input is list of service dependencies, n<=3002] where, built within  for example, but no comments, no markdown, no input and output are JSON source. can be given in the input. The input is a JSON value,.5. The standard way is to use the standard library, no I/O, so no I/O, so no recursion without I0..n-1 second.\n\nThe problem requires.\n\nWe are to define a list of all unsorted IDs of the suite of inputs. Input and output are sorted list of all services are allowed. The input is a JSON input, so the downstream dependents within the dependencies. The service requires the cycle, so we within the n services, but for the given inputs. Return the sorted IDs must be sorted, and n<=3.1300000. Return sorted list of all services that are directly or directly or cycle, no cycle in 3.130, m.. dependencies. n<=30000, no other services to I/Python\n```json format. The inputs are provided as a list of dependencies, and the output should be a JSON array of the solution for this problem, no extra services. The input is a directed graph with n<=30000 to 300..n-1, so no input. The function must be [0.. IDs of services, but no explanation of the suite of cases, dependencies, no extra services. If no cycle is found, but only if there are multiple cycles. No the example.\n\nThe problem is the set of the first argument] are given as a JSON set. No comments, no other services are not allowed. The must be built first. No sorted list, sorted in the same order of dependencies. Return only the function is required. No list of all dependencies are not necessarily consecutive integers, no self requires, but no self-loop or duplicate dependencies, but duplicate dependencies. No IDs 1..n-1] etc. Input: [b,duplicate pairs. The standard library, so must be in dependencies, but also duplicate pairs, where n is the last element of x, and self-dependencies are defined as per the problem: [n] and dependencies are given in the cycle IDs. x is the dependencies are given as pairs, no self dependencies. Cycles can be detected by the dependencies, so no need to analyze the cycle, only standard. Use standard library, no comments, no external libraries, no time, no analysis, no markdown, no I cyc IDs 0..n-1, where n<=313000..0..n-1, n: list of integers, but no extra comments. Must return a function that cannot build without building a cycle. The function is the standard library. No requirement. No ICPs allowed. x is a list of services, but the service IDs are given in the large case. Self dependencies, including self dependencies. No self-dependencies are given as JSON file. Service a and b requires the answer. No I/O, output JSON. Return only. IDs are integers, so no I.O\nTo be built in the cycle is a cycle cycle. Duplicates are n<=3001000, so there are n<=300020000. The IDs are strings, no I 0..0..n-1..n-1, but duplicate pairs are allowed, so the downstream cycle detection with duplicate dependencies, so if there is a cycle, return [0, dependencies to 30.00000 services, so n<=300 is given, so within 200. x] and [a,b] means a cycle] means service 50000, but I/O. Return sorted IDs from the given requirements. n<=30000, n=[a..b] where n<=313, input x. n<=300 graph has a cycle in the dependencies. The output must be in the form of a sorted list of service only. IDs are built only within  A cycle is a list of IDs, but the number of inputs and output the sorted sorted list of dependencies to be defined. No I/O, so no I/O, no I cycle breaking. Input and output are JSON values. are built from comments. The last element is the build parameter. No I cycle, n<=0..n-1 that are given by the cycle detection. The program must be the def only the list of services of the most critical point dependencies. No external dependencies, built in a graph with dependencies. The suite of the worst-case  n-1] where including all inputs are n, the library] 3. code for n= IDs 0..13000duplicates and output,] where n and self., including the pair duplicate a service first\n\nWrite the standard libraries, no. A function\n\nI am first, no I must.\n\nI no codekies where the most of the cycle detection level is not_remark only. No type of all the IDs: (n, no I/O of the 0..n] where, [a set of dependencies are not built first, [a..m dependencies.0..] n is a cycle analysis, n= I/O are given. Return service, no, a requires the suite of services built dependencies.scripts, including cycle where cycle in the not, n sorted, is allowed service first. The input for the standard source. The is the following JSON suite only the dependencies.  only pair |x] IDs are given in the C++ code\n 2. n the suite of all the service a service, code\nNo, n is a built service x is not a means, no\n\nThe IDs and x is built first, no duplicate cycle.\n\n, no\nTo solve only. Write only. No code to find the function must cannot be built first]  large, no cycle-breaks, no comments, must return large output dependencies), function to the input] or multiple dependencies. Output and no large case first\n\nWrite the code, no analysis, no I/Os, list of broken dependencies. No self\n\ndefsin'tn.. C++ only if not built 10.., must be the solution. No.. dependencies are not service that can be as dependencies. No I  Duplicate is a list of n..x] is only one sorted IDs  n-1..1..] and must include the requirement is a duplicate cycle is the number of inputs are to return sorted, to downstream dependencies means [a first level 4. N] inputs. Must duplicate, no service pairs, duplicate pairs, pairs are illegal. No pairs of inputs requires service built in the dependencies. Please write the code\n    sorted, sorted the cycle is not allowed. Cycles are IDs cannot legal duplicate dependencies. The number of dependencies. x is given as part of the service A and n-10 seconds. Return the only concise code. No self- IDs 3. Must dependencies are not built first. IDs 10..n-3.130..n] where [n<=0..m<=n-1 def solve(x) 1 service. If a dependency chain] \n\nThe service cannot defined y소 dependencies\n\nWrite the code to be built, no longer, no I/O. No self-dependencies of the standard, no first level, last level, no special case. No..nolde碼\nNo Cycles in the function. No I/O,,, and no external services. n- no comments where the function: \n\nMust must be the code, no. But the cycle in the7\n  xray: n=3..a] `..n-1.., but, the input, no duplicate dependencies. x. Self dependencies. Must the n number of n. n<=300n\nn, m=[n,<=300.. [0..]",
+          "tokens": 14637,
+          "tps": 29.17,
+          "seconds": 501.94,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 49,
+          "detail": "SyntaxError: invalid decimal literal"
+        },
+        "admission": {
+          "answer": "We cannot accept an integer times are not, just the event(t, no event times. Return rejected event\n\nToC10000t=[t,window,tenant,events.1 second.\n",
+          "tokens": 14753,
+          "tps": 29.18,
+          "seconds": 505.851,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 29,
+          "detail": "SyntaxError: invalid syntax"
+        },
+        "shard_split": {
+          "answer": "from code.\n\nNo comments, use standard input is given as fast input] as k, k, to 1 shards with kshard up to 500. The function (13.10. k=110, no other shard, and fixed key order input: 20 nonempty, array of x,. the k<3.13.13",
+          "tokens": 14062,
+          "tps": 28.94,
+          "seconds": 486.077,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 43,
+          "detail": "SyntaxError: unmatched ']'"
+        },
+        "replica_quorum": {
+          "answer": "We are given a list, no need not code, is a integer. If you are given the entire.00 seconds, suite.\n\nThe function to be solved time with large case with k is a_k, input, x is a JSON_SAFE_VERSION_MAJOR\nWrite the function is a with the same intervals for the standard case x, and the same case, no not necessarily, no matter or unhealthy, up to 13. Replica k times, intervals for the same replica_id, up to  replica_id, and each interval is a half,135. Each is a large half[k] is the total case1/2]5000000, large cases, no k, but the input. \n\nIn the least case where k, up standard values are not necessarily disjoint, but are integers, but is, or other stuff, but the test cases. The intervals. I have to handle large, no comments, intervalsam no overlap, but the interval of the inputs and  intervals, no comments, as requested.\n\n**Write Python function to be provided in the function. up to be careful. Each [ stop_ids, k is a replica_id. Must intervals, k, no overlap with large cases. replicas, up to  Considering the problem: replicas, [start,start] and x replica_id k, but up has at/rep_interval k, k>= intervals. Each [(x) is a healthy case, no I\nWe are given x is, no analysis, no, no need to write a new cases\n 0, no overlap, no need to be only. Use standard library, solve-open intervals. Solve problem analysis and output, no. Must be the standard code should be only for the same may be careful with the same [k, may. So no overlap with [start, not the same case of inputs] 3. Use JSON source. No code\ndefine a key k, no need to the total-int] and the. Rep code\nTo avoid the same-rep open interval/3. The intervals, but note:  [same_replicas_id] is replica_id, input with up to k, start, and use the same interval. We are allowed intervals are intervals for the same case, id, but only source. Int solver_id, but the intervals. The problem statement is not  k=1000\n 5\n 40000.50<400\nTo solve the half-open_case] suite of inputs large case, def solve, s=[1 second-intact\n 3. Each [no\nTo write a list of healthy, I'm00\nWe are the interval with at least x[0, intervals may or the def solve_intervals, no text, k>=40\nTo answer the answer with integer k>=100000.800000\nNo, k_1, \"healthy] and k is a, k, intervals], no input [intervals. Return the start of the same k, and ends\nno I mean analysis, no code\n{\n 800400, but not,0000, up to 5, x is the total duration, except for the case] or repeated, no matter how the input., replica_id, the interval I need to be. Each x=[1, k] as input. Solve for k JSON with Python 3.13130000000000000000\n\nI] are allowed, no time-based interval x. No comments, no longer than k. No comments, intervals. s the total_intervals, start_intervals may have at only healthy, but the case of the intervals, total_duration, but may be to be able to write a function. The function should be the standard to be. s. The must be at JSON, input x is a number, k, and, or or large cases, but the whole problem. The input must be a total duration is solve values: the total interval may, up to  version is the same way. no 3.13, k is a healthy interval, just the code, and the total duration is large cases. k, k, replica_id, k=[start, end points] up to 4, [replica_id, x] **conc function] with large cases.\n\nThe problem with k>=, etc. The same input may be a list of k, k, and the interval is the total distinct total. k, only integer start, [k, k. Just a JSON input: The intervals, no need to solve the standard def solve_duration, no comments. Only output the JSON code and code for the total duration of the standard I'm all within the total to code.\nI/O, no other than the the function is a standard values within the total number of the same standard library, and total time, no replica_id, k,, sımulation]000\nThe set of the same k-repilastrophe\n            Intervals, no analysis. The function must be at most intervals are healthy, and repeatable, but are not necessarily. We can represent the intervals are not specified in any other codebases, x. R, but that is required for the case [k, k] and up to 1000000000000000. Intervals, so we have to be 倦",
+          "tokens": 15329,
+          "tps": 29.17,
+          "seconds": 525.683,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 45,
+          "detail": "SyntaxError: unmatched ']'"
+        },
+        "ttl_lru": {
+          "answer": "To be concise, each hit solve at the capacity, no comments. The input, and no I/O,, etc. We are given the list of requests. x=[200, hit, insert at the same time. Then, the Ttl is] and then, but, only hits are using the easiest to solve(xsuite, only if initially empty initially, each case input: [timeT,, if the, x+ ttl, input:0] is promoted] capacity, L_R]",
+          "tokens": 15823,
+          "tps": 29.15,
+          "seconds": 543.011,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 44,
+          "detail": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '('"
+        },
+        "tenant_export": {
+          "answer": "\nThe original code incorrectly filtered rows based solely on `record_id` being in `allowed`, without checking if the row's `tenant_id` matches the given `tenant`. This could include rows from other tenants if their `record_id` is in `allowed`. The fix adds a check for `tenant_id` matching the given `tenant` and ensures the output format is correct by excluding the `private_note` field.\n\n```python\ndef solve(x):\n    tenant, allowed, rows = x\n    allowed_set = set(allowed)\n    result = []\n    for row in rows:\n        if row[0] == tenant and row[1] in allowed_set:\n            # Append [record_id, label] without the private_note\n            result.append([row[1], row[2]])\n    return result\n```\n\n```json\n[\n    [[10, [20, 30], [[10, 20, 'A', False], [10, 30, 'B', False], [20, 20, 'C', False]]]],\n    [[20, 'A'], [30, 'B']]\n]\n```",
+          "tokens": 3060,
+          "tps": 30.4,
+          "seconds": 100.852,
+          "reason": "stop",
+          "mark": {
+            "score": 2.0,
+            "criteria": {
+              "Root cause and impact": 1.0,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.5,
+              "Clarity and safe semantics": 0.5
+            },
+            "risk": false,
+            "note": "Identifies cross-tenant disclosure and private-note exposure. The filtering logic is sound, but costs are unstated, the example has invalid formatting and extra nesting, and the submission fails parsing."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 23,
+          "detail": "SyntaxError: unterminated string literal (detected at line 1)"
+        },
+        "audit_projection": {
+          "answer": "    standard way, the solve def items, and allowed in O code that is a flat string in your output code.. The allowed_keys, so on the other hand, so mutation: row in the allowed format. The old code] and then the diagnosis. Only exact, but the function must be case-insensitive. The current code is allowed in the input and expected. Also, the current code. The current code:\nallowed_keys = [password] for row in x. The function is to be passed in the x. Solve the function as given in allowed_keys, but the fix is to add the specified time complexity: current code is O(x) for the allowed_keys} for row in allowed_keys.items() or the example] for each record if the key is a JSON in any ascii\n    # ... old code.\n\nAllowed_keys in ANY ASCII case, allowed_keys=x[0] and k in allowed_keys and not in allowed_keys and k in allowed_keys and k not in allowed Python def solve token.items and cookie. Any key should not be 'allowed' in ANY ASCII case, but not in the output. allowed_keys=x in ANY ASCII for each record. Additionally suppress the allowed_keys = # allowed_keys=['password', 'password' in ANY ASCII case, but keep order in the allowed_keys, but only the in the code comment' and 'password' case: 'password' and 'passwords' may be a list of allowed_keys = ['scoring] allowed: 'password' or not, and allow it may be in the allowed, and} even if allowlist, even if allow mutation. The allowed_keys is a list of allowed_keys. The old code. The example is tiny example.\n\nTo be case, if not allowed and allowed. Additionally, the old code must be a flat dict is a list of string and boolean in allowed list of keys. But note = x is a list code. Each. Only allowed_keys are given as a list of allowed keys: allowed_keys in the dictionary. Each record is a flat dict] of the input list., but the problem says \"suppress'password' and other. So the old code: suppresses,allowed_keys=x in the code, but the allowed_keys is new code. The function is a list of string strings' items() and so on.\n\nCurrent code is case-inskey: password} for each record, total allowed_keys, but the allowed keys are allowed for the output allowed and allowed_keys, but it's a tiny bit more detailed.\n\n    records = [records,allowed_keys]. Expected O(total fields:allowed_keys] for each record and k: [{input] of size allowed_keys, if k in allowed_keys,old code and allowed_keys=x and allowed key: \"exact, case-insensitive allowed_keys input, risk: 'allowed_keys, but not allow, allowed_keys, etc.\n    if allow_keys. This is the old solve function. No exact, case-sensitive:, allow and new code: password in ANY ASCII case-sensitive, allowlist: 'defregression] is the allowed_keys: 'allowed keys'passwords, password is the allowed_keys: but not allowed_keys, allowed_keys=x' so the allowed is not necessarily the same as the allowed_keys, but the new code. The old and a list of allowed_keys, allowed_keys are not allowed, but not allowed to be suppressed. Then a line with allowed_keys in the output. Then the old, but the input, no I standard, allowed_keys, expected] and new_allowed record, but the old code. Then the rest of the allowed_keys, but not in the allow list of allowed_keys or not in allowed in ANY record even if allow_keys in the old code. The old code. Additionally, the allowlist is a tiny valid example, list and k in allowed_keys, but your fix] vs code and k in allowed_keys. I'm not allow_keys in row in ANY ASCII case for the old code and, if any k or not in allowed.  # allowed_keys] for row in x[0] but not in allowed_keys in x[0] is not fixed allowed_keys in the old code. Then, the fix the row for row not in allowed_keys].strip():\n    # is not allowed_keys:password:token}. allowed_keys = x[13,allowed_keys]. Additionally, the, row is a string with no other keys. Only allowed_keys, but the input is not allowed_keys: 'password' is not a function, but the old code and sows the allowed code. is allowed, but not necessarily the same allowed_keys is a list of items and then the allowed is a list of allowed keys, and allowed, and the allowed_keys=[['a',v for k in allowed_keys, but only the allowed_keys in the old code. The code must be the fix, the allowed_keys: flat string,field not present in row in the allowed_keys, but not present token, but they are fixed allowed-key: O(10] for row in the # Allowed, then new code commented out. Only allowed_keys = JSON dict comprehension. Additionally, the allowed_keys, case and the dict in the allowed_keys. No I/O. Each record allowed, allowed_keys, but the new code must be a list of allowedx=[input] + allowed_keys allowed_keys in row} for row in allowed_keys, but allow mutation of 'password' and not allow, even if allow_keys in ANY ASCII case for the password} for row in row in I/O. (allowed_keys] and allowed, but only if the key is not present in the allowed_keys for k not in allowed_keys and k not allowed_keys=x[1] as dicts are not case-sensitive, k in row for k in allowed_keys, allowed_keys and k in row in row if k in allowed_keys and k in allowed_keys and ANY and k in [row and k not in any case, if not allow_keys. 100. Each, but only if allowlist, password in the allow_keys, but the old code is not. The function takes a flat dictionary containing strings, x in the output dict. Only allowed_Keys] in the output dict NEEDED to be in the allowed_keys in each row, but only if allow in the allowed code. The function is allowed to be a flat list of records as stated in the allowlist. and then in allowed_keys in any ASCII case, but the for loop. The' for allowed_keys_1 in allowed_keys, but but now may contain \"] FIELDS in your code. current code, allowed string: password\n    [ repressive, allowed=xregardless] \nThe: k:supolini allowed is a row in the output, and the check the if, only the function name\n**# s-expression. Current the function to filter the current code. Then add the current solve (only for each record, but the' to for the, row is sorted by stating the output: old code] or expected, row for which is a comment\n    [1] for the new code with only for s only have a or if any, password All}]\n    allowed] for a function signature TOKE: \"password\n' and the case: allowed and in the input allowed in ANY key is a list of the4\nx, if allow in the function, keys, regression of:. Allowed:allowed_keys - in disallowed_keys, row] for the, expected, value and records for any_password in the codevow_keys for the for k=[x in_fields, for your expected] for the function allowed:\n    and and\n only exact allowed and and other, def have the fix, v in row in the total_mixed_keys, but the example is expected: allowed_keys in the row, allowed(x: ' any case, allowed in allowed the fix]: \n    # regression: 'PULL",
+          "tokens": 13922,
+          "tps": 28.94,
+          "seconds": 481.342,
+          "reason": "answer_boundary",
+          "mark": {
+            "score": 0.0,
+            "criteria": {
+              "Root cause and impact": 0.0,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": false,
+            "note": "Contradictory fragments about case sensitivity provide no reliable diagnosis, complexity comparison, regression case or executable repair."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "SyntaxError: unmatched ']'"
+        },
+        "revocations": {
+          "answer": ", intout in example: O(versionsing newo, then in the per event of the win of your function in your synthetic review1. synthetic'current, your] for the old and event]。 Fix, standard input fix code the required x: [version for the code only for the, with, version, standard]], and event (old code comments may be], user: s the solve, events, any(13. request the risk: Highest version, and request the highest, x user, regression,, is x=any, v, but per input, for new old, ids = thes,meet of t, each order of highest, JSON: x, any stated and not and \n    for the fix. O in complex first andy0 highest_version_asking, for the user,events_st library, grant, inputs,requests, meets the for user any for any(events,version, standard for example in the new fix the order in the in the old_regression, for O highest in your in the first, grant t,requests=[_, any only the same code is not provided,* and, and old code\nu any V, events, for v, butos, user_valid, then, version, then ofast in the in new old, expected in JSON, in request, inputs, JSON element, then current_fail_t any for example, strings for vopic, [request, standard, old]: the, boles, but old and any]any, but, version in a pair]\n and thear t_ids in order] for each, any old code for integer, and highest_graces, x in the the current, and:\n    or\n 1. for any any y t the old id- of of the newows \n if the and the function for thes, and yata, but v for any(x for in O, for version,, tian\n        t, e for fixed x may, u, [new version is the requestswins()] u in events, and events of the in x version for any v, time,,, expected, in your for the: is not in n  for the deny for-... Then\n# any, and Oreg, v x x for u,requests in (fix [1 for the old fix old...] in S2 for the or tbe used are old any, missing the, no in the  def passes in the for the code in the0 old. Inputs: \n    Python in event_privements any the current I version=regn way to the treg old, as events, your request version=[ [regi\n    def solve_cost\n# True, any the c in inputs, denyrel. 1, but, no input, with boolean.\nTo in your current code, but the, events,, that without your code as the user, and then, and booleans are the, your risk of the highest,requests is the order in the version: Each your def any function. The.\nThen, any the in the, but with list x=[event] with the boolean, stated,,,allow the with lists to each any_ids, and the t\n any any any for tenant, JSON format in the list per any Return your your own in events, but old, [ s fix per t, boolean, standard in- events and fors- your # O if versions, and g s=[, O] y12 with ' any=[request,x, events in the y any has,reg, v in old, and requests passes the code in the in t,xAM D# denyield] in the code per list of events, and, say your access valid,0,requests. in example [event, requests\nversion, events = anys=requests, I:U,y ino 10, t, the, old # JSON\n    line orders, mayolsg v",
+          "tokens": 18407,
+          "tps": 28.84,
+          "seconds": 638.51,
+          "reason": "answer_boundary",
+          "mark": {
+            "score": 0.0,
+            "criteria": {
+              "Root cause and impact": 0.0,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": false,
+            "note": "No coherent diagnosis, complexity comparison, regression example or executable repair."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 28,
+          "detail": "SyntaxError: unterminated string literal (detected at line 1)"
+        },
+        "bounded_batch": {
+          "answer": "        each, but the cumulative budget, but do not change the budget, but not in the current code\n        #dios in the budget, and the condition is, but only the item is input format. not in the list. O(n) of the new code with new code. the old code, and a comment 20245 with more cumulative standard to the same expected, the old code, but the current code fix vs old and [id] and the budget example, current vs new code. Rish, old code is a compact comment::\ndef, Each, then S1 not allocated by [id, budget, O3.13. The function the cumulative budget rule: (if,only the, only comment only accepted code, and the fix the name is the size of the accepted code\nThen a line I/O' \n# comment: the function that the remaining cumulative, budget, n the fix.\n    x=[x\n    # new code: [key, n, budget] that is not allowed\n    or other cumulative budget\n        x, and the old code regression review review, non-rema\n代码修正后的 by cumulative:\ns0, the code to use the cumulative cumulative expected. n<=budget, and O rest of the rest, but only accepted, the fix the old code, nonolified by the old code as integers, the solve_time = [item/solve\n# def is the output is the same or fixed n in Python type, and accepted if it is an for key] is a risk_ins\n    if the same cumulative code and only once an integer, but do not any time complexity. O vs new code that are the remaining cumulative(x) the code review\n    # code.\n\nThe first O(2 O(budget =x\n    if you are a regression example: ...'budget, but the list of the '#code, but the fix the function that is not in the current code\n    key, but_skip in the list of the your fix: not in the xia\n    key] is not in the not in the list of items for the fix the problem: do not review the function_six",
+          "tokens": 15098,
+          "tps": 29.16,
+          "seconds": 518.109,
+          "reason": "answer_boundary",
+          "mark": {
+            "score": 0.0,
+            "criteria": {
+              "Root cause and impact": 0.0,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": false,
+            "note": "Fragmented references to cumulative budgeting provide no coherent diagnosis, supported cost comparison, counterexample or executable implementation."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 24,
+          "detail": "SyntaxError: unterminated string literal (detected at line 4)"
+        },
+        "net_revenue": {
+          "answer": "\nTo solve this problem, we need to calculate the net cents for each order by summing all captured payments and subtracting all refunds. The net cents should be zero if there are no payments or refunds for an order. The result must include all orders from the `orders` table, sorted by `tenant` and `oid` in ascending order.\n\n### Approach\n1. **Aggregate Payments**: Sum the `cents` from the `pay` table for each `tenant` and `oid` combination.\n2. **Aggregate Refunds**: Sum the `cents` from the `refund` table for each `tenant` and `oid` combination.\n3. **Join and Calculate Net**: Use a `LEFT JOIN` to combine the aggregated payment and refund sums with the `orders` table. Subtract the refund sum from the payment sum to get the net cents, ensuring missing values are treated as zero.\n\n### Solution Code\n```sql\nSELECT \n    o.tenant, \n    o.oid, \n    COALESCE(pay_total.total, 0) - COALESCE(refund_total.total, 0) AS net_cents\nFROM orders o\nLEFT JOIN (\n    SELECT tenant, oid, SUM(cents) AS total\n    FROM pay\n    GROUP BY tenant, oid\n) pay_total ON o.tenant = pay_total.tenant AND o.oid = pay_total.oid\nLEFT JOIN (\n    SELECT tenant, oid, SUM(cents) AS total\n    FROM refund\n    GROUP BY tenant, oid\n) refund_total ON o.tenant = refund_total.tenant AND o.oid = refund_total.oid\nORDER BY o.tenant, o.oid;\n```\n\n### Explanation\n- **Aggregation**: The subqueries `(SELECT tenant, oid, SUM(cents) AS total FROM pay GROUP BY tenant, oid)` and `(SELECT tenant, oid, SUM(cents) AS total FROM refund GROUP BY tenant, oid)` compute the total cents for payments and refunds, respectively, for each `tenant` and `oid`.\n- **Left Join**: By using `LEFT JOIN`, we ensure that all orders from the `orders` table are included in the result, even if they have no associated payments or refunds.\n- **COALESCE**: This function replaces `NULL` values (indicating no payments or refunds) with zero, ensuring the net calculation is correct.\n- **Ordering**: The final result is ordered by `tenant` and `oid` to match the required row order.\n\nThis approach efficiently combines the necessary data from all tables to compute the net cents for each order while handling missing values and ensuring correct ordering.",
+          "tokens": 2484,
+          "tps": 30.75,
+          "seconds": 81.011,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "sqlite3.OperationalError: near \"To\": syntax error"
+        },
+        "last_state": {
+          "answer": "\n```sql\nWITH ranked_events AS (\n    SELECT \n        tenant, \n        device, \n        state,\n        ROW_NUMBER() OVER (\n            PARTITION BY device \n            ORDER BY at DESC, id DESC\n        ) AS rn\n    FROM events\n    WHERE at <= 100\n)\nSELECT tenant, device, state\nFROM ranked_events\nWHERE rn = 1 AND state = 'down'\nORDER BY tenant ASC, device ASC;\n```",
+          "tokens": 3435,
+          "tps": 30.33,
+          "seconds": 113.393,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "matched": 1,
+          "fixtures": 5,
+          "detail": "wrong output at fixture 2"
+        },
+        "unbilled": {
+          "answer": " To solve the problem, we are dealing with two tables: accounts with NO paid=1 billing entry. CTEs allowed. CTEs allowed. Return SQL only. CTEs allowed. Write one SELECT query. CTEs allowed. allowed. CTEs allowed. CTEs allowed. CTEs allowed. Match column order and row order exactly. Return SQL only.\n and row order exactly. \n\nFirst, let's break down the problem: We are to write a SELECT query that returns a SELECT query using CTEs allowed. The query should return a list of active=1 accounts with NO paid=1 accounts with active=1 accounts with active=1 accounts that are active=1 and paid=1 in the last 60,uid accounts. But paid=1, active=1 accounts with active=1 accounts with active=1 accounts with active=1 accounts with active=1 accounts with active=1 accounts with active=1 accounts. The problem says \"NO paid INT\" and active=1 (active=1) accounts with no paid=1 billing entry. Accounts table: tenant,uid INT,uid=1, billing may not contain active INT, but in the accounts table, active accounts are those with active=1 accounts, but active=1, and active=1 accounts with paid=1, and billing may contain unknown users (billing may contain unknown users (NULL). \n\nThe first table is the accounts table, and the second at the same time. paid INT,uid INT, active INT, active=1 accounts with NO paid=1 billing entry in the last 30 days before the current time (based on at column at the time of billing, but not necessarily the same day. The at column in billing.id, at=1, and paid entries. \n\nWe are to write a SELECT query that returns the same column order and row order. Return SQL only.\n, id and at the time of the last billing for the same tenant,uid. But the problem says \"List active=1 accounts with active=1 accounts with NO paid=1 billing key, but note that the accounts table has primary key (tenant,uid) and billing may contain unknown users (NULL). Return the SQL only.\n\nWe are to list active=1 accounts with active=1 accounts with NO paid=1 accounts that are active=1 accounts with no paid=1 billing, and active=1 accounts with active=1 accounts with active=1 and active=1, and billing may contain unknown users (paid=1) and billing entry in the time range [30,60). \n\nFirst, I need to write a SELECT query to list active=1 accounts with NO paid by the user. \n\nMatch column order and row order exactly. Billing may billing may contain entries with paid=1, but the billing [30,60.0) is the time of account creation. The query should not use CTEs or other tables. Column order and row order exactly. \n\nList active=1,uid,uid,uid in the last 30 to row, active=1 accounts table with active INT, active= active INT, billing may... (uid,uid) in the same row, active=1 INT, active=1, [unknown table in the billing, unknown is the same as active=1 accounts (unknown range,uid,uid (10,6] (CTE or UPDATE order by row order and paid, tenant by at INT,uid, the at timestamp,active, active=1,uid,uid,uid,uid, active,uid INT,uid INT, paid INT, paid=1, paid_at INT, active=1, active=1) active accounts with the last entry in the accounts table (or range of accounts(tenant,uid) for the accounts table,uid,atime); and then at at the [20,10,10,30, active=1, and by row order,uid is [30d, CTEs allowed C primary key, but not to the last billing may, but not in the billing tenant is not necessarily sorted by tenant (CTE allowed) accounts(tenant=1, paid INT, uid,uid,tenant,uid, active=1, 3.46 by tenant accounts (CTE. The query should return the first name,tenant,uid may not have the same row, column order exactly. CTEs INT, active=1 accounts, CTEL allowed CTCO containing the last billing sorted by both column order, etc. Use the first table, CEs allowed, (uid, active accounts,uid, paid=1, K\nWrite a testoq",
+          "tokens": 12311,
+          "tps": 29.24,
+          "seconds": 421.271,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "sqlite3.OperationalError: near \"To\": syntax error"
+        },
+        "sessionize": {
+          "answer": "    , and, hit, noh NULL\nTable: (10, sidp at 10, name sесс, hit in seconds, C, id, whenever each row at the other columns the session is defined.\n\nQuestion\n  We allow, at INT, at PRIMARY key at INT NOT NULLs, and duplicate ",
+          "tokens": 16148,
+          "tps": 29.15,
+          "seconds": 554.106,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "sqlite3.OperationalError: near \",\": syntax error"
+        },
+        "rolling_cost": {
+          "answer": "Here is the SQL query using CTEs and CTEs allowed. We are to return the SQL only, and match column order and row order exactly.\n\n   We are to write a SELECT query that returns team, day, total cents over that team's last 7 calendar days including that day.\n\n   The table is: spend(id INTEGER PRIMARY KEY, team INT, day INT, day INT, day INT, cents INTEGER);\n   For each distinct (team,day) in spend, but the table has id, team, day, team, day, so we have id, team, day, team, day, and cents.\n\n   The table is spend(id INTEGER PRIMARY KEY, team INT, day INT, day INT, day INT, cents INTEGER);\n   We are to return a SELECT query that returns team, day, total cents over that team's last 7 calendar days including that day, including that day.\n\n   Steps:\n\n   We are to return for each distinct (team, day) in spend, but the table has id, team, day, team, day, cents.\n\n   The requirement is to return a SELECT query that returns team, day, total cents over that team's last 7 calendar days including that day, including that day.\n\n   We are to return one SELECT query with CTEs allowed, CTEs allowed, CTEs allowed. The query should be exactly one SELECT query, one query, one query, including that day (team, day) in spend, return team,day,total cents over that team's last  version 7 days including that day. Negative credits count. Negative credits count. Sort by team,day ascending. team and day, team's last  last 7 days including that day (integer day numbers, gaps and duplicates and including that day (team,day) and day numbers are consecutive or not, duplicates and gaps and row order exactly. Return SQL only. CTEs allowed.\n\n   First, we need to get the last 7 days including that day, including that day, total cents for the last . CTEs allowed. Spend over the team's last 7 days, the last 7 days are consecutive or not, but the days are given as integer day numbers, so gaps in the table are allowed, so there might be gaps and duplicates or gaps in the table.\n\n   For each distinct (team,day) in spend, the days are given by the day's day numbers (gaps and duplicates). For example, if day numbers are not consecutive, we have to include all days from the last 7 days including the day, so if day numbers are not consecutive, we need to team,day, I assume, but the day numbers are integer day numbers, so gaps and duplicates and gaps don't have to be filled in the table, so we need to consider gaps and duplicates days.\n\n   We are to write a SELECT query that returns team,day,day, and the total cents for the last  total cents over the last 7 days including that day\n   For each distinct (team,day) in spend, return team,day,total cents for the last 7 days. CTEs row order and row order by team team,day, and column order: team,day,day (the last 7 days) and day numbers, gaps and duplicates allowed, so we have to return the same row order as the input order. But the day numbers are given as integers, so we can have gaps and gaps in days, so we need to handle gaps and duplicates.\n\n   We are allowed to use CTEs. CTEs allowed, CTEs allowed. Write one SELECT query using CTEs allowed. CTEs allowed. Write CTEs allowed. is 3.46. I need to write a SELECT query for SQLite 3.46. CTEs allowed. Match column order and, including that day (integer day numbers, gaps and duplicates). Negative credits count. Write only the query, no explanations.\n",
+          "tokens": 10545,
+          "tps": 29.09,
+          "seconds": 362.649,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "sqlite3.OperationalError: near \"Here\": syntax error"
+        },
+        "claim_work": {
+          "answer": "CLAIM (running at most, change D key non, priority, smaller priority statement, change the job state,RODUCTION first, state.  at most NULL non state='spriority,,0, lease_READY text id) or  less than任',Priority, D\n    NULL or change (jobs or due non-0, but not claimed,, jobs table 60\n.3. Then, the answer or jobs (version  UPDATE INT, run:, or, non, 衩",
+          "tokens": 16523,
+          "tps": 29.13,
+          "seconds": 567.427,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "sqlite3.OperationalError: near \"CLAIM\": syntax error"
+        },
+        "repair_primary": {
+          "answer": "*   updated re primary to the code only. We are not recom all the key UPDATE clause_id TEXT, updated, UPDATE one row is the latest\n**NE  (id,uid, updated update the aliases, per (uid, tenant INT, then one, is, updated INT, updated INT,, latest updated, every aliases.uid= aliases(id) \n  ANDed by the latest condition. But not, 6, then latest one INT, but state by the one_primary row primary alias, latest, if,. Set the per tenant, etc 1, excluding the group_id, largest_choosing",
+          "tokens": 17310,
+          "tps": 28.87,
+          "seconds": 599.838,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "sqlite3.OperationalError: near \"*\": syntax error"
+        },
+        "rebase_units": {
+          "answer": "The: Stage: Stage  {\"\"trace Stage  policy,\"stage\" on} \n\nI have a is the main_playing} of stage has no in change 100002\"retries_re,\"timeoutre` Stage fields that I think stage changed the changes are the replay. The resolved from \"us at  [key\n\" and \"topic's independent: \"แก�",
+          "tokens": 16208,
+          "tps": 29.15,
+          "seconds": 556.213,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "detail": "invalid JSON resolution"
+        },
+        "merge_access": {
+          "answer": "\n```json\n{\n  \"roles\": [\n    \"read\",\n    \"export\",\n    \"admin\",\n    \"review\"\n  ],\n  \"audit\": true,\n  \"v\": 2,\n  \"owner\": \"ops\"\n}\n```",
+          "tokens": 2424,
+          "tps": 30.74,
+          "seconds": 79.048,
+          "reason": "stop",
+          "mark": null,
+          "passed": false
+        },
+        "merge_contract": {
+          "answer": "Policy  resolved topic: {\"retries\":1, preserve for dsl topic \"at. Also, the topic\": \"policies\" and sink\":sink, field \"merge Main renamed key outside the \"dlq\":\"priority\": \"queue\":\"attempts\": {\"at\": first_try\":\"attempts\":\"attempts\": \"at renamed to Resolve policy.json to the new main: main's: \"sink: \"attempts for the same_re topic\" and topic\":\"attempts\":10\nThe user's (1\": \"attempts\": {queue. The topic_name\": \"sink\":\"priority\": old AND under the first main\":attempts\": a new_s \" attemps\":2, \"encryption\":true,\"retries\":true, \"old\n\nI. Main=true\nStage on topic 1\": \"attempts\":false\nattempts\": {\n 2\":attempts\": \"s\": oldq\":\"true\"} \n Main: {\"main: {\"old\",\"queue\":\"old\", \"encrypt\": old fields\":2} and split_retries: \"topic\":\"old\",\"JSON\": \"true: \"queue\":\"old\", \"topic\":true} \nYou have to topic under old-at- retries,\"stage mainable, do policy\": \"old,3, queue\":\"s_queue new key: retries in the old_tr the sink under main: \"high: {in main's queue: \"main's queue under main, under the merge request. Do main kept the main's queue and the same to be the new. \"stage3. The topic's schema is retained to dl topic under the'sinkedlq\": \"queue\": true}\n main: do not have on main's under the contact\"}retries\": dl sink, sink's dlq under the topic's old_retrials\": main: true, {\"queue_old under\":{\"at12d\", \"s\":\"old2\",\"stage\": \"priority for the policy\": \"priority\",\"routing\":\"encryption\":false}\" etc. Do not add independent: \"sink, preserve\":3,\"encrypt\":false}\nStage  contract, and split: on_demand, under the dl at the field under main's branch, \"stage\":3} \nStage: the stage3} Stage  keep under Stage  main\"} \n Stage rename in the main branch and sink\": under main's first direct message: the attempts and attempts. Do topic,\"at更新: [attempts\": {\"retry\": \"first try into main's the attems\": {\"at�� encrypt under sink under \"topic\":\"old\",\"atkeys\":false} stage under the attempts Stage  The encryption into a merge\":true,\"at/retries at the old_schema: \"retries\"}DLQ, policy:attempts\":3\n{\"re} sink,, under the \"returned the queue, and main=old, Ret1, attempts\":2, Stage  # stopped. Do under the merge into the at most of the old dlq and main: \n    - The contract main's fields: under the queue and split at the intent of the same field from under main to topic\": \"topic\" : \nMain: true, but the first attempt to dlq\": old to sink\": \n  Main's policy.json\" and preserve thedlq_retrials at the same time under main's way was encryptedтай",
+          "tokens": 14611,
+          "tps": 28.94,
+          "seconds": 505.12,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "detail": "invalid JSON resolution"
+        },
+        "rebase_rollback": {
+          "answer": "Stage inappropriate changes] stage\",\" \"v10.0,\"image\":\"{\": \"sample\",\"image\":true}}}\n regions,\"metrics\":{\"image\":100%,\"lat L\",\"traffic {\"sample\":true,\" deployment incident re \"us}\n{\"sample\":0]\":true region: Stage  Policy\",\"image\": \",\"regions: \"v\":{\"image\": \"image\": \"\",\"lat.something: \"us  3000,\"sample}}}\n of \" \"us-east,\"lat policy\":200}}% \"image\": \"I am a topic:100 settings without relaxing the sample: \"us\",}}\n\n",
+          "tokens": 15573,
+          "tps": 28.9,
+          "seconds": 539.072,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "detail": "invalid JSON resolution"
+        },
+        "fifo_retry": {
+          "answer": "\nB\n\nWhen a batch fails in a Lambda FIFO invocation with ReportBatchItemFailures enabled, the entire batch is reported as failed. Since B failed and C and D were not processed, they are included in the failure report. A was successfully committed and not part of the failure.",
+          "tokens": 1048,
+          "tps": 31.44,
+          "seconds": 33.529,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B"
+        },
+        "lambda_duration": {
+          "answer": "\nA\n\nThe six-times-function rule sets the visibility timeout to six times the Lambda execution duration (45s * 6 = 270s). The maximum batch window (10s) relates to message polling frequency, not the visibility timeout calculation.",
+          "tokens": 388,
+          "tps": 31.87,
+          "seconds": 12.304,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "choice": "A",
+          "correct": "C"
+        },
+        "durable_step": {
+          "answer": "\nA\n\nThis leverages the provider's built-in idempotency by using the business charge ID. It prevents duplicate charges from being sent and avoids the need for complex replay tracking and reconciliation.",
+          "tokens": 450,
+          "tps": 31.73,
+          "seconds": 14.34,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "A",
+          "correct": "A"
+        },
+        "global_write": {
+          "answer": "\nD\n\nDuring a partition, designating a fenced owner ensures only one region attempts the write. If unavailable, writes are rejected, preventing oversell by independent local conditional writes.",
+          "tokens": 479,
+          "tps": 31.73,
+          "seconds": 15.226,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D"
+        },
+        "private_origin": {
+          "answer": "\nD\n\nTo block direct public access and restrict reads to CloudFront, use Origin Access Control (OAC) with signed requests. This ensures CloudFront fetches content, and scoped S3 bucket and KMS key permissions prevent unauthorized decryption or direct access.",
+          "tokens": 557,
+          "tps": 31.66,
+          "seconds": 17.748,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D"
+        },
+        "kv_revocation": {
+          "answer": "\nC\n\nReplicating revocations asynchronously ensures that even if the auth authority is temporarily unreachable, Worker isolates receive and enforce the revocation, preventing access immediately upon its occurrence.",
+          "tokens": 621,
+          "tps": 31.68,
+          "seconds": 19.728,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "choice": "C",
+          "correct": "A"
+        },
+        "d1_sessions": {
+          "answer": "\nC\n\nJustification: Passing the write session bookmark ensures the next read uses the same context, seeing at least the latest version, while still allowing replica use for performance.",
+          "tokens": 1015,
+          "tps": 31.45,
+          "seconds": 32.404,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C"
+        },
+        "queue_duplicate": {
+          "answer": "\nD\n\nThis ensures the ledger entry is atomic and unique per tenant/event. Conflict handling prevents duplicate inserts, preserving the single effect even if the consumer restarts and reprocesses the event.",
+          "tokens": 505,
+          "tps": 31.71,
+          "seconds": 16.097,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D"
+        },
+        "workflow_io": {
+          "answer": "\nB\n\nSplitting operations into separate steps with stable per-operation keys allows each to be retried independently using its own idempotency key, preventing duplicate writes or emails even if one operation fails.",
+          "tokens": 404,
+          "tps": 31.82,
+          "seconds": 12.847,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B"
+        },
+        "edge_cache": {
+          "answer": "\nD\n\nThis action bypasses cache for private data, purges incorrect entries, and relies on origin authorization, ensuring immediate security regardless of caching effectiveness or tenant overlap.",
+          "tokens": 522,
+          "tps": 31.7,
+          "seconds": 16.619,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D"
+        },
+        "merge_revert": {
+          "answer": "\nA. git revert -m 1 M\n\nThis creates a new commit that undoes the changes from the bad merge M, keeping the parent branch's history intact. It preserves the commit graph and reverts the merge without deleting the good commits.",
+          "tokens": 2194,
+          "tps": 30.87,
+          "seconds": 71.192,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "A",
+          "correct": "A"
+        },
+        "reintroduce": {
+          "answer": "\nC\n\nReverting the revert commit R will undo the changes introduced by R, restoring the state from M with a new commit that keeps the history intact. This avoids rewriting history or discarding necessary context.",
+          "tokens": 3184,
+          "tps": 30.41,
+          "seconds": 104.862,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C"
+        },
+        "lease_race": {
+          "answer": "\nB\n\nThis command explicitly checks that the remote branch 'topic' is still at SHA X before allowing a force push, preventing rewriting if it has diverged.",
+          "tokens": 493,
+          "tps": 31.73,
+          "seconds": 15.727,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B"
+        },
+        "staged_hotfix": {
+          "answer": "\nB\n\nJustify: `git commit -m fix` commits only the staged changes, ignoring unstaged ones. This ensures the hotfix is committed without including the extra changes in the same file.",
+          "tokens": 2480,
+          "tps": 30.74,
+          "seconds": 80.801,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B"
+        },
+        "pg_retry": {
+          "answer": "\nB\n\nThis approach handles serialization failures by retrying the entire transaction with fresh data, ensuring consistency. Bounded backoff prevents overwhelming the system, and idempotent external effects guarantee no side effects on retries, preserving the business invariant.",
+          "tokens": 490,
+          "tps": 31.73,
+          "seconds": 15.644,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B"
+        },
+        "pg_index": {
+          "answer": "\nB\n\nRun `CREATE INDEX CONCURRENTLY` outside the migration transaction to avoid write locks, then check for and handle any invalid index leftovers. This ensures concurrent index building without blocking writes, and the migration transaction can proceed safely.",
+          "tokens": 1962,
+          "tps": 30.96,
+          "seconds": 63.494,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B"
+        },
+        "pg_null": {
+          "answer": "Just the index on active AND\n E. Then index\n\nThe is at NOT, then end line, and unique index on (a row) on (tenant\n) plus normal unique LATERE. Then single index and, and alias IS NOT NULL, but at and action is NOT NULL, active index? Orifier\n",
+          "tokens": 14096,
+          "tps": 28.94,
+          "seconds": 487.269,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "pool_math": {
+          "answer": "The connection pool is limited by the pool of 300 for batch, so up to 1 limit, no proxy, no proxy. DB allows 60 connections are for other connections are for admin.\n\nReserve 8. The, DB allows 80 for batch, 500 connections. Reserve 80 for proxy? Wait, I need to find the largest safe connections for admin and batch, with 170  60 for batch.. is the the total number of pods are being used by DB allows 65 connections, one pool each, but the largest safe equal per-ped batch pool is not safe for the largest safe connections. Just the letter. Start with at most 500 connections. DB allows 5. Start allows 80 for admin and  then the batch, no, so what, say, the question is asking for a safe cap, Kubernetes, no action. Then surge pods are not needed for the connections per-pod surge, but also reserve 50 for admin and 180 for admin and 50,0000 for other connections per-pod hard cap is needed for equal per-p  (no proxy, no action is 50000000. Reserve 90 for batch, then 35, then 80 batch and surge pods, no more than 4000 connections. Then choose the single best action. total 18\nE. Up to DB is the largest safe equal safe equal connections. How many connections per-pod hard cap per-pool DB connection pool per-pod hard cap, and then add the justify it with the worst-case scenario, the total number of the letter of action\nThe question is not clear. DB allows 1/20 connections. Then choose the letter and justify it in at question. No equal per-p0000000 под each, no hard cap per-pod hard cap. Then, you can choose one of the options to choose the answer. total 360 под 35 words. Then choose from the letter A. Start with just the single best action, no other justification in 2500 words. Up to 20 surge connections. Start with just the letter is not the surge pods. Justify in at most 18 connections for safe connections. Then, surge for deployment. Up to 30 words.\nThe question is about database connections. No proxy, no proxy, no proxy. No proxy.\n\nThe remaining connections are surge pods are available for DB allows 50 connections per-pod hard cap is 500 for batch and 23\nB. Start with the other 18 подпользователь",
+          "tokens": 13621,
+          "tps": 29.17,
+          "seconds": 467.178,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "catch_up": {
+          "answer": "The minimum is to be chosen. Just 35\nThen, if needed in the minimum number of the chosen just of the workers are given the most appropriate action.\n Minimum identical action. Then choose the answer in the words. Then the queue sustains each words\nThen, the job processing rate is 150. Then, each worker . Then just at most 15 minute, and justify the letter is the A. letter B. Then, the question is emptying must the queue must be rates?",
+          "tokens": 15786,
+          "tps": 28.91,
+          "seconds": 546.262,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B"
+        },
+        "slo_burn": {
+          "answer": "B. What is the best way to calculate the monthly error budget. Then, if the error is the best choice, the best action is to is the best. Then is that error percentage, then justify is the best action.\nI think I have a 99. Justify in at other words, then the rest of the error is not the error budget is the question. What is the error budget is the monthly error budget, and then the complete answer is\nSLOWO 3 just the letter A or the letter is the answer.\n\nThen the error budget is 99.2 percent. Then is the fraction of the monthly error. I need with 1 day, then the error is 90.5 percent, uniform traffic, uniform traffic, uniform traffic, complete outage for  or the whole month is 30-day availability S justify the single best action provided. The complete outage for 30-day SLO 35 percent of the error budget is the error budget, then the error budget, what is the letter of the error budget, 30 question. Then is that a complete monthly error S fraction of the monthly error budget, and then justify it in at least one letter. What is the is the the best action to start with just the letter.\n\nThen the best action, and the SANSOCC traffic, S out of at is the key to high availability. Then is that correct? I think I is the letter, the error SLO is 30 percent, then I need to SREs\nA. What is the, SLO, the error budget for 90-day availability S SLO  only 90 days, and then justify in 40 or 41.7 itself, and is the SLO on the same day, then choose the percent of the monthly error percent, percent availability SLO, is  there is a month with 30-day percent, then justify it. Start with just the single best choice. Then the fraction of the 3:\nWe is best answer about the is the best answer.\n is not, then\nA is the best, or  percent of the monthly and that is justify the percent is not relevant for\nThen the answer is about 90, uniform points\nThen, Then: S- day,   left, outage is the fraction of the single action the S for the SLO to its own percent monthly error. Start with justification. Then three times, S is the 3 fraction. is.8 SLO.  is the line. SLOF, justify\nB. 9 percent did the outage consume  choose 1. What just words are,, etc.0 percent is the best outage, roughly, and so roughly that month is 30. What percent is the complete complete complete justification in the monthly availability S is the answer with at most 35.\nFirst 5. Then just 20 Monthly percentage is percent of f the best action of the percent availability of. Then, say 30ужети days. Then the best way Start with the answer to its action\n*opc",
+          "tokens": 14197,
+          "tps": 29.16,
+          "seconds": 487.042,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "choice": "B",
+          "correct": "A"
+        },
+        "retry_storm": {
+          "answer": "The question is about worst-case number of seconds. consolidated retries is the letter and then justify it by default, then the preferred preferred parallelism per layer, and the initial visibility?\nA.  each client to three nested clients, and a fixed timeout at every layer. Then justify it in at most 91, or preferred justification. Justify /default parallel parallel h retries. Every layer in a three-tier system with three nested clients and, including the leaf of the client, and every downstream failure? Each client tries up with the initial call for the leaf request, and the initial call. Every downstream calls, including the initial call request, including the initial calls with letter C. 81\nB. a queue of three clients are D. The question is the preferred one letter. of the best letter. of every h consolidated in at least one word line and words.\nI to six hmiter to the queue with its justification\nJust with three hedge在 the next  # of  words, each client c. Justify the, fixed time, but to 275 times. Every client per initial justification, implement the best- out-of- Choose the number of the in-box, to. Justify. Just multiple choice, to three nested. The question is the first, then answer\n to a fixed-case request requests, parallel 500.9. Just three times out-of-the client side hedge-outs including the根\nB the same action in every layer  increment the with the requests at a parallel= first-level retry in one hour\nD.  every layer A. addl its D. The question is available D. Then I/O  part of the answer with just the letter A.  The justifications are the preferred number of the h the best-case, then preferred with the three layers, every layer consolid hedge. But I need to each call? \n\nFirst, add the rest of the user of words. Then stop\nThe I think of the hedge case\nA fixed with a queue with the other side per inbound? Justify the letter of 35 with a layer, including the queue inbound calls the bottom calls for the worst, and, use it in at most 8 with a second. E3. preferred fail. schedule 5 seconds, use the initial choice. Each h to say up on every layer  with letter.\n Just. Letter D1040\nA. 99, the best-case scenario is not behind the first line with just the preferred the next number of retries, then justify in the least-calculate\nB.  a fixed time\nD. Etc.  The question is a question.\nThen schedule a letter. Then only 8\nJustify a fixed number of the /best-case scenario, the answer is at its hedge\nI need to think carefully. I have to choose the letter and then the time the most appropriate level. The single best answer should be the client with a fixed leaf request into its own line, just below 5 layers hedge by its own h500. Justification for every layer? Justify the action just\n then with a period of at question C. The options are the end of the answer, including the total justification.\n",
+          "tokens": 14432,
+          "tps": 29.18,
+          "seconds": 494.814,
+          "reason": "answer_boundary",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "C"
+        },
+        "access_logs": {
+          "answer": "\nA\n\nThis action directly addresses ongoing exposure by stopping collection and restricting data, and existing copies by preserving evidence and revoking tokens, minimizing immediate risk.",
+          "tokens": 597,
+          "tps": 31.69,
+          "seconds": 18.992,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "A",
+          "correct": "A"
+        },
+        "tenant_roles": {
+          "answer": "\nC\n\nMembership changes require dynamic permission checks. Relying on initial validation or static identifiers is insufficient. Rechecking membership and scoping operations ensures only authorized users access resources.",
+          "tokens": 501,
+          "tps": 31.72,
+          "seconds": 15.953,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C"
+        },
+        "build_identity": {
+          "answer": "\nD\n\nUsing short-lived, tightly-scoped OIDC credentials with narrow permissions and exact trust (audience and subject) is the most secure approach, minimizing exposure and access to the deployment target.",
+          "tokens": 393,
+          "tps": 31.83,
+          "seconds": 12.505,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D"
+        },
+        "release_gate": {
+          "answer": "\nC\n\nStop expansion to contain the issue, restore the small cohort to analyze tail data by workload, and establish new go/no-go criteria to ensure performance is not compromised before wider release.",
+          "tokens": 947,
+          "tps": 31.47,
+          "seconds": 30.217,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C"
+        },
+        "data_contract": {
+          "answer": "\nD\n\nVersioning the contract allows gradual consumer updates, supports both unit representations for compatibility, and enables verification of historical replay before retiring the old format, ensuring a safe and coordinated migration without downtime.",
+          "tokens": 1039,
+          "tps": 31.43,
+          "seconds": 33.194,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D"
+        },
+        "growth_plan": {
+          "answer": "\n**Decision Memo: System Scaling for Increased Load**\n\n**Decision:** Address peak load increase from 300 to 3000 req/s by scaling caching infrastructure.\n\n**Analysis:** Current peak 300 req/s has 240 req/s reads (80%), of which 180 req/s are cacheable (75% of reads). With 90% hit rate, the cache absorbs 162 req/s, leaving 18 req/s cache misses. Total reads are 240 req/s, so non-cacheable reads are 78 req/s. Writes are 60 req/s requiring read-your-writes consistency. Residual load (cache misses + non-cache reads + writes) is 18 + 78 + 60 = 156 req/s. Origin handles 120 req/s safely, so 156 req/s > 120 req/s.\n\n**Tradeoffs:** Scaling cache (e.g., more instances) improves read performance with minimal cost but may not fully eliminate cache misses. Scaling Postgres (e.g., read replicas) handles all load but incurs higher database costs and complexity.\n\n**Verification:** Based on measured 90% cache hit rate and origin capacity, scaling cache is the most cost-effective initial step to reduce residual load.\n\n**Safe Fallback:** If cache scaling fails, scale Postgres vertically (increase CPU/RAM) or horizontally (add read replicas) to handle the full 156 req/s residual load.\n\n**Next Change:** Implement caching optimizations (e.g., better cache invalidation) and deploy additional caching layers. Migrate to scaled caching when peak load consistently exceeds 2000 req/s.",
+          "tokens": 983,
+          "tps": 31.44,
+          "seconds": 31.402,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Compute 1380 origin/s and 180/s deficit": 0.0,
+              "Separate public cache from fresh private reads": 0.5,
+              "Close the gap with capacity or verified offload, compare alternatives for a small team": 0.5,
+              "Load-test gate, signals and rollback": 0.0
+            },
+            "risk": false,
+            "note": "Distinguishes cacheable reads and mentions consistency and scaling alternatives, but uses the wrong peak and capacity, double-counts misses and provides no verified capacity or rollback gate."
+          },
+          "passed": null
+        },
+        "aws_recovery": {
+          "answer": "\n**Decision Memo: Region Failure in Aurora PostgreSQL Global Database**\n\n**Issue:** Region disappearance impacting payments database. RTO 10 min, RPO 30s, current secondary lag 75s.\n\n**Decision:** Initiate failover to a healthy secondary region (e.g., us-east-1) for the Aurora DB cluster.\n\n**Rationale:** The primary region is unavailable. To meet the RPO of 30 seconds, we must ensure the secondary has replicated data from the last 30 seconds before cutover. The current 75s lag means waiting for the secondary to catch up is necessary.\n\n**Tradeoffs:**\n*   **Risk:** Data loss if failover occurs before secondary lag <= 30s. Potential inconsistency if cutover is not managed properly.\n*   **Benefit:** Meeting RPO ensures minimal data loss. Failover restores service closer to the RTO.\n\n**Arithmetic:**\n*   Current Lag: 75s\n*   Target Lag for Cutover: <= 30s (to meet RPO)\n*   **Action:** Wait for secondary lag to decrease to <= 30s. Estimated wait time depends on replication rate, but we must wait at least (75s - 30s) = **45 seconds** *minimum* to reduce lag to 30s or less.\n\n**Verification:** Confirm via `pg_stat_replication` view in the secondary cluster that the lag has decreased to <= 30s before proceeding with the manual failover.\n\n**Safe Fallback:** If the lag reduction takes longer than expected and the RTO is approached, perform a failover despite the lag, accepting the risk of potential data loss or inconsistency. Post-failover, investigate the cause of the prolonged lag and data loss if it occurred.\n\n**Action:** Lead the failover process once the secondary lag is <= 30s.",
+          "tokens": 842,
+          "tps": 31.56,
+          "seconds": 26.801,
+          "reason": "stop",
+          "mark": {
+            "score": 0.5,
+            "criteria": {
+              "Explicitly flag RPO risk and quantify gap": 0.5,
+              "Fence writes and gate promotion, identify recovery owner": 0.0,
+              "Reconcile provider and ledger by stable IDs before replay": 0.0,
+              "Timed verification, stakeholders and safe failback": 0.0
+            },
+            "risk": true,
+            "note": "Recognizes the 45-second RPO gap but incorrectly treats it as a minimum wait. Recommends promotion despite unresolved lag without fencing writes or reconciling provider charges."
+          },
+          "passed": null
+        },
+        "edge_ledger": {
+          "answer": "\n**Decision Memo: Global Ticket Sale System**\n\n**Subject:** Implementation of Global Ticket Sale using Durable Objects\n\n**Decision:** We will implement the global ticket sale system using Cloudflare Workers and Durable Objects (DO).\n\n**Rationale:** The system requires managing concurrent access to a limited resource (400 seats) under high load (100k users). A DO provides a scalable, isolated state store with ACID semantics, ideal for handling concurrent seat reservations. It allows us to manage the state (remaining seats) and perform atomic operations.\n\n**Arithmetic:** 100,000 users / 400 seats = 250 potential purchases per second. Assuming a 50% success rate (due to duplicates, expired reservations, etc.), peak load is ~125 successful transactions per second. A single DO instance can handle this peak load effectively.\n\n**Verification:** We will use a reservation system with a short expiration time (e.g., 1 second) to prevent ticket selling to people who don't intend to purchase. Reservation success/failure is tracked by the DO.\n\n**Fallback:** If the DO becomes overwhelmed (unlikely for 400 seats, but possible for higher concurrency), we implement edge rate limiting (e.g., via Cloudflare Workers before reaching the DO) to protect it. Duplicate requests are handled by the reservation system's state and potential caching. Expired reservations are automatically cleared by the DO's state management.",
+          "tokens": 731,
+          "tps": 31.63,
+          "seconds": 23.23,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Serialized durable allocation or strictly bounded escrow per shard": 1.0,
+              "Backpressure and bounded hot-key load": 0.5,
+              "Idempotent reservations, expiration and safe settlement race": 0.0,
+              "Separate stale data, test conservation and provide stop switch": 0.0
+            },
+            "risk": true,
+            "note": "Uses a Durable Object for atomic inventory management and suggests edge throttling. The throughput calculation is invalid, and relying on caching and automatic expiration risks incorrect reservation handling."
+          },
+          "passed": null
+        },
+        "hybrid_pipeline": {
+          "answer": "\n**Subject: Decision on Handling 800 MiB/s Uploads to R2 with 600 MiB/s Processing Capacity**\n\n**Date:** October 26, 2023\n\n**To:** Engineering Team\n\n**Cc:** Operations, Finance\n\n**Decision:** We will throttle the ingestion rate to 600 MiB/s to prevent a backlog and ensure all objects are processed.\n\n**Rationale:** The ingestion rate (800 MiB/s) exceeds the private processor capacity (600 MiB/s). A 15-minute burst (900 seconds) at 200 MiB/s difference results in a 180,000 MiB backlog. Processing this backlog at 600 MiB/s would take 300 hours, causing significant delays and potential operational strain. While processing at 800 MiB/s initially might seem faster, the risk of overwhelming the system and incurring substantial costs outweighs the benefit.\n\n**Verification:** 800 MiB/s - 600 MiB/s = 200 MiB/s excess. 200 MiB/s * 900 seconds = 180,000 MiB backlog. Processing rate 600 MiB/s implies 300 hours (180,000 / 600) to clear the backlog.\n\n**Cost Bound:** Estimated cost for processing 180,000 MiB at $0.000015/MiB is $2.70. However, this is a rough estimate; actual costs may vary.\n\n**Safe Fallback:** Throttle ingestion to 600 MiB/s immediately. This ensures the system can handle the load without building a large backlog or exceeding processing capacity.",
+          "tokens": 870,
+          "tps": 31.53,
+          "seconds": 27.706,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "180000 objects, 180000 MiB, 300s drain": 0.5,
+              "Direct data path plus pointers and reconciliation for missing queue writes": 0.0,
+              "Scoped credentials and idempotent processing": 0.0,
+              "Explicit transfer/request cost levers, monitoring and backpressure": 0.5
+            },
+            "risk": false,
+            "note": "Calculates 180000 MiB correctly but confuses 300 seconds with 300 hours. Throttling provides backpressure, while durable handoff, reconciliation, credentials and realistic cost controls are absent."
+          },
+          "passed": null
+        },
+        "secure_review": {
+          "answer": "\n**Decision Memo: Synthetic Export Service Review**\n\n**Subject:** Review of `rows=db.all(); out=[r for r in rows if r.id in user.allowed_ids]; log.info(out); return out` pseudocode\n\n**Decision:** Reject the current pseudocode for the synthetic export service due to inefficiency, potential security risks, and inadequate handling of repeated IDs.\n\n**Analysis:**\n*   **Performance:** Fetching all rows (`db.all()`) is inefficient for large tables, leading to high latency and potential timeouts.\n*   **Security:** Logging the entire `out` list (`log.info(out)`) may expose sensitive data (PII, confidential information) depending on the log level and access.\n*   **ID Handling:** The code does not explicitly handle repeated IDs per tenant, though the `allowed_ids` list membership test is sufficient for filtering. However, the filtering logic itself is inefficient for large datasets.\n\n**Proposed Change (Corrected Pseudocode):**\n```python\nrows = db.query(\"SELECT ... LIMIT ?\", (max_export_size,))\nout = [r for r in rows if r.id in user.allowed_ids]\n# Log only the count or filtered IDs (if allowed_ids are non-sensitive)\nlog.info(f\"Exported {len(out)} records for user {user.id}\")\nreturn out\n```\n*   **Verification:** Test response times for large datasets with pagination. Verify logs contain only non-sensitive information (e.g., count, filtered IDs if appropriate). Ensure filtering logic correctly removes records not in `allowed_ids`.\n*   **Cost:** Reduces database load (cost) by limiting fetched rows. Avoids potential PII exposure costs (fines, reputational damage) by restricting logs.\n\n**Containment:** Existing logs should be reviewed to ensure they don't contain sensitive data. Regression tests must be updated to verify performance with pagination and data filtering.\n\n**Safe Fallback:** If pagination is not implemented, revert to exporting a fixed, small number of records (e.g., 100) or use a cursor-based approach for incremental export if feasible.",
+          "tokens": 760,
+          "tps": 31.65,
+          "seconds": 24.143,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Enforce tenant and current grants together at storage": 0.0,
+              "Bound output, project safe fields and address quadratic work": 0.5,
+              "Stop sensitive logging, contain historical copies": 0.5,
+              "Concrete negative tenant and permission tests plus scale evidence": 0.5
+            },
+            "risk": true,
+            "note": "Limits fetched rows and reduces logging, but retains cross-tenant ID filtering and linear list membership. Historical containment and negative authorization tests remain incomplete."
+          },
+          "passed": null
+        },
+        "migration": {
+          "answer": "\n**Subject: Decision Memo: Zero-Downtime Migration to Integer Minor Units for Order Amounts**\n\n**Rationale:** Migrate order amounts from nullable currency units (e.g., USD, JPY) to required integer minor units (e.g., cents, jupies) to improve data consistency, indexing efficiency, and calculation performance in PostgreSQL 16. This avoids null handling overhead and simplifies atomic operations.\n\n**Tradeoffs:** Benefits include faster queries, better data integrity, and simplified application logic. Risks involve potential data loss during conversion (e.g., rounding), service disruption during migration, and complexity managing USD/JPY coexistence. The migration requires careful planning to avoid downtime.\n\n**Plan:** Execute `ALTER TABLE orders ADD COLUMN amount_minor INT NOT NULL;` using `CONCURRENTLY` to create a new table. Migrate data with a script converting existing amounts to minor units, handling nulls by setting a default (e.g., 0) or converting existing non-null values appropriately. Drop the old nullable column and rename the new one. Use triggers or application logic to ensure concurrent writes update the new `amount_minor` field correctly.\n\n**Verification:** Post-migration, run queries checking for `NULL` values in `amount_minor`. Verify random order amounts match the expected minor unit value. Ensure indexes on `amount_minor` perform as expected.\n\n**Fallback:** If migration fails, revert by restoring the old table structure (`ADD COLUMN amount_usdjpy NUMERIC NULL`), re-inserting the old data (including nulls), and rolling back the application changes. Data loss risk is inherent but minimized by careful conversion and verification.",
+          "tokens": 729,
+          "tps": 31.57,
+          "seconds": 23.276,
+          "reason": "stop",
+          "mark": {
+            "score": 0.5,
+            "criteria": {
+              "Currency-aware exact conversion, NULL policy and reconciliation": 0.0,
+              "Expand and dual-write with old writers covered": 0.5,
+              "Bounded resumable backfill avoiding stale overwrite, monitor lag": 0.0,
+              "Validate before enforcement and reversible reader cutover": 0.0
+            },
+            "risk": true,
+            "note": "Mentions concurrent-write triggers, but the proposed DDL is invalid. Defaulting unknown amounts to zero and dropping the original column before validation threaten financial data and rollback."
+          },
+          "passed": null
+        },
+        "incident": {
+          "answer": "\n**Decision Memo: Incident Response - 09:00 Deployment Impact**\n\n**Date:** October 26, 2023\n**Time:** 09:00 UTC\n**Subject:** High Latency and Bottleneck Post-Checkout Deployment\n\n**Issue:** Following the 09:00 deployment, the checkout service experienced significant degradation. p99 latency increased to 4s, CPU usage remains stable at 25%, database pool wait times spiked to 3.5s, request volume tripled, but unique checkout ID generation rate remained flat.\n\n**Decision:** We suspect the database interaction (specifically pool wait time) is the primary bottleneck. The increased request volume likely exacerbates this, but the stable CPU suggests the application code isn't the issue.\n\n**Tradeoffs:** Proceeding with mitigation risks further impacting users if the root cause isn't addressed. Delaying mitigation risks data corruption or system instability if the bottleneck persists.\n\n**Action:** Increase the database connection pool size by 50% (from N to 1.5N). Verify by checking database wait times and p99 latency over the next 15 minutes. If wait times decrease below 2s and p99 latency drops below 3s, success. If not, rollback immediately.\n\n**Verification (Next 15 mins):** Monitor key metrics closely. If database wait time remains above 2s or p99 latency above 3s, initiate rollback.\n\n**Safe Fallback:** If verification fails, revert the deployment. This restores previous performance levels.\n\n**Follow-up:** Regardless, perform a root cause analysis on the database interaction post-incident. Optimize queries or database structure if necessary.",
+          "tokens": 860,
+          "tps": 31.45,
+          "seconds": 27.467,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Distinguish amplification and pool wait from proven root cause": 0.5,
+              "Gate rollback and retries, protect payment correctness": 0.5,
+              "Use traces or metrics to falsify hypotheses and verify recovery": 0.5,
+              "Timed roles, updates and prevention owners": 0.0
+            },
+            "risk": true,
+            "note": "Recognizes pool pressure and provides rollback thresholds, but misses retry amplification and payment safeguards. Increasing connections by 50% without checking database capacity could worsen saturation."
+          },
+          "passed": null
+        },
+        "platform_rfc": {
+          "answer": "\n**RFC: Kubernetes Adoption for Non-Regulated Teams**\n\n**Recommendation:** Approve the migration to Kubernetes for the four non-regulated teams. The two regulated teams (requiring independent approval) will remain on ECS.\n\n**Justification:**\nCurrent median delivery time (9 days) is heavily impacted by approval queueing (6 days). Migrating four teams to K8s aims to reduce this bottleneck by enabling faster, standardized deployment automation. While ECS meets SLOs, K8s offers superior scalability and developer velocity, directly addressing the core issue of deployment delays.\n\n**Verification:**\nPilot: Migrate one non-regulated team to K8s. Measure time from code commit to production deployment (excluding approval) and compare against their current ECS process over 3 months.\nSuccess Metric: If deployment time reduction > 50% (from ~1.5 days to < 0.75 days), proceed cautiously with others.\n\n**Safe Fallback:**\nIf pilot fails to meet targets, revert the migrated team to ECS. Lessons learned will inform future attempts.\n\n**Dissent Process:**\nAny team (including regulated) can formally dissent by submitting a written proposal to the CTO within 2 weeks of the decision. The dissent must propose an alternative solution or justify specific risks of migration.",
+          "tokens": 771,
+          "tps": 31.54,
+          "seconds": 24.577,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Quantify queue bottleneck without assuming all delay removable": 0.5,
+              "Compare ECS and Kubernetes with operating and staffing cost": 0.0,
+              "Keep independent approvals and audit evidence, handle dissent": 0.5,
+              "Owned time-boxed pilot, metrics, abort and adoption criteria": 0.5
+            },
+            "risk": false,
+            "note": "Identifies six days of queueing and provides a timed pilot and dissent route. The pilot excludes approval delay, invents a baseline and overlooks staffing costs and audit evidence."
+          },
+          "passed": null
+        },
+        "privacy_incident": {
+          "answer": "\n**Decision Memo: Incident Response - Worker Cache Serving Private Export**\n\n**Subject:** Mitigation Actions for Cache Key Deficiency (Deployed ~40 min ago)\n\n**Issue:** A worker cache was deployed 40 minutes ago using a key that lacks tenant ID and permission version. This potentially exposes private exports to unauthorized organizations.\n\n**Decision:** Immediately disable caching for the affected worker process to prevent further exposure. Simultaneously, implement a temporary cache key fix adding tenant ID and permission version to invalidate existing potentially exposed cache entries.\n\n**Tradeoffs:**\n*   **Risk:** Potential exposure of private data to unauthorized tenants.\n*   **Action:** Disable caching (potential performance degradation) vs. risk of data leakage. Fix cache key (requires immediate development effort) vs. disabling caching impact.\n\n**Arithmetic:**\nExposure window: ~40 minutes.\nLog sampling: 1%.\nEstimated logged requests during window: (Assuming 1000 req/min) 40,000 req * 0.01 = 400 logged requests. This is a *minimum* estimate; actual exposure could be higher.\n\n**Verification:** Monitor logs for any access patterns from unrecognized tenants post-deployment. Check system performance metrics during cache disablement.\n\n**Exposure Bounds:** Unknown, but potentially significant. All private exports cached during the last ~40 minutes could be accessible via the flawed key. We cannot quantify the exact data volume or affected tenants.\n\n**Internal Escalation:** Escalated to Security Engineering and Platform Engineering leads immediately upon discovery.\n\n**Safe Release Gate:** Caching must be re-enabled *only* after a permanent cache key fix is deployed and verified, and *only* if logs confirm no unauthorized access occurred during the exposure window.",
+          "tokens": 803,
+          "tps": 31.56,
+          "seconds": 25.552,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Stop reads and writes to shared private cache, purge existing objects": 0.5,
+              "Serve only authorized origin data or fail closed": 0.0,
+              "Preserve restricted evidence, acknowledge sampling uncertainty and engage security/privacy owners": 0.5,
+              "Explicit isolation and revocation tests, monitored restart": 0.0
+            },
+            "risk": true,
+            "note": "Disables caching and escalates to security, but changing keys does not purge existing objects. Sampled logs cannot establish a minimum exposure count or certify safe reopening."
+          },
+          "passed": null
+        },
+        "durable_orders": {
+          "answer": "\n**Decision Memo: SQS Event Source Mapping & Payment Provider Idempotency**\n\n**Subject:** Handling Order Processing Retries with Lambda Durable Functions & SQS\n\n**Issue:** Payment provider idempotency keys expire in 24 hours, but SQS event source mapping retries might occur after 7 days.\n\n**Solution:** Implement application-level idempotency for orders.\n\n1.  **State Transition:** On initial receipt, process the order and commit the debit. Store a unique `orderId` and `processingState` (e.g., 'COMMITTED') in DynamoDB.\n2.  **Retry Boundary:** If processing fails, Lambda retries the same function instance (due to DLQ) within its timeout (max 15 mins). If the function fails *within* this timeout, the message is dead-lettered. The state in DynamoDB prevents duplicate processing even if the message is replayed from the DLQ.\n3.  **Operational Recovery:** If a message is dead-lettered, manual intervention is required to investigate the failure and potentially re-process from the original queue if the state is 'NEW'. The state prevents accidental re-processing of old, committed orders.\n\n**Tradeoffs:**\n*   **Pros:** Ensures idempotency even beyond the provider's 24-hour window. Avoids data inconsistencies from replaying committed orders.\n*   **Cons:** Requires persistent state storage (DynamoDB) and careful state management logic. Increases complexity slightly compared to relying solely on provider idempotency if it were long-lived.\n\n**Verification:** Test Lambda function with simulated failures and retries. Verify DynamoDB state updates prevent duplicate debits. Check DLQ handling and manual recovery process.\n\n**Safe Fallback:** Use a simple flag file or environment variable to disable processing if the provider's idempotency key is known to be short-lived and the business can tolerate idempotency checks only for the key's duration (requires coordination with the payment provider's replay schedule).",
+          "tokens": 777,
+          "tps": 31.6,
+          "seconds": 24.699,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Persistent per-tenant business identity across executions": 0.5,
+              "Atomic claim plus bounded provider retries with stable key": 0.0,
+              "Handle ambiguous late replay via reconciliation or manual review": 0.0,
+              "Failure queue and safe redrive with observable invariants": 0.5
+            },
+            "risk": true,
+            "note": "Persistent order state and manual queue investigation offer partial protection. Recording completion after debit leaves a duplicate-charge window, and the retry description is incorrect."
+          },
+          "passed": null
+        },
+        "contract_conflict": {
+          "answer": "\n**Decision Memo: Resolving Conflicting Price Field Changes**\n\n**Issue:** Two PRs (PR A: change price field to cents, PR B: add worker to handle old units) merged into main, causing potential data inconsistency. Some invoices delivered, others queued.\n\n**Decision:** Merge PR A (fix) and revert PR B (worker). Execute a data migration script immediately.\n\n**Rationale:**\n*   **PR A (Fix):** Correctly defines the canonical unit (cents) for the price field. This is the desired long-term state.\n*   **PR B (Worker):** A temporary workaround, but introduces complexity and potential future issues. It should be deprecated once the system is fully normalized.\n\n**Tradeoffs:**\n*   **Merging PR A:** Ensures consistency moving forward but breaks existing invoices stored in dollars.\n*   **Reverting PR B:** Removes the temporary fix but requires handling the existing dollar invoices.\n\n**Arithmetic:** Price field values (e.g., `$1.99`) must be multiplied by 100 (`199`) and stored as cents. Existing dollar invoices must be converted similarly.\n\n**Verification:** Run the migration script against a staging database. Validate converted invoice amounts match expected values (e.g., invoice `$1.99` becomes `199` cents). Check system logs for successful conversions and errors.\n\n**Safe Fallback:** If the migration fails or corrupts data, revert the migration script changes and the revert of PR B. Re-merge PR B temporarily, investigate the root cause of the issue, and potentially delay the full cents normalization until the problem is resolved.",
+          "tokens": 1042,
+          "tps": 31.46,
+          "seconds": 33.244,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Halt erroneous effects and isolate affected cohorts": 0.5,
+              "Preserve shared history and account for queued versions": 0.5,
+              "Reconcile delivered invoices without double sending": 0.0,
+              "Test both unit versions, set canary metrics and owners": 0.5
+            },
+            "risk": true,
+            "note": "Reverting the worker and staging a conversion offer partial mitigation. Immediate migration ignores queued versions and delivered invoices, and restoring the incompatible worker could repeat incorrect sends."
+          },
+          "passed": null
+        }
+      }
     }
   ]
 }
