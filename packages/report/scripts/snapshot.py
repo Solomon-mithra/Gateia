@@ -48,6 +48,22 @@ def loop_details(raw, results):
     return counter
 
 
+def check_edits(raw):
+    edits = raw.get('edits')
+    if raw['track'] in ('decision', 'design'):
+        return edits is None
+    return (
+        isinstance(edits, list) and 1 <= len(edits) <= 3
+        and all(type(e.get('passed')) is bool and isinstance(e.get('feedback'), str)
+                and e.get('tokens', 0) > 0 and e.get('seconds', -1) >= 0
+                and e.get('test_seconds', -1) >= 0 for e in edits)
+        and all(not e['passed'] for e in edits[:-1])
+        and sum(e['tokens'] for e in edits) == raw['tokens']
+        and abs(sum(e['seconds'] + e['test_seconds'] for e in edits) - raw['seconds']) <= .001
+        and (bool(raw['answer'].strip()) or not edits[-1]['passed'])
+    )
+
+
 def collect(results):
     def load(path):
         return json.loads((results / path).read_text(encoding='utf8'))
@@ -58,7 +74,7 @@ def collect(results):
     if 'candidate' in summaries:
         trial = load('trial.json')
         check(trial.get('protocol') == 'uncapped-v2' and trial.get('route') == 'llama.cpp-direct'
-              and trial.get('thinking') is True,
+              and trial.get('thinking') is True and trial.get('harness') == 'edit-test-v2',
               'Expected uncapped llama.cpp trial')
         audit = load('judge.json')
         check(audit.get('model') == 'gpt-6.3-astra' and audit.get('effort') == 'high'
@@ -94,12 +110,12 @@ def collect(results):
                 and env['generation'].get('name') == 'llama.cpp'
                 and (raw['tokens'] + raw['prompt_tokens'] < raw['options']['num_ctx']
                      or env['generation'].get('n_keep') == -1)
-                and valid_stop(raw)
+                and valid_stop(raw) and check_edits(raw)
                 and '<think>' not in raw['answer']
                 and '</think>' not in raw['answer']
                 and raw['options']['temperature'] == 0.6
                 and raw['options']['top_p'] == 0.95
-                and raw['think'] is True
+                and raw['think'] is True and raw.get('harness') == 'edit-test-v2'
                 and env['generation'].get('enable_thinking') is True
                 and raw['options']['seed'] == 731,
                 'Different protocol',
@@ -145,6 +161,8 @@ def collect(results):
                     if k in grade
                 },
             )
+            if 'edits' in raw:
+                answers[key]['edits'] = raw['edits']
             if raw['reason'] == 'repetition':
                 answers[key]['loop'] = loop_details(raw, results)
         check(len(tasks) == 60 and len(digests) == 1, model + ' incompatible results')

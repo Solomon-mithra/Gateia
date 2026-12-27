@@ -7,10 +7,18 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.snapshot import OUTPUT, collect, merge, update, valid_stop, loop_details
+from scripts.snapshot import OUTPUT, collect, merge, update, valid_stop, loop_details, check_edits
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_harness_accounting(self):
+        edit = dict(passed=False,feedback='example mismatch',tokens=10,seconds=1,test_seconds=.5)
+        raw = dict(answer='file', track='code', tokens=20, seconds=3, edits=[edit,dict(edit,passed=True)])
+        self.assertTrue(check_edits(raw))
+        for change in (dict(tokens=10),dict(seconds=2),dict(track='design'),dict(edits=[]),
+                       dict(edits=[dict(edit,passed=True),edit]),dict(answer='')):
+            self.assertFalse(check_edits(dict(raw, **change)))
+
     def test_only_documented_repetition_can_replace_a_normal_stop(self):
         raw = dict(answer='', reason='length')
         self.assertFalse(valid_stop(raw))
@@ -59,6 +67,8 @@ class SnapshotTests(unittest.TestCase):
                     mark = dict(score=0, criteria=dict.fromkeys('abcd', 0), risk=False, note='Blank')
                 answers[task['id']] = dict(answer='', tokens=1, tps=1, seconds=1, reason='stop',
                                            passed=None if task['track']=='design' else False, mark=mark)
+                if task['track'] not in ('decision', 'design'):
+                    answers[task['id']]['edits'] = [dict(passed=False,feedback='No final answer.',tokens=1,seconds=1,test_seconds=0)]
             self.current['models'].append(dict(id='fixture',tag='test:4b',digest='0'*64,
                 started='2025-01-01T00:00:00+00:00',answers=answers,execution=0,decisions=0,
                 design=0,review=0,blanks=60,speed=1,capped=0,peak=10,sampled=True,fullGpu=True))
@@ -114,7 +124,7 @@ class SnapshotTests(unittest.TestCase):
                 'full_gpu': m['fullGpu'],
             }
             save('judge.json', {'model':'gpt-6.3-astra','effort':'high','tool_calls':0})
-            save('trial.json', {'protocol':'uncapped-v2', 'thinking': True, 'route':'llama.cpp-direct', 'smoke': False, 'tag': m['tag']})
+            save('trial.json', {'protocol':'uncapped-v2', 'harness':'edit-test-v2', 'thinking': True, 'route':'llama.cpp-direct', 'smoke': False, 'tag': m['tag']})
             save('cleanup.json', {'removed': True})
             marks = []
             with (folder / 'scores.csv').open('w', newline='', encoding='utf8') as f:
@@ -140,6 +150,8 @@ class SnapshotTests(unittest.TestCase):
                         counts[0] += answer['passed']
                         counts[1] += 1
                     fields = {k: answer.pop(k) for k in ('answer', 'tokens', 'tps', 'seconds', 'reason')}
+                    if 'edits' in answer:
+                        fields['edits'] = answer.pop('edits')
                     if loop := answer.pop('loop', None):
                         fields['repetition'] = {k:loop[k] for k in ('period','chunks','block_digest')}
                         fields['repetition']['repeated_chunks'] = 8192
@@ -154,7 +166,7 @@ class SnapshotTests(unittest.TestCase):
                             prompt_tokens=100,
                             track=track,
                             time=m['started'],
-                            think=True,
+                            think=True, harness="edit-test-v2",
                             options={
                                 'num_ctx': 4096,
                                 'num_predict': t['cap'],

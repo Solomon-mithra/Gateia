@@ -56,7 +56,11 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
                 <a href={'/models/'+m.id+'/'}><ModelLabel model={m}/></a>
                 <strong>{judged ? (a.mark ? a.mark.score+'/4 points' : 'Pending') : a.passed?'Passed':'Failed'}</strong>
               </div>
-              {a.fixtures != null && <p>{a.matched}/{a.fixtures} checks passed</p>}
+              {a.edits && <div class="assessment">
+                <strong>Public checks · {a.edits.length} {a.edits.length===1?'edit':'edits'}</strong>
+                <ol>{a.edits.map(edit=><li>{edit.feedback} <small>{edit.tokens.toLocaleString('en-US')} tokens</small></li>)}</ol>
+              </div>}
+              {a.fixtures != null && <p>{a.matched}/{a.fixtures} hidden checks passed</p>}
               {a.correct && <p>Selected {a.choice ?? 'no option'} · Correct answer {a.correct}</p>}
               {a.detail && <p>{a.detail}</p>}
               <pre>{a.answer.trim() ? a.answer : 'No final answer returned.'}</pre>

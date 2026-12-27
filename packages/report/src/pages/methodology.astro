@@ -6,17 +6,24 @@ import { ArrowRight } from '@lucide/astro';
 ---
 <Layout title="Engineering benchmark methodology"
   description="Learn how Gateia tests local AI models on 60 tasks, without per-task generation limits, automated checks, scored design memos and a separate code review rubric.">
-  <Intro title="Methodology"><p>One laptop, 60 prompts and one attempt per prompt. Each benchmark measures a different part of engineering work.</p></Intro>
+  <Intro title="Methodology"><p>One laptop, 60 tasks and one session per task. Each benchmark measures a different part of engineering work.</p></Intro>
   <div class="wrap article">
     <section>
       <h2>The test setup</h2>
       <div>
         <p>We ran one quantized model at a time on Windows 11 with an NVIDIA GeForce RTX 3050 Laptop GPU (6,144 MiB) and 15.7 GiB of system memory. Ollama 0.40.26 loaded each model. We sent the prompts directly to its bundled llama.cpp server. Docker on Ubuntu under WSL 2 ran the checks.</p>
-        <p>We enable the strongest reasoning mode each package supports. We use standard chat when the package has no reasoning mode. We use a 4,096-token context, temperature 0.6, top-p 0.95, top-k 20 and seed 731. Models get no tools, test feedback or retries. All tasks use synthetic data or disposable repositories.</p>
+        <p>We enable the strongest reasoning mode each package supports. We use standard chat when the package has no reasoning mode. We use a 4,096-token context, temperature 0.6, top-p 0.95, top-k 20 and seed 731. Every model gets the same file editor and public checks for the 23 execution tasks. All tasks use synthetic data or disposable repositories.</p>
         <p>We count reasoning in token totals and timings. Only the final answer goes to the tests and blind judge. If a model resumes thinking, we let it continue and take the text after its last closed thinking block. An unfinished thinking block counts as a blank answer.</p>
         <p>Version 2 uses open-ended generation. The context determines how much text the model can consider at once. The runner keeps the prompt and replaces older generated text as it goes. For models without native context shifting, we rebuild the window from the original prompt and recent token IDs. We reject responses cut short by a length limit.</p>
         <p>We stop a response when the same pattern of up to 2,048 text fragments repeats exactly across 8,192 streamed fragments. We also check for a counter loop. At least 512 consecutive copies must span at least 32,768 fragments, with identical text except for one number increasing or decreasing by one each time. Both count as blank. We keep all 60 tasks in the scores.</p>
-        <p>We added the counter check during Qwen3.5 9B’s sixth task. The first five responses were too short to qualify. We kept that task’s full time and token count, including the time before detection. Later counter loops can be detected sooner.</p>
+      </div>
+    </section>
+    <section>
+      <h2>The coding harness</h2>
+      <div>
+        <p>For each execution task, the model sees a small disposable repository with the task, a starter file and public checks. It replaces one file. The runner tests Python and SQL in an isolated container or checks the format of a Git resolution. The model cannot execute shell commands.</p>
+        <p>If a public check fails, we show the diagnostic and current file and allow up to two revisions. For long files we show the beginning and end. A public pass, a repeated file, a blank or the third edit ends the session. We count time and tokens across edits and grade only the last submission. We never send hidden test results back to the model.</p>
+        <p>Decisions and design memos get one response each. The code review judge sees the final repair and regression evidence without the editing history.</p>
       </div>
     </section>
     {benchmarks.map(b=><section id={b.id}>
@@ -34,7 +41,7 @@ import { ArrowRight } from '@lucide/astro';
       <h2>Reading the results</h2>
       <div>
         <p>Execution and decisions use automated checks. A separate GPT-6.3 Astra session with high reasoning effort grades anonymized design and repair answers. It receives the prompts, criteria and repair test evidence without model labels, speed or prior scores. Another judge could score these differently.</p>
-        <p>Speed is the median generation rate across requests. Peak VRAM is the largest observed GPU memory reading during or just after a request. Sampling roughly every half second can miss short spikes and includes other programs. Even a model fully loaded on the GPU can use system RAM.</p>
+        <p>Speed is the median generation rate across tasks. A task’s duration includes public test time, while generation speed excludes it. Peak VRAM is the largest observed GPU memory reading during or just after a request. Sampling roughly every half second can miss short spikes and includes other programs. Even a model fully loaded on the GPU can use system RAM.</p>
         <p>Speed and memory do not affect quality scores. We keep pilot runs and longer-budget retries outside the main comparison. Treat small differences cautiously. These results describe specific model packages and settings.</p>
         <a class="more" href="/results.json" download>Download the full evidence (JSON) <ArrowRight size={17}/></a>
       </div>
