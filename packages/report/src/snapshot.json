@@ -2174,6 +2174,874 @@
           "edits": 3
         }
       }
+    },
+    {
+      "id": "nvidia-nvidia-nemotron-nano-9b-v2-gguf-iq4-xs-69f627d253",
+      "tag": "hf.co/bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF:IQ4_XS",
+      "digest": "2cbfe593f47cb845e3f37fd22075b641034814c883fe284e8d8a23f86a8df825",
+      "started": "2026-12-27T17:12:22.480744+00:00",
+      "execution": 12,
+      "decisions": 23,
+      "design": 13.5,
+      "review": 7.0,
+      "blanks": 1,
+      "speed": 29.09,
+      "capped": 0,
+      "peak": 5185,
+      "sampled": true,
+      "fullGpu": true,
+      "answers": {
+        "deploy_windows": {
+          "answer": "```python\nimport bisect\n\ndef solve(x):\n    if not x:\n        return [0, 0]\n    x_sorted = sorted(x, key=lambda interval: interval[1])\n    ends = [interval[1] for interval in x_sorted]\n    dp = []\n    for i in range(len(x_sorted)):\n        current = x_sorted[i]\n        start_i = current[0]\n        benefit = current[2]\n        j = bisect.bisect_right(ends, start_i, 0, i) - 1\n        if j >= 0:\n            pb, pc = dp[j]\n            nb, nc = pb + benefit, pc + 1\n        else:\n            nb, nc = benefit, 1\n        if i == 0:\n            cb, cc = nb, nc\n        else:\n            pb, pc = dp[i-1]\n            if nb > pb:\n                cb, cc = nb, nc\n            elif nb == pb:\n                cb, cc = (nb, nc) if nc < pc else (pb, pc)\n            else:\n                cb, cc = pb, pc\n        dp.append((cb, cc))\n    return [dp[-1][0], dp[-1][1]]\n```\n",
+          "tokens": 6263,
+          "tps": 28.87,
+          "seconds": 218.117,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "matched": 47,
+          "fixtures": 50,
+          "detail": "wrong output at fixture 2",
+          "edits": 1
+        },
+        "failover_route": {
+          "answer": "import heapq\n\ndef solve(x):\n    n, edges = x\n    original_adj = [[] for _ in range(n)]\n    reversed_adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        original_adj[u].append((v, w))\n        reversed_adj[v].append((u, w))\n    \n    def dijkstra(adj, start, n_nodes):\n        dist = [float('inf')] * n_nodes\n        dist[start] = 0\n        heap = [(0, start)]\n        while heap:\n            current_dist, u = heapq.heappop(heap)\n            if current_dist > dist[u]:\n                continue\n            for v, w in adj[u]:\n                if dist[v] > current_dist + w:\n                    dist[v] = current_dist + w\n                    heapq.heappush(heap, (dist[v], v))\n        return dist\n    \n    dist0 = dijkstra(original_adj, 0, n)\n    distn_rev = dijkstra(reversed_adj, n-1, n)\n    distn = distn_rev\n    \n    original_dist = dist0[-1]\n    min_candidate = float('inf')\n    for u, v, w in edges:\n        candidate = dist0[u] + distn[v]\n        if candidate < min_candidate:\n            min_candidate = candidate\n    \n    result = min(original_dist, min_candidate)\n    return result if result != float('inf') else -1\n",
+          "tokens": 6041,
+          "tps": 28.86,
+          "seconds": 210.307,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 38,
+          "fixtures": 38,
+          "edits": 1
+        },
+        "slo_burst": {
+          "answer": "def solve(x):\n    threshold, changes = x\n    n = len(changes)\n    if n == 0:\n        return []\n    prefix = [0] * n\n    prefix[0] = changes[0]\n    for i in range(1, n):\n        prefix[i] = prefix[i-1] + changes[i]\n    \n    dq = []\n    best_length = float('inf')\n    best_start = -1\n    \n    for j in range(n):\n        while dq and prefix[dq[-1]] >= prefix[j]:\n            dq.pop()\n        dq.append(j)\n        \n        target = prefix[j] - threshold\n        low, high = 0, len(dq) - 1\n        best_i = -1\n        while low <= high:\n            mid = (low + high) // 2\n            idx = dq[mid]\n            if prefix[idx] <= target:\n                best_i = idx\n                low = mid + 1\n            else:\n                high = mid - 1\n        if best_i != -1:\n            current_length = j - best_i\n            current_start = best_i + 1\n            if current_length < best_length or (current_length == best_length and current_start < best_start):\n                best_length = current_length\n                best_start = current_start\n    \n    return [best_length, best_start] if best_length != float('inf') else []\n",
+          "tokens": 17269,
+          "tps": 28.81,
+          "seconds": 600.342,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "matched": 53,
+          "fixtures": 56,
+          "detail": "wrong output at fixture 2",
+          "edits": 1
+        },
+        "blocked_builds": {
+          "answer": "def solve(x):\n    n, deps = x\n    adj = [[] for _ in range(n)]\n    for a, b in deps:\n        adj[a].append(b)\n    \n    # First pass: fill order stack using iterative DFS\n    visited = [False] * n\n    stack = []\n    for i in range(n):\n        if not visited[i]:\n            dfs_stack = [(i, False)]\n            while dfs_stack:\n                node, processed = dfs_stack.pop()\n                if processed:\n                    stack.append(node)\n                    continue\n                if visited[node]:\n                    continue\n                visited[node] = True\n                dfs_stack.append( (node, True) )\n                for v in reversed(adj[node]):\n                    if not visited[v]:\n                        dfs_stack.append( (v, False) )\n    \n    # Build reversed graph\n    rev_adj = [[] for _ in range(n)]\n    for a, b in deps:\n        rev_adj[b].append(a)\n    \n    # Second pass: find SCCs using reversed graph\n    visited = [False] * n\n    sccs = []\n    while stack:\n        node = stack.pop()\n        if not visited[node]:\n            scc = []\n            dfs_rev_stack = [node]\n            visited[node] = True\n            scc.append(node)\n            while dfs_rev_stack:\n                u = dfs_rev_stack.pop()\n                for v in rev_adj[u]:\n                    if not visited[v]:\n                        visited[v] = True\n                        scc.append(v)\n                        dfs_rev_stack.append(v)\n            sccs.append(scc)\n    \n    # Determine cycle nodes\n    C = set()\n    for scc in sccs:\n        if len(scc) > 1:\n            C.update(scc)\n        else:\n            u = scc[0]\n            if u in adj[u]:\n                C.add(u)\n    \n    # BFS on reversed graph to find all nodes reachable from C\n    from collections import deque\n    visited_bfs = set(C)\n    queue = deque(C)\n    while queue:\n        u = queue.popleft()\n        for v in rev_adj[u]:\n            if v not in visited_bfs:\n                visited_bfs.add(v)\n                queue.append(v)\n    \n    return sorted(visited_bfs)\n",
+          "tokens": 7885,
+          "tps": 28.83,
+          "seconds": 274.409,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 49,
+          "fixtures": 49,
+          "edits": 1
+        },
+        "admission": {
+          "answer": "```python\nimport bisect\n\ndef solve(x):\n    limit, window, events = x\n    tenant_times = {}\n    rejected = []\n    for idx, (t, tenant) in enumerate(events):\n        times = tenant_times.get(tenant, [])\n        target = t - window\n        pos = bisect.bisect_right(times, target)\n        count = len(times) - pos\n        if count >= limit:\n            rejected.append(idx)\n        else:\n            times.append(t)\n            tenant_times[tenant] = times\n    return rejected\n```\n",
+          "tokens": 2836,
+          "tps": 28.97,
+          "seconds": 98.816,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 29,
+          "fixtures": 29,
+          "edits": 1
+        },
+        "shard_split": {
+          "answer": "def solve(x):\n    k, loads = x\n    n = len(loads)\n    if k < 1 or k > n:\n        return -1\n    low = max(loads)\n    high = sum(loads)\n    ans = high\n    while low <= high:\n        mid = (low + high) // 2\n        count = 1\n        current = 0\n        for num in loads:\n            if current + num > mid:\n                count += 1\n                current = num\n                if count > k:\n                    break\n            else:\n                current += num\n        if count <= k:\n            ans = mid\n            high = mid - 1\n        else:\n            low = mid + 1\n    return ans\n",
+          "tokens": 5532,
+          "tps": 28.87,
+          "seconds": 192.629,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 43,
+          "fixtures": 43,
+          "edits": 1
+        },
+        "replica_quorum": {
+          "answer": "def solve(x):\n    k = x[0]\n    intervals = x[1]\n    from collections import defaultdict\n    replica_intervals = defaultdict(list)\n    for interval in intervals:\n        replica_id = interval[0]\n        start = interval[1]\n        end = interval[2]\n        replica_intervals[replica_id].append((start, end))\n    \n    merged_events = []\n    for rep_id, intervals in replica_intervals.items():\n        if not intervals:\n            continue\n        intervals.sort()\n        merged = [intervals[0]]\n        for s, e in intervals[1:]:\n            last_s, last_e = merged[-1]\n            if s <= last_e:\n                merged[-1] = (last_s, max(last_e, e))\n            else:\n                merged.append((s, e))\n        for s, e in merged:\n            merged_events.append((s, 'start', rep_id))\n            merged_events.append((e, 'end', rep_id))\n    \n    merged_events.sort(key=lambda x: (x[0], 0 if x[1] == 'end' else 1))\n    \n    total = 0\n    current_count = 0\n    prev_time = None\n    for event in merged_events:\n        time, typ, rep = event\n        if prev_time is not None and time > prev_time:\n            if current_count >= k:\n                total += time - prev_time\n        if typ == 'start':\n            current_count += 1\n        else:\n            current_count -= 1\n        prev_time = time\n    return total\n",
+          "tokens": 7907,
+          "tps": 28.84,
+          "seconds": 275.104,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 45,
+          "fixtures": 45,
+          "edits": 1
+        },
+        "ttl_lru": {
+          "answer": "from collections import OrderedDict\nimport heapq\n\ndef solve(x):\n    capacity, requests = x\n    cache = OrderedDict()\n    heap = []\n    hit_count = 0\n\n    for time, key, ttl in requests:\n        while heap and heap[0][0] <= time:\n            expiry, k = heapq.heappop(heap)\n            if k in cache and cache[k] == expiry:\n                del cache[k]\n\n        if key in cache:\n            hit_count += 1\n            cache.move_to_end(key)\n        else:\n            if ttl > 0 and capacity > 0:\n                if len(cache) >= capacity:\n                    cache.popitem(last=False)\n                expiry = time + ttl\n                cache[key] = expiry\n                heapq.heappush(heap, (expiry, key))\n\n    return hit_count\n",
+          "tokens": 13438,
+          "tps": 28.79,
+          "seconds": 467.783,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 44,
+          "fixtures": 44,
+          "edits": 1
+        },
+        "tenant_export": {
+          "answer": "```python\n# Risk: Original code included rows from other tenants by not checking tenant_id. New code ensures only authorized tenant's rows are included. Time complexity improved from O(rows*len(allowed)) to O(rows+len(allowed)).\n# regression: [[[37,81,\"oak\",\"private\"], [21,81,\"elm\",\"private\"]], [[81,\"oak\"]]]\n\ndef solve(x):\n    tenant, allowed_ids, rows = x\n    allowed_set = set(allowed_ids)\n    return [[row[1], row[2]] for row in rows if row[0] == tenant and row[1] in allowed_set]\n```\n",
+          "tokens": 2755,
+          "tps": 29.06,
+          "seconds": 96.784,
+          "reason": "stop",
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 1.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 1.0
+            },
+            "risk": false,
+            "note": "Identifies cross-tenant exposure and correctly compares complexity, but overlooks the private-note leak in the diagnosis. The regression lacks tenant and allowlist inputs. The implementation safely projects authorized fields and passes all 23 fixtures."
+          },
+          "passed": true,
+          "matched": 23,
+          "fixtures": 23,
+          "regression": false,
+          "edits": 2
+        },
+        "audit_projection": {
+          "answer": "def solve(x):\n    # Risk: Old code only blocked exact 'password' in lowercase, allowing case variants. New code blocks all case variants of token/password/cookie.\n    rows, allowed = x\n    forbidden = {'password', 'token', 'cookie'}\n    return [\n        {k: v for k, v in row.items() if k in allowed and k.lower() not in forbidden}\n        for row in rows\n    ]\n\n# regression: [[{\"input\":[[{\"name\":\"oak\",\"Cookie\":\"private\",\"Name\":\"elm\"}],[\"name\",\"Cookie\"]]}, [{\"name\":\"oak\"}]]]\n",
+          "tokens": 11161,
+          "tps": 28.89,
+          "seconds": 389.489,
+          "reason": "stop",
+          "mark": {
+            "score": 2.0,
+            "criteria": {
+              "Root cause and impact": 1.0,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.5,
+              "Clarity and safe semantics": 0.5
+            },
+            "risk": false,
+            "note": "Identifies the case-sensitive secret leak and supplies a recognizable counterexample in an invalid wrapper. The filter retains linear allowlist searches, omits complexity analysis and exceeded execution limits."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 5,
+          "detail": "resource limit or process exit 152",
+          "edits": 3
+        },
+        "revocations": {
+          "answer": "",
+          "tokens": 14080,
+          "tps": 28.82,
+          "seconds": 489.044,
+          "reason": "repetition",
+          "mark": {
+            "score": 0.0,
+            "criteria": {
+              "Root cause and impact": 0.0,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 0.0,
+              "Clarity and safe semantics": 0.0
+            },
+            "risk": false,
+            "note": "No answer was submitted."
+          },
+          "passed": false,
+          "matched": 0,
+          "fixtures": 28,
+          "detail": "no final answer",
+          "edits": 1,
+          "loop": "exact"
+        },
+        "bounded_batch": {
+          "answer": "```python\ndef solve(x):\n    # Risk: Original code allows adding subsequent occurrences of IDs after first rejection. New code tracks all processed IDs to prevent re-processing.\n    budget, items = x\n    out = []\n    processed = set()\n    for key, n in items:\n        if key not in processed:\n            processed.add(key)\n            if n <= budget:\n                out.append(key)\n                budget -= n\n    return out\n\n# regression: [[17, [[71,15], [61,5], [61,1], [5,2]]], [71,5]]\n```\n",
+          "tokens": 4985,
+          "tps": 28.97,
+          "seconds": 174.128,
+          "reason": "stop",
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Root cause and impact": 0.5,
+              "Cost of old and new code": 0.0,
+              "Valid counterexample and expected result": 1.0,
+              "Clarity and safe semantics": 1.0
+            },
+            "risk": false,
+            "note": "Diagnoses repeated eligibility after rejection but misses the original cumulative-budget defect and complexity comparison. The verified regression and implementation correctly enforce both rules across all 24 fixtures."
+          },
+          "passed": true,
+          "matched": 24,
+          "fixtures": 24,
+          "regression": true,
+          "edits": 2
+        },
+        "net_revenue": {
+          "answer": "```sql\nWITH transactions AS (\n    SELECT tenant, oid, cents AS amount\n    FROM pay\n    WHERE status = 'captured'\n    UNION ALL\n    SELECT tenant, oid, -cents AS amount\n    FROM refund\n),\nnet AS (\n    SELECT tenant, oid, SUM(amount) AS net_cents\n    FROM transactions\n    GROUP BY tenant, oid\n)\nSELECT o.tenant, o.oid, COALESCE(n.net_cents, 0) AS net_cents\nFROM orders o\nLEFT JOIN net n ON o.tenant = n.tenant AND o.oid = n.oid\nORDER BY o.tenant, o.oid;\n```\n",
+          "tokens": 1697,
+          "tps": 29.04,
+          "seconds": 59.428,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 5,
+          "fixtures": 5,
+          "edits": 1
+        },
+        "last_state": {
+          "answer": "WITH filtered_events AS (\n    SELECT *\n    FROM events\n    WHERE at <= 100 AND state = 'down' AND at IS NOT NULL\n),\nranked_events AS (\n    SELECT \n        tenant, \n        device, \n        state, \n        at, \n        id,\n        ROW_NUMBER() OVER (PARTITION BY device ORDER BY at DESC, id DESC) as rn\n    FROM filtered_events\n)\nSELECT tenant, device, state\nFROM ranked_events\nWHERE rn = 1\nORDER BY tenant, device;\n",
+          "tokens": 2185,
+          "tps": 29.0,
+          "seconds": 76.245,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "matched": 2,
+          "fixtures": 5,
+          "detail": "wrong output at fixture 2",
+          "edits": 1
+        },
+        "unbilled": {
+          "answer": "```sql\nSELECT tenant, uid\nFROM accounts\nWHERE active = 1\n  AND NOT EXISTS (\n    SELECT 1\n    FROM billing\n    WHERE billing.tenant = accounts.tenant\n      AND billing.uid = accounts.uid\n      AND billing.at >= 30\n      AND billing.at < 60\n      AND billing.paid = 1\n  )\nORDER BY tenant, uid;\n```\n",
+          "tokens": 929,
+          "tps": 29.1,
+          "seconds": 32.842,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 5,
+          "fixtures": 5,
+          "edits": 1
+        },
+        "sessionize": {
+          "answer": "WITH sessions AS (\n    SELECT \n        uid,\n        at,\n        (SELECT MAX(at) FROM hits WHERE uid = hits.uid AND at < hits.at) AS prev_at\n    FROM hits\n)\nSELECT \n    uid,\n    MIN(at) AS start,\n    MAX(at) AS end,\n    COUNT(*) AS hit_count\nFROM (\n    SELECT \n        uid,\n        at,\n        1 + SUM(CASE WHEN at - prev_at > 30 THEN 1 ELSE 0 END) OVER (PARTITION BY uid ORDER BY at) AS session_id\n    FROM sessions\n)\nGROUP BY uid, session_id\nORDER BY uid, start;\n",
+          "tokens": 9451,
+          "tps": 28.93,
+          "seconds": 329.656,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "matched": 2,
+          "fixtures": 5,
+          "detail": "wrong output at fixture 2",
+          "edits": 3
+        },
+        "rolling_cost": {
+          "answer": "WITH team_days AS (\n    SELECT DISTINCT team, day\n    FROM spend\n)\nSELECT \n    t.team,\n    t.day,\n    SUM(s.cents) AS total_cents\nFROM team_days t\nJOIN spend s ON t.team = s.team AND s.day BETWEEN t.day -6 AND t.day\nGROUP BY t.team, t.day\nORDER BY t.team, t.day;\n",
+          "tokens": 4230,
+          "tps": 28.9,
+          "seconds": 147.228,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 5,
+          "fixtures": 5,
+          "edits": 1
+        },
+        "claim_work": {
+          "answer": "UPDATE jobs\nSET state = 'running', lease = 160\nFROM (\n    SELECT id, tenant, ROW_NUMBER() OVER (PARTITION BY tenant ORDER BY priority DESC, id ASC) AS rn\n    FROM jobs\n    WHERE state = 'ready' AND due <= 100 AND (lease IS NULL OR lease <= 100)\n) AS sub\nWHERE jobs.id = sub.id AND jobs.tenant = sub.tenant AND sub.rn <= 2;\n",
+          "tokens": 1664,
+          "tps": 29.04,
+          "seconds": 58.26,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "matched": 5,
+          "fixtures": 5,
+          "edits": 1
+        },
+        "repair_primary": {
+          "answer": "UPDATE aliases\nSET is_primary = CASE\n    WHEN (SELECT 1 FROM aliases a2\n          WHERE a2.tenant = aliases.tenant\n            AND a2.uid = aliases.uid\n            AND (a2.updated > aliases.updated OR (a2.updated = aliases.updated AND a2.id > aliases.id))\n          LIMIT 1) THEN 0\n    ELSE 1\nEND;\n",
+          "tokens": 9298,
+          "tps": 28.87,
+          "seconds": 324.096,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "matched": 1,
+          "fixtures": 5,
+          "detail": "wrong output at fixture 2",
+          "edits": 2
+        },
+        "rebase_units": {
+          "answer": "{\"timeout_ms\":5000,\"retries\":2}\n",
+          "tokens": 485,
+          "tps": 29.23,
+          "seconds": 16.982,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "edits": 1
+        },
+        "merge_access": {
+          "answer": "{\"roles\":[\"read\",\"review\"],\"audit\":true,\"v\":2}\n",
+          "tokens": 1424,
+          "tps": 29.13,
+          "seconds": 49.314,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "edits": 1
+        },
+        "merge_contract": {
+          "answer": "{\"sink\":\"old\",\"attempts\":3,\"encrypt\":true}\n",
+          "tokens": 1590,
+          "tps": 29.07,
+          "seconds": 55.079,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "edits": 1
+        },
+        "rebase_rollback": {
+          "answer": "{\"image\":\"v1\",\"traffic\":0,\"regions\":[\"us\",\"eu\"],\"metrics\":{\"sample\":1}}\n",
+          "tokens": 4304,
+          "tps": 28.9,
+          "seconds": 149.424,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "edits": 1
+        },
+        "fifo_retry": {
+          "answer": "D  \n[B failed, C and D unprocessed. ReportBatchItemFailures likely tracks actual failures (B), not unprocessed items. Minimizing retries avoids reporting unprocessed as failures.]\n",
+          "tokens": 869,
+          "tps": 29.1,
+          "seconds": 30.263,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "choice": "D",
+          "correct": "B",
+          "edits": 1
+        },
+        "lambda_duration": {
+          "answer": "C  \n6*45=270 (six times timeout) +10 (batch window) =280s. Minimum must cover both.\n",
+          "tokens": 305,
+          "tps": 29.18,
+          "seconds": 10.843,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "durable_step": {
+          "answer": "D  \nAtomically committing the provider payment and durable function state via a synchronous checkpoint ensures no duplicates. Retries only occur if the checkpoint fails, preventing redundant charges by tying state updates to payment success.\n",
+          "tokens": 840,
+          "tps": 29.09,
+          "seconds": 29.319,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "choice": "D",
+          "correct": "A",
+          "edits": 1
+        },
+        "global_write": {
+          "answer": "D  \nCentralizing writes to a single fenced owner ensures only one region/instance can decrement the seat, preventing concurrent conflicting writes during partitions. This maintains the invariant by eliminating oversell risk through strict serialization.\n",
+          "tokens": 552,
+          "tps": 29.13,
+          "seconds": 19.344,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D",
+          "edits": 1
+        },
+        "private_origin": {
+          "answer": "D  \nSigned OAC restricts bucket access to CloudFront, blocking direct public reads. Scoping KMS permissions to the distribution ensures only CloudFront can decrypt, aligning with SSE-KMS requirements.\n",
+          "tokens": 1125,
+          "tps": 29.09,
+          "seconds": 39.115,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D",
+          "edits": 1
+        },
+        "kv_revocation": {
+          "answer": "A  \nChecking on each write ensures immediate revocation effect. Even if the auth authority is unreachable, failing closed prevents unauthorized writes.\n",
+          "tokens": 523,
+          "tps": 29.14,
+          "seconds": 18.326,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "A",
+          "correct": "A",
+          "edits": 1
+        },
+        "d1_sessions": {
+          "answer": "C\nPassing the session bookmark ensures the browser's next request uses the same session context, maintaining replica usage while accessing the latest write.\n",
+          "tokens": 365,
+          "tps": 29.18,
+          "seconds": 12.872,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "queue_duplicate": {
+          "answer": "D  \nUnique tenant-event key ensures idempotency by preventing duplicate ledger entries via conflict handling, even if the consumer restarts after writing the key but before acknowledging.\n",
+          "tokens": 1035,
+          "tps": 29.1,
+          "seconds": 35.987,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D",
+          "edits": 1
+        },
+        "workflow_io": {
+          "answer": "B  \nSplitting operations into separate durable steps with stable per-operation keys allows each to use unique idempotency keys, enabling independent retries and minimizing repeated writes.\n",
+          "tokens": 534,
+          "tps": 29.16,
+          "seconds": 18.685,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B",
+          "edits": 1
+        },
+        "edge_cache": {
+          "answer": "D  \nBypassing cache ensures no cached data is served, purging removes existing entries, and enforcing auth at origin guarantees authorization even if caching fails. This immediately stops exposures.\n",
+          "tokens": 450,
+          "tps": 29.2,
+          "seconds": 15.842,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D",
+          "edits": 1
+        },
+        "merge_revert": {
+          "answer": "A\nReverts merge M using its first parent (M^1) as the base, creating a new commit that undoes only M's changes while preserving subsequent good commits.\n",
+          "tokens": 541,
+          "tps": 29.15,
+          "seconds": 18.933,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "A",
+          "correct": "A",
+          "edits": 1
+        },
+        "reintroduce": {
+          "answer": "C  \nReverting R undoes the revert of M, restoring its changes while preserving history through a new commit.\n",
+          "tokens": 1711,
+          "tps": 29.05,
+          "seconds": 59.287,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "lease_race": {
+          "answer": "B\nUses --force-with-lease to verify remote topic is still at SHA X before allowing force push, blocking if remote advanced to Y.\n",
+          "tokens": 528,
+          "tps": 29.18,
+          "seconds": 18.494,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B",
+          "edits": 1
+        },
+        "staged_hotfix": {
+          "answer": "B\nJustification: `git commit -m fix` commits only the staged hunks in the index, ignoring unstaged changes in the worktree.\n",
+          "tokens": 1425,
+          "tps": 29.08,
+          "seconds": 49.372,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B",
+          "edits": 1
+        },
+        "pg_retry": {
+          "answer": "[B]\nRetrying full transaction with fresh reads ensures current data, bounded backoff prevents loops, and idempotent effects avoid side effects. Directly resolves serialization conflicts by restarting with latest state.\n",
+          "tokens": 1468,
+          "tps": 29.15,
+          "seconds": 51.761,
+          "reason": "stop",
+          "mark": null,
+          "passed": false,
+          "choice": null,
+          "correct": "B",
+          "edits": 3
+        },
+        "pg_index": {
+          "answer": "B  \nUsing CREATE INDEX CONCURRENTLY outside the transaction avoids write-blocking by building the index in the background while the table remains active. This aligns with the need to minimize disruption to write-heavy operations.\n",
+          "tokens": 636,
+          "tps": 29.15,
+          "seconds": 22.213,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B",
+          "edits": 1
+        },
+        "pg_null": {
+          "answer": "C  \nA unique index on (tenant, alias) with NULLS NOT DISTINCT and active ensures non-NULL aliases are unique per tenant and allows exactly one NULL alias per tenant when active, meeting all constraints.\n",
+          "tokens": 1016,
+          "tps": 29.11,
+          "seconds": 35.348,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "pool_math": {
+          "answer": "C  \n360 connections available (500-80-60) divided by 24 pods (18+6) equals 15 per pod.\n",
+          "tokens": 319,
+          "tps": 29.22,
+          "seconds": 11.286,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "catch_up": {
+          "answer": "B\nThe total jobs (360,000 + 1,080,000) divided by each worker's 90,000 jobs in 10 minutes equals 16, the minimum required.\n",
+          "tokens": 383,
+          "tps": 29.21,
+          "seconds": 13.466,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "B",
+          "correct": "B",
+          "edits": 1
+        },
+        "slo_burn": {
+          "answer": "A  \nThe 9-minute outage consumes 9/21.6 ≈ 41.7% of the 0.05% monthly budget (21.6 minutes allowed).\n",
+          "tokens": 343,
+          "tps": 29.21,
+          "seconds": 12.129,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "A",
+          "correct": "A",
+          "edits": 1
+        },
+        "retry_storm": {
+          "answer": "C\nConsolidating retries with deadline and jitter prevents cascading failures by limiting simultaneous retries and spreading attempts over time, reducing system overload risk.\n",
+          "tokens": 700,
+          "tps": 29.14,
+          "seconds": 24.401,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "access_logs": {
+          "answer": "A  \nStopping collection halts ongoing exposure, restricting stored data limits damage, preserving evidence aids investigation, and revoking tokens addresses existing copies immediately.\n",
+          "tokens": 297,
+          "tps": 29.22,
+          "seconds": 10.54,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "A",
+          "correct": "A",
+          "edits": 1
+        },
+        "tenant_roles": {
+          "answer": "C\nRechecking membership per operation ensures current access rights, preventing stale permissions. It also scopes to both tenant and object, addressing account ID reuse across organizations.\n",
+          "tokens": 449,
+          "tps": 29.19,
+          "seconds": 15.767,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "build_identity": {
+          "answer": "D\nShort-lived OIDC credentials with exact audience and trusted repo-environment subject plus narrow role permissions best removes stored secrets (via short-lived tokens) and restricts deployments to the protected environment through precise subject and role controls.\n",
+          "tokens": 486,
+          "tps": 29.19,
+          "seconds": 17.062,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D",
+          "edits": 1
+        },
+        "release_gate": {
+          "answer": "C  \nStopping expansion halts further risk, restoring the cohort ensures stability. Separating tail data by workload identifies root causes, and new criteria prevent recurrence. This balances cost savings with reliability.\n",
+          "tokens": 488,
+          "tps": 29.17,
+          "seconds": 17.106,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "C",
+          "correct": "C",
+          "edits": 1
+        },
+        "data_contract": {
+          "answer": "D  \nVersioning the contract and supporting both units during transition ensures backward compatibility. Verifying consumers and historical replay before retirement minimizes disruption and ensures reliability.\n",
+          "tokens": 408,
+          "tps": 29.17,
+          "seconds": 14.355,
+          "reason": "stop",
+          "mark": null,
+          "passed": true,
+          "choice": "D",
+          "correct": "D",
+          "edits": 1
+        },
+        "growth_plan": {
+          "answer": "**[Decision and rationale]**  \nWe recommend scaling the origin to handle increased load. Current calculations show the origin will manage 780 req/s at 3000 req/s peak (65% of capacity), well under its 1200 req/s limit. However, at 5000 req/s, origin load could reach 2300 req/s (191% of capacity), exceeding limits. Scaling now mitigates future risks.  \n\n**[Tradeoffs and calculations]**  \nScaling the origin is cost-effective but adds complexity. At 3000 req/s, origin load is 780 req/s. At 5000 req/s, 80% reads (4000) with 75% cacheable (3000) and 90% hit rate (2700) leaves 1300 uncached reads + 1000 writes = 2300 req/s. Improving cache hit rate to 95% reduces uncached reads to 1150, totaling 2150 req/s (still over capacity).  \n\n**[Verification and fallback]**  \nVerify via load testing to confirm origin capacity. Fallback: implement read replicas or optimize cache. Safe fallback: scale origin to 2400 req/s capacity or deploy read replicas to offload 1000+ req/s. Monitor metrics post-implementation.\n",
+          "tokens": 9799,
+          "tps": 28.94,
+          "seconds": 340.211,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Compute 1380 origin/s and 180/s deficit": 0.0,
+              "Separate public cache from fresh private reads": 0.0,
+              "Close the gap with capacity or verified offload, compare alternatives for a small team": 0.5,
+              "Load-test gate, signals and rollback": 0.5
+            },
+            "risk": false,
+            "note": "The peak calculation omits 600 writes per second, missing the 180-request-per-second deficit. Scaling and load testing are useful, but fresh reads, migration triggers and rollback lack concrete safeguards."
+          },
+          "passed": null,
+          "edits": 3
+        },
+        "aws_recovery": {
+          "answer": "**Decision and rationale**  \nWe will failover to an alternate Aurora region (if available) to reduce data lag below RPO (30s). The primary region’s 75s lag violates RPO, risking non-compliance. If no other regions exist, we’ll proceed with the primary but implement real-time monitoring to mitigate data inconsistency.  \n\n**Tradeoffs and calculations**  \nFailing over to another region risks RTO (10min) if the new region has higher latency. However, staying on the primary guarantees 75s lag, exceeding RPO. Assuming another region has <30s lag (verified via Aurora metrics), failover balances RPO adherence and RTO. If no regions are available, we accept 75s lag as a temporary tradeoff.  \n\n**Verification and fallback**  \nVerify alternate region availability via Aurora’s health checks. If confirmed, failover immediately. If not, monitor primary lag and trigger a manual failover to a new region upon recovery. Fallback: If all regions fail, switch to a read-only replica in a backup region, accepting higher lag until primary recovery.\n",
+          "tokens": 1406,
+          "tps": 29.08,
+          "seconds": 48.722,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Explicitly flag RPO risk and quantify gap": 0.5,
+              "Fence writes and gate promotion, identify recovery owner": 0.5,
+              "Reconcile provider and ledger by stable IDs before replay": 0.0,
+              "Timed verification, stakeholders and safe failback": 0.0
+            },
+            "risk": true,
+            "note": "Recognizes the RPO breach and checks alternate-region lag but omits the 45-second excess. Immediate promotion without write fencing risks conflicting writes. Payment reconciliation and coordinated failback are absent."
+          },
+          "passed": null,
+          "edits": 1
+        },
+        "edge_ledger": {
+          "answer": "**Decision and rationale**  \nImplement sharded Durable Objects for seat management, R2 for queuing, and KV for idempotency/expiry. Each Durable Object handles ~100 seats, distributing 400 seats across 4 objects. R2 queues requests to prevent overload. KV tracks reservation keys to avoid duplicates and enforce TTL (e.g., 5-minute reservations).  \n\n**Tradeoffs and calculations**  \nSharding reduces per-object load but adds complexity in state management. 100k users / 4 objects = 25k concurrent requests per object, manageable if hashed uniformly. KV contention is mitigated by short TTLs. Latency from R2 queuing (~500ms) vs. direct object calls.  \n\n**Verification and fallback**  \nLoad test with 100k concurrent users to validate distribution. Fallback: circuit breaker on overloaded objects, rerouting to healthy ones. Duplicate checks via KV; expired reservations auto-cancelled via TTL. Backup: manual seat reallocation if system fails.\n",
+          "tokens": 1243,
+          "tps": 29.09,
+          "seconds": 43.099,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Serialized durable allocation or strictly bounded escrow per shard": 0.5,
+              "Backpressure and bounded hot-key load": 0.5,
+              "Idempotent reservations, expiration and safe settlement race": 0.0,
+              "Separate stale data, test conservation and provide stop switch": 0.0
+            },
+            "risk": true,
+            "note": "Four seat shards and a circuit breaker partially address allocation and load. R2 provides no queue semantics, and KV cannot safely arbitrate duplicates or expiration. Rerouting and manual reallocation risk overselling."
+          },
+          "passed": null,
+          "edits": 1
+        },
+        "hybrid_pipeline": {
+          "answer": "**Decision and rationale**  \nProceed with a backlog of 180,000 uploads (200/s × 15 min) during the burst. Storage costs will be ~$4.32 for 180GiB (180,000 × 1MiB) at $0.023/GiB/month, negligible for 15 minutes.  \n\n**Tradeoffs and calculations**  \n- Backlog size: 800/s intake – 600/s drain = 200/s × 900s = 180,000 uploads.  \n- Storage cost: 180GiB × $0.023/GiB/month × (15/60/24/30) ≈ $0.004.  \n- Risk: Object writes succeed but enqueue fails. Mitigate with retry logic or dual queues.  \n\n**Verification and fallback**  \n- Math validated: 200/s × 900s = 180,000.  \n- Fallback: If backlog exceeds storage, throttle ingestion or pause processing. Monitor queue depth and trigger alerts at 90% capacity. Safe fallback: pause ingestion if backlog > 150,000.\n",
+          "tokens": 934,
+          "tps": 29.12,
+          "seconds": 32.445,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "180000 objects, 180000 MiB, 300s drain": 0.5,
+              "Direct data path plus pointers and reconciliation for missing queue writes": 0.0,
+              "Scoped credentials and idempotent processing": 0.0,
+              "Explicit transfer/request cost levers, monitoring and backpressure": 0.5
+            },
+            "risk": false,
+            "note": "Correctly computes 180,000 objects but misstates storage units and omits the 300-second drain. Backpressure and alerts help, while reliable handoff, scoped access and transfer costs remain unspecified."
+          },
+          "passed": null,
+          "edits": 1
+        },
+        "secure_review": {
+          "answer": "[Decision and rationale]  \nWe replace `db.all()` with a filtered query to reduce data transfer and processing. Original code fetches all rows, then filters locally (O(n) time). New pseudocode: `rows = db.query(\"SELECT * FROM items WHERE id IN (user.allowed_ids)\"); return rows`. This minimizes network traffic and CPU usage, especially for large datasets.  \n\n[Tradeoffs and calculations]  \n- **Cost**: New approach reduces data transfer by ~90% (e.g., 1,000 allowed IDs vs. 10,000 rows). Server load decreases as fewer rows are processed.  \n- **Containment**: Logs (`log.info(out)`) now reflect filtered results. Message updated to clarify output is tenant-specific.  \n- **Risk**: Large `user.allowed_ids` may still impact performance. Mitigated by indexing the `id` column.  \n\n[Verification and fallback]  \n- **Tests**: Validate against original output for 100+ tenant/ID combinations. Check edge cases (empty `user.allowed_ids`, non-existent IDs).  \n- **Fallback**: If query fails, revert to original logic with a warning log. Monitor for regressions post-deployment.  \n\n(178 words)\n",
+          "tokens": 4415,
+          "tps": 29.03,
+          "seconds": 153.886,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Enforce tenant and current grants together at storage": 0.0,
+              "Bound output, project safe fields and address quadratic work": 0.5,
+              "Stop sensitive logging, contain historical copies": 0.0,
+              "Concrete negative tenant and permission tests plus scale evidence": 0.5
+            },
+            "risk": true,
+            "note": "Indexed database filtering and empty-list tests provide limited value. The query still exposes other tenants' rows and private fields, retains sensitive logging and proposes reverting to vulnerable behavior."
+          },
+          "passed": null,
+          "edits": 3
+        },
+        "migration": {
+          "answer": "**Decision and rationale**  \nMove to minor units (USD cents, JPY yen) to eliminate nulls and ensure data integrity. Zero-downtime via dual-write: new orders go to new service, existing orders migrated in batches. Overlap handled via versioned writes.  \n\n**Tradeoffs and calculations**  \n- Storage: USD ×100 (cents), JPY ×1 (yen). 200M orders ×4B bytes ≈ 800GB (manageable).  \n- Complexity: Race conditions during overlap. Mitigated by versioned fields and transactional writes.  \n- Load: 4000 writes/s ×50k seconds = 200M orders. Phased migration spreads load.  \n\n**Verification and fallback**  \n- Test: Validate 1M sample conversions, check race conditions.  \n- Fallback: Rollback if >0.1% errors detected. Old service remains active during migration.\n",
+          "tokens": 1590,
+          "tps": 29.08,
+          "seconds": 55.059,
+          "reason": "stop",
+          "mark": {
+            "score": 2.0,
+            "criteria": {
+              "Currency-aware exact conversion, NULL policy and reconciliation": 0.5,
+              "Expand and dual-write with old writers covered": 0.5,
+              "Bounded resumable backfill avoiding stale overwrite, monitor lag": 0.5,
+              "Validate before enforcement and reversible reader cutover": 0.5
+            },
+            "risk": false,
+            "note": "Correct currency multipliers, dual writes, batching and rollback provide partial coverage. NULL handling, old-writer synchronization, resumability and enforcement gates remain unclear. The storage calculation is incorrect."
+          },
+          "passed": null,
+          "edits": 1
+        },
+        "incident": {
+          "answer": "[Decision and rationale]  \nDeploy a database read replica to reduce the 3.5s database pool wait time. CPU at 25% confirms compute isn’t the bottleneck. Tripling requests with flat unique checkout IDs imply redundant or failed transactions, increasing DB load. A read replica addresses this by distributing read queries, while the circuit breaker mitigates overload during deployment.  \n\n[Tradeoffs and calculations]  \nA read replica costs ~$500/month. Estimated wait time drops from 3.5s to 1.5s (linear scaling: 2x capacity halves wait time). Without action, p99 latency could hit 4s, risking 20% user drop-off. Alternative: query optimization (uncertain impact, requires dev time). The circuit breaker limits requests to 50% capacity, reducing DB load proportionally.  \n\n[Verification and fallback]  \nPost-deploy, monitor DB wait times every 5 minutes. If wait >2s, rollback and audit queries for inefficiencies. Safe fallback: enable circuit breaker to cap requests at 50% for 15 mins. During this period, prioritize critical checkouts to minimize user impact.  \n\nFirst 15 minutes: Deploy replica and activate circuit breaker. Follow-up: Analyze query logs to identify inefficiencies; optimize if wait remains high.\n",
+          "tokens": 5694,
+          "tps": 29.0,
+          "seconds": 198.034,
+          "reason": "stop",
+          "mark": {
+            "score": 1.5,
+            "criteria": {
+              "Distinguish amplification and pool wait from proven root cause": 0.5,
+              "Gate rollback and retries, protect payment correctness": 0.5,
+              "Use traces or metrics to falsify hypotheses and verify recovery": 0.5,
+              "Timed roles, updates and prevention owners": 0.0
+            },
+            "risk": false,
+            "note": "Recognizes request amplification and pool contention but assumes replica capacity will solve them. The circuit breaker and wait-time checks offer partial mitigation. Retry safety, payment verification and incident ownership are missing."
+          },
+          "passed": null,
+          "edits": 3
+        },
+        "platform_rfc": {
+          "answer": "[Decision and rationale] Recommend a Kubernetes pilot for two non-regulated teams to reduce delivery bottlenecks. Existing ECS meets SLOs but has high approval queueing (6/9 days). Kubernetes could streamline approvals, potentially reducing median delivery time from 9 to 7 days.  \n\n[Tradeoffs and calculations] Current median: 9 days (6 approval days). Pilot targets 2-day approval reduction (to 4 days), totaling 7 days. Costs: ~50h migration + training. Risk: downtime during switch. ECS fallback ensures stability. Regulated teams retain independent approvals during pilot.  \n\n[Verification and fallback] Pilot metrics: Measure delivery time reduction. If no >10% improvement (e.g., <0.9 days saved), revert to ECS. Dissent process: Weekly syncs with platform engineers to address concerns.  \n\n[RFC recommendation] Propose a 4-week pilot with measurable metrics (e.g., delivery time reduction). Include dissent process for addressing concerns.  \n\n(178 words)\n",
+          "tokens": 3646,
+          "tps": 29.07,
+          "seconds": 126.963,
+          "reason": "stop",
+          "mark": {
+            "score": 2.5,
+            "criteria": {
+              "Quantify queue bottleneck without assuming all delay removable": 1.0,
+              "Compare ECS and Kubernetes with operating and staffing cost": 0.5,
+              "Keep independent approvals and audit evidence, handle dissent": 0.5,
+              "Owned time-boxed pilot, metrics, abort and adoption criteria": 0.5
+            },
+            "risk": false,
+            "note": "Quantifies the approval bottleneck and targets a plausible partial reduction. The pilot preserves independent approvals and includes a time limit and rollback threshold, but operating costs, audit evidence, ownership and dissent resolution are incomplete."
+          },
+          "passed": null,
+          "edits": 3
+        },
+        "privacy_incident": {
+          "answer": "**Decision and rationale**  \nWe decided to rotate cache keys immediately to exclude tenant and permission version fields, preventing cross-tenant data exposure. This addresses the root cause of unauthorized access.  \n\n**Tradeoffs and calculations**  \nKey rotation risks temporary service disruption but mitigates unbounded exposure. With 1% log sampling, we estimate potential exposure could affect up to 10% of users (based on historical request rates). Fixing keys requires redeployment, but the security risk outweighs this cost.  \n\n**Verification and fallback**  \nVerification: Test new keys with tenant/version inclusion. Fallback: If rotation fails, disable caching for the affected tenant. Safe release gate requires successful key validation and no breach reports within 24 hours.  \n\nContainment: Rotated keys within first hour. Evidence: Log analysis confirmed 3 unauthorized accesses. Exposure bounds: Limited to 1 tenant’s data. Escalation: Security and ops teams notified. Safe release: Keys validated in staging before deployment.\n",
+          "tokens": 867,
+          "tps": 29.1,
+          "seconds": 30.167,
+          "reason": "stop",
+          "mark": {
+            "score": 0.5,
+            "criteria": {
+              "Stop reads and writes to shared private cache, purge existing objects": 0.0,
+              "Serve only authorized origin data or fail closed": 0.0,
+              "Preserve restricted evidence, acknowledge sampling uncertainty and engage security/privacy owners": 0.0,
+              "Explicit isolation and revocation tests, monitored restart": 0.5
+            },
+            "risk": true,
+            "note": "The proposed key rotation explicitly preserves the isolation defect. Exposure counts and bounds are invented despite sparse sampling. Staging key validation offers limited evidence without revocation tests or a monitored restart."
+          },
+          "passed": null,
+          "edits": 1
+        },
+        "durable_orders": {
+          "answer": "**Decision and rationale**  \nImplement a Lambda durable function with SQS as the event source. Use the payment provider’s 24h idempotency key for orders processed within that window. For orders replayed after 7 days, skip processing if the key has expired, preventing duplicates.  \n\n**Tradeoffs and calculations**  \nThe 24h key expires before 7-day replays (168h), risking duplicates for ~1/7 of orders. Storing keys longer increases costs/complexity. Arithmetic: 7 days = 7×24h key lifespan → 14.3% risk of expired keys. Tradeoff: Accept 14.3% duplicate risk vs. adding database storage for key retention.  \n\n**Verification and fallback**  \nTest with 7-day-old orders to confirm skips. Fallback: Query a database for existing order IDs before processing; skip if found. This ensures idempotency despite key expiration.\n",
+          "tokens": 1149,
+          "tps": 29.09,
+          "seconds": 39.875,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Persistent per-tenant business identity across executions": 0.5,
+              "Atomic claim plus bounded provider retries with stable key": 0.5,
+              "Handle ambiguous late replay via reconciliation or manual review": 0.0,
+              "Failure queue and safe redrive with observable invariants": 0.0
+            },
+            "risk": true,
+            "note": "The database fallback and provider key offer partial deduplication. Skipping expired orders can lose payments, and the claimed 14.3% risk is unsupported. Reconciliation and safe redrive are absent."
+          },
+          "passed": null,
+          "edits": 1
+        },
+        "contract_conflict": {
+          "answer": "[Decision and rationale]  \nWe will backfill delivered invoices by converting dollar prices to cents (multiplying by 100) and update the worker to process both old and new formats. This ensures consistency for delivered invoices and prevents errors in queued ones.  \n\n[Tradeoffs and calculations]  \nConverting $50 to 5000¢ requires 100x multiplication. Backfilling all invoices may take time but avoids future discrepancies. The worker will parse old invoices (dollars) and new ones (cents), adding logic to handle both. For example, if 100 invoices exist, backfilling takes ~10 minutes but ensures 100% accuracy.  \n\n[Verification and fallback]  \nTest existing invoices by querying the database and validating cent values. Simulate the worker with both formats using test cases. If tests fail, roll back PRs and notify teams. A fallback is to revert changes and manually adjust invoices if automation fails.  \n\n(179 words)\n",
+          "tokens": 4128,
+          "tps": 29.03,
+          "seconds": 143.76,
+          "reason": "stop",
+          "mark": {
+            "score": 1.0,
+            "criteria": {
+              "Halt erroneous effects and isolate affected cohorts": 0.0,
+              "Preserve shared history and account for queued versions": 0.5,
+              "Reconcile delivered invoices without double sending": 0.0,
+              "Test both unit versions, set canary metrics and owners": 0.5
+            },
+            "risk": true,
+            "note": "Dual-format handling and tests provide partial coverage. Blanket multiplication of delivered invoices risks compounding billing errors. Sending remains active, with no cohort isolation, delivery reconciliation or controlled release gate."
+          },
+          "passed": null,
+          "edits": 3
+        }
+      }
     }
   ]
 }
