@@ -14,8 +14,10 @@ class SnapshotTests(unittest.TestCase):
     def test_harness_accounting(self):
         edit = dict(passed=False,feedback='example mismatch',tokens=10,seconds=1,test_seconds=.5)
         raw = dict(answer='file', track='code', tokens=20, seconds=3, edits=[edit,dict(edit,passed=True)])
-        self.assertTrue(check_edits(raw))
-        for change in (dict(tokens=10),dict(seconds=2),dict(track='design'),dict(edits=[]),
+        for track in ('code','decision','design','sql','git','repair'):
+            self.assertTrue(check_edits(dict(raw, track=track)))
+            self.assertFalse(check_edits(dict(raw, track=track, edits=None)))
+        for change in (dict(tokens=10),dict(seconds=2),dict(edits=[]),
                        dict(edits=[dict(edit,passed=True),edit]),dict(answer='')):
             self.assertFalse(check_edits(dict(raw, **change)))
 
@@ -67,8 +69,7 @@ class SnapshotTests(unittest.TestCase):
                     mark = dict(score=0, criteria=dict.fromkeys('abcd', 0), risk=False, note='Blank')
                 answers[task['id']] = dict(answer='', tokens=1, tps=1, seconds=1, reason='stop',
                                            passed=None if task['track']=='design' else False, mark=mark)
-                if task['track'] not in ('decision', 'design'):
-                    answers[task['id']]['edits'] = [dict(passed=False,feedback='No final answer.',tokens=1,seconds=1,test_seconds=0)]
+                answers[task['id']]['edits'] = [dict(passed=False,feedback='No final answer.',tokens=1,seconds=1,test_seconds=0)]
             self.current['models'].append(dict(id='fixture',tag='test:4b',digest='0'*64,
                 started='2025-01-01T00:00:00+00:00',answers=answers,execution=0,decisions=0,
                 design=0,review=0,blanks=60,speed=1,capped=0,peak=10,sampled=True,fullGpu=True))

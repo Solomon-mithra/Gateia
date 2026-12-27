@@ -50,8 +50,6 @@ def loop_details(raw, results):
 
 def check_edits(raw):
     edits = raw.get('edits')
-    if raw['track'] in ('decision', 'design'):
-        return edits is None
     return (
         isinstance(edits, list) and 1 <= len(edits) <= 3
         and all(type(e.get('passed')) is bool and isinstance(e.get('feedback'), str)

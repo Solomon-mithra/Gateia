@@ -64,7 +64,7 @@ git diff --stat -- packages/report/src/snapshot.json
 ```
 
 - The importer reads `summary.json`, `scores.csv`, raw answers, individual grades, `assessments.json` and `comparison.json`. It checks task identity, protocol, aggregate counts and judgment fingerprints. It never runs submitted code.
-- Only edit-test-v2 runs are eligible. Execution tasks use the file editor and public checks, with up to three edits per session. Hidden cases score the last submission. Completed runs contain 23 execution tasks, 26 decisions and 11 design memos. The review score reuses the four security repairs. All 15 judgments must be complete. Diagnostics, partial runs and pilots stay out.
+- Only edit-test-v2 runs are eligible. All 60 tasks use the file editor and public checks, with up to three edits per session. Decisions and design offer format feedback only. Only the final submission is scored. Completed runs contain 23 execution tasks, 26 decisions and 11 design memos. The review score reuses the four security repairs. All 15 judgments must be complete. Diagnostics, partial runs and pilots stay out.
 - Each build emits `gateia.csv` with one row per attempt and `results.json` with all prompts, responses, assessments, model tags and manifest digests. The site exposes those contents to every reader. Review the dataset before publishing.
 - Model and benchmark pages are generated from the snapshot at build time. A subsequent model run cannot silently change a published build.
 
