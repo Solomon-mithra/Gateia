@@ -10,7 +10,6 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT.parents[2] / 'engineer-bench/results'
 OUTPUT = ROOT / 'src/snapshot.json'
 TRACKS = {'code': 8, 'repair': 4, 'sql': 7, 'git': 4, 'decision': 26, 'design': 11}
 
@@ -31,7 +30,7 @@ def valid_stop(raw):
             and bool(re.fullmatch('[a-f0-9]{64}', evidence.get('block_digest', ''))))
 
 
-def collect(results=RESULTS):
+def collect(results):
     def load(path):
         return json.loads((results / path).read_text(encoding='utf8'))
 
@@ -209,6 +208,6 @@ def update(incoming, output=OUTPUT):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('results', type=Path, nargs='?', default=RESULTS)
+    parser.add_argument('results', type=Path, help='Completed thinking-enabled v2 trial directory')
     snapshot = update(collect(parser.parse_args().results))
     print('Snapshot contains', len(snapshot['models']), 'models with 60 attempts each')

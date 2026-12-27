@@ -56,10 +56,10 @@ Retry a failed publication with the same finish command. If the hosts already ag
 python3 -B packages/report/scripts/publish.py ../engineer-bench/runs/ID
 ```
 
-For a local preview, the importer reads the sibling `engineer-bench/results` directory by default. Supply an absolute path after `--` to read a different cohort or single trial.
+For a local preview, supply the directory of one complete, judged v2 trial with thinking enabled where supported.
 
 ```sh
-npm run snapshot -w @gateia/report
+npm run snapshot -w @gateia/report -- /absolute/path/to/engineer-bench/runs/ID
 git diff --stat -- packages/report/src/snapshot.json
 ```
 
