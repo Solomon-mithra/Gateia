@@ -1,6 +1,9 @@
 import snapshot from './snapshot.json';
 
 const packages: Record<string, [string, string, string]> = {
+  'hf.co/mradermacher/qwopus3.5-9b-coder-flash-v2-i1-gguf:q4_k_s': ['Qwopus3.5 9B Coder Flash v2', 'Qwen derivative', 'qwen.ico'],
+  'hf.co/bartowski/google_gemma-3-4b-it-gguf:q4_k_m': ['Gemma 3 4B IT', 'Google', ''],
+  'hf.co/bartowski/gemma-2-9b-it-gguf:iq4_xs': ['Gemma 2 9B IT', 'Google', ''],
   'nemotron-3.5-bolt:e2b-q4_k_m': ['Nemotron 3.5 Bolt E2B', 'NVIDIA', 'nvidia.ico'],
   'bonsai-2:4b-q2_0': ['Bonsai 2 4B', 'PrismML', 'prism.png'],
   'bonsai-2:9b-q2_0': ['Bonsai 2 9B', 'PrismML', 'prism.png'],

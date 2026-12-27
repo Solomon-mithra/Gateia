@@ -7,10 +7,20 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.snapshot import OUTPUT, collect, merge, update
+from scripts.snapshot import OUTPUT, collect, merge, update, valid_stop
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_only_documented_repetition_can_replace_a_normal_stop(self):
+        raw = dict(answer='', reason='length')
+        self.assertFalse(valid_stop(raw))
+        raw['reason'] = 'repetition'
+        self.assertFalse(valid_stop(raw))
+        raw['repetition'] = dict(period=2, chunks=8448, repeated_chunks=8192, block_digest='0'*64)
+        self.assertTrue(valid_stop(raw))
+        self.assertFalse(valid_stop(dict(raw, answer='partial')))
+        self.assertFalse(valid_stop(dict(raw, reason='length')))
+
     def setUp(self):
         self.current = json.loads(OUTPUT.read_text(encoding='utf8'))
         # The live leaderboard can be empty between protocol versions.

@@ -20,6 +20,17 @@ def check(valid, message):
         raise ValueError(message)
 
 
+def valid_stop(raw):
+    if raw.get('reason') == 'stop':
+        return 'repetition' not in raw
+    evidence = raw.get('repetition', {})
+    return (raw.get('reason') == 'repetition' and raw['answer'] == ''
+            and evidence.get('repeated_chunks') == 8192
+            and evidence.get('chunks', 0) >= 8192
+            and 1 <= evidence.get('period', 0) <= 2048
+            and bool(re.fullmatch('[a-f0-9]{64}', evidence.get('block_digest', ''))))
+
+
 def collect(results=RESULTS):
     def load(path):
         return json.loads((results / path).read_text(encoding='utf8'))
@@ -62,7 +73,8 @@ def collect(results=RESULTS):
                 and raw['options']['num_predict'] == -1
                 and env.get('generation', {}).get('n_predict') == -1
                 and env['generation'].get('name') == 'llama.cpp'
-                and raw['reason'] == 'stop'
+                and valid_stop(raw)
+                and not raw['answer'].lstrip().startswith('<think>')
                 and raw['options']['temperature'] == 0
                 and raw['think'] is False
                 and raw['options']['seed'] == 731,

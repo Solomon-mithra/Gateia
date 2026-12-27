@@ -13,7 +13,8 @@ import { ArrowRight } from '@lucide/astro';
       <div>
         <p>We ran one quantized model at a time on Windows 11 with an NVIDIA GeForce RTX 3050 Laptop GPU (6,144 MiB) and 15.7 GiB of system memory. Ollama 0.40.26 loaded each model. We sent the prompts directly to its bundled llama.cpp server. Docker on Ubuntu under WSL 2 ran the checks.</p>
         <p>Every request used a 4,096-token context, temperature zero and seed 731. We requested thinking off. Models had no tools, test feedback or retries. All tasks use synthetic data or disposable repositories.</p>
-        <p>Version 2 uses open-ended generation. The runtime can shift context where the model supports it. We check for a normal stop on each response. The 4,096-token context determines how much text the model can consider at once. It does not set a per-task output budget. Blank and unfinished answers stay in the denominator.</p>
+        <p>Version 2 uses open-ended generation. The 4,096-token context determines how much text the model can consider at once. The runtime can shift context where the model supports it. We reject runs with length stops. We grade only the final answer and count all generated tokens.</p>
+        <p>We flag an exact loop if the last 8,192 streamed text fragments repeat a pattern of at most 2,048 fragments. We stop that response and record a blank with the reason “Repeated output”. Other responses can continue indefinitely. All 60 tasks count toward their respective scores.</p>
       </div>
     </section>
     {benchmarks.map(b=><section id={b.id}>
