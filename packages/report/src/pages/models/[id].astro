@@ -9,6 +9,9 @@ export function getStaticPaths() {
 const {model:m}=Astro.props;
 const execution = benchmarks.find(b=>b.id==='execution')!;
 const passed = tasks.filter(t=>execution.tracks.some(track=>track===t.track) && m.answers[t.id].passed);
+const restarts = tasks.filter(t=>m.answers[t.id].reason==='answer_boundary');
+const executionRestarts = restarts.filter(t=>execution.tracks.some(track=>track===t.track)).length;
+const loops = tasks.filter(t=>m.answers[t.id].reason==='repetition').length;
 ---
 <Layout title={m.name+' engineering benchmark'}
   description={`See how ${m.name} performed on 60 engineering tasks on an RTX 3050. Explore code, decisions, system design, speed and memory use.`}>
@@ -29,12 +32,15 @@ const passed = tasks.filter(t=>execution.tracks.some(track=>track===t.track) && 
           return <p class="scoreLine">{tracks[track]}<strong>{group.filter(t=>m.answers[t.id].passed).length}/{group.length}</strong></p>
         })}
         <p class="note">{passed.length?'Passed every check on these tasks':'No task passed every check.'}</p>
+        {executionRestarts > 0 && <p class="note">On {executionRestarts} of {execution.total} execution tasks, the model started thinking again after writing an answer. We tested the first answer.</p>}
         {passed.map(t=><a class="more" href={'/benchmarks/execution/?model='+m.id+'#'+t.id}>{taskName(t.id)} <ArrowRight size={15}/></a>)}
       </div>
     </section>
     <section><h2>Run details</h2>
       <div>
-        <p>{60-m.blanks} of 60 prompts received a final answer. We set no per-task output limit. {m.capped > 0 && `The runtime reported ${m.capped} length stops.`}</p>
+        <p>{60-m.blanks} of 60 prompts received a final answer. We set no per-task output limit and requested thinking off.</p>
+        {restarts.length > 0 && <p>The model returned to thinking after an answer on {restarts.length} of 60 tasks. We ended those turns at the start of the new thinking block.</p>}
+        {loops > 0 && <p>We counted {loops} {loops===1?'response':'responses'} with exactly repeating output as blank.</p>}
         <p>Median generation speed was {m.speed.toFixed(2)} tokens per second. The highest device reading was {m.peak.toLocaleString('en-US')} MiB {m.sampled?'across periodic and post-request samples':'in post-request samples'}.</p>
         <p>{m.fullGpu?'Ollama reported full GPU placement on every request.':'Some requests did not confirm full GPU placement.'} Host buffers can still use system memory.</p>
         <p>Run started {new Date(m.started).toUTCString()}.</p>
