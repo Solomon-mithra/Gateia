@@ -27,7 +27,7 @@ export const benchmarks = [
     description: 'Can a model explain a technical decision under pressure? An LLM judge grades each architecture or incident memo against four criteria, with half credit for partial answers.' },
   { id: 'execution', name: 'Execution', total: 23, note: '23 tasks · All checks must pass',
     tracks: ['code','repair','sql','git'],
-    description: 'Can a model deliver a working solution? We run its first answer against hidden tests for algorithms, security fixes, SQL queries and Git conflicts.' },
+    description: 'Can a model deliver a working solution? We test the final answer from a single attempt against hidden cases for algorithms, security fixes, SQL queries and Git conflicts.' },
   { id: 'review', name: 'Code review', total: 16, note: '4 security repairs · 16 points',
     tracks: ['repair'],
     description: 'Can a model diagnose a security issue and explain a safe fix? A blind judge scores diagnosis, complexity, regression tests and implementation quality separately from automated execution.' },
@@ -40,6 +40,7 @@ export interface Attempt {
   tps: number;
   seconds: number;
   reason: string;
+  loop?: { kind: string; period: number; repeats?: number; verified_chunks?: number };
   passed: boolean | null;
   detail?: string;
   matched?: number;

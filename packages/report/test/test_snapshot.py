@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.snapshot import OUTPUT, collect, merge, update, valid_stop
+from scripts.snapshot import OUTPUT, collect, merge, update, valid_stop, loop_details
 
 
 class SnapshotTests(unittest.TestCase):
@@ -20,6 +20,26 @@ class SnapshotTests(unittest.TestCase):
         self.assertTrue(valid_stop(raw))
         self.assertFalse(valid_stop(dict(raw, answer='partial')))
         self.assertFalse(valid_stop(dict(raw, reason='length')))
+
+    def test_counter_evidence_must_match_the_measured_stream(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            evidence = dict(chunks=65536, period=64, block_digest='a'*64, repeated_chunks=8192)
+            raw = dict(answer='', reason='repetition', repetition=evidence)
+            self.assertTrue(valid_stop(raw))
+            self.assertEqual(loop_details(raw, root)['kind'], 'exact')
+            folder = root / 'counter-loops'
+            folder.mkdir()
+            path = folder / ('65536-' + 'a'*64 + '.json')
+            receipt = dict(evidence, kind='counter', step=1, changed_fields=1, verified_chunks=32768,
+                           repeats=512, evidence_digest='b'*64)
+            path.write_text(json.dumps(receipt))
+            self.assertEqual(loop_details(raw, root), receipt)
+            for field, value in [('period',63),('changed_fields',2),('step',2),('repeats',511),
+                                 ('verified_chunks',32767),('evidence_digest','bad')]:
+                path.write_text(json.dumps({**receipt,field:value}))
+                with self.assertRaisesRegex(ValueError, 'Invalid counter'):
+                    loop_details(raw, root)
 
     def test_premature_answer_boundary_rejected(self):
         raw = dict(answer='A', reason='answer_boundary', boundary='thinking_reopened')
@@ -120,6 +140,11 @@ class SnapshotTests(unittest.TestCase):
                         counts[0] += answer['passed']
                         counts[1] += 1
                     fields = {k: answer.pop(k) for k in ('answer', 'tokens', 'tps', 'seconds', 'reason')}
+                    if loop := answer.pop('loop', None):
+                        fields['repetition'] = {k:loop[k] for k in ('period','chunks','block_digest')}
+                        fields['repetition']['repeated_chunks'] = 8192
+                        if loop['kind'] == 'counter':
+                            save(f"counter-loops/{loop['chunks']}-{loop['block_digest']}.json", loop)
                     save(
                         f'candidate/{key}.json',
                         dict(

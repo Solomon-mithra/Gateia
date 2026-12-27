@@ -10,6 +10,10 @@ const {model:m}=Astro.props;
 const execution = benchmarks.find(b=>b.id==='execution')!;
 const passed = tasks.filter(t=>execution.tracks.some(track=>track===t.track) && m.answers[t.id].passed);
 const loops = tasks.filter(t=>m.answers[t.id].reason==='repetition').length;
+const counters = tasks.filter(t=>m.answers[t.id].loop?.kind==='counter').length;
+const mode = /qwen2[.]5-coder|falcon3/i.test(m.tag)
+  ? 'This package uses standard chat and has no thinking switch.'
+  : /deepseek-r1/i.test(m.tag) ? 'This package uses native reasoning.' : 'Thinking was enabled.';
 ---
 <Layout title={m.name+' engineering benchmark'}
   description={`See how ${m.name} performed on 60 engineering tasks on an RTX 3050. Explore code, decisions, system design, speed and memory use.`}>
@@ -35,8 +39,8 @@ const loops = tasks.filter(t=>m.answers[t.id].reason==='repetition').length;
     </section>
     <section><h2>Run details</h2>
       <div>
-        <p>{60-m.blanks} of 60 prompts received a final answer. We allowed thinking with no per-task output limit. Timing and token counts include reasoning.</p>
-        {loops > 0 && <p>We counted {loops} {loops===1?'response':'responses'} with exactly repeating output as blank.</p>}
+        <p>{60-m.blanks} of 60 prompts received a final answer. {mode} We counted all generated tokens and time, including reasoning, without a per-task output limit.</p>
+        {loops > 0 && <p>We counted {loops} {loops===1?'loop':'loops'} as blank. Exact repetitions accounted for {loops-counters} and counter loops for {counters}.</p>}
         <p>Median generation speed was {m.speed.toFixed(2)} tokens per second. The highest device reading was {m.peak.toLocaleString('en-US')} MiB {m.sampled?'across periodic and post-request samples':'in post-request samples'}.</p>
         <p>{m.fullGpu?'Ollama reported full GPU placement on every request.':'Some requests did not confirm full GPU placement.'} Host buffers can still use system memory.</p>
         <p>Run started {new Date(m.started).toUTCString()}.</p>

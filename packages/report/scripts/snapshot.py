@@ -30,6 +30,24 @@ def valid_stop(raw):
             and bool(re.fullmatch('[a-f0-9]{64}', evidence.get('block_digest', ''))))
 
 
+def loop_details(raw, results):
+    evidence = raw['repetition']
+    chunks, digest = evidence['chunks'], evidence['block_digest']
+    receipt = results / 'counter-loops' / f'{chunks}-{digest}.json'
+    if not receipt.is_file():
+        return dict(evidence, kind='exact')
+    counter = json.loads(receipt.read_text(encoding='utf8'))
+    check(counter.get('kind') == 'counter'
+          and all(counter.get(k) == evidence[k] for k in ('period', 'chunks', 'block_digest'))
+          and counter.get('step') in (-1, 1) and counter.get('changed_fields') == 1
+          and counter.get('repeats', 0) >= 512
+          and 32768 <= counter.get('verified_chunks', 0) <= chunks
+          and counter['verified_chunks'] == counter['period'] * counter['repeats']
+          and re.fullmatch('[a-f0-9]{64}', counter.get('evidence_digest', '')),
+          'Invalid counter loop evidence')
+    return counter
+
+
 def collect(results):
     def load(path):
         return json.loads((results / path).read_text(encoding='utf8'))
@@ -127,6 +145,8 @@ def collect(results):
                     if k in grade
                 },
             )
+            if raw['reason'] == 'repetition':
+                answers[key]['loop'] = loop_details(raw, results)
         check(len(tasks) == 60 and len(digests) == 1, model + ' incompatible results')
         tag, digest = digests.pop()
         check(re.fullmatch(r'[a-f0-9]{64}', digest), model + ' invalid manifest')
