@@ -21,8 +21,11 @@ def check(valid, message):
 
 
 def valid_stop(raw):
+    if raw.get('reason') == 'answer_boundary':
+        return (raw.get('boundary') == 'thinking_reopened' and bool(raw['answer'].strip())
+                and 'repetition' not in raw)
     if raw.get('reason') == 'stop':
-        return 'repetition' not in raw
+        return 'repetition' not in raw and 'boundary' not in raw
     evidence = raw.get('repetition', {})
     return (raw.get('reason') == 'repetition' and raw['answer'] == ''
             and evidence.get('repeated_chunks') == 8192

@@ -21,6 +21,13 @@ class SnapshotTests(unittest.TestCase):
         self.assertFalse(valid_stop(dict(raw, answer='partial')))
         self.assertFalse(valid_stop(dict(raw, reason='length')))
 
+    def test_first_answer_boundary(self):
+        raw = dict(answer='A', reason='answer_boundary', boundary='thinking_reopened')
+        self.assertTrue(valid_stop(raw))
+        self.assertFalse(valid_stop(dict(raw, answer='')))
+        self.assertFalse(valid_stop(dict(raw, boundary=None)))
+        self.assertFalse(valid_stop(dict(raw, reason='stop')))
+
     def setUp(self):
         self.current = json.loads(OUTPUT.read_text(encoding='utf8'))
         # The live leaderboard can be empty between protocol versions.
