@@ -21,9 +21,9 @@ class SnapshotTests(unittest.TestCase):
         self.assertFalse(valid_stop(dict(raw, answer='partial')))
         self.assertFalse(valid_stop(dict(raw, reason='length')))
 
-    def test_first_answer_boundary(self):
+    def test_premature_answer_boundary_rejected(self):
         raw = dict(answer='A', reason='answer_boundary', boundary='thinking_reopened')
-        self.assertTrue(valid_stop(raw))
+        self.assertFalse(valid_stop(raw))
         self.assertFalse(valid_stop(dict(raw, answer='')))
         self.assertFalse(valid_stop(dict(raw, boundary=None)))
         self.assertFalse(valid_stop(dict(raw, reason='stop')))
@@ -94,7 +94,7 @@ class SnapshotTests(unittest.TestCase):
                 'full_gpu': m['fullGpu'],
             }
             save('judge.json', {'model':'gpt-6.3-astra','effort':'high','tool_calls':0})
-            save('trial.json', {'protocol':'uncapped-v2', 'route':'llama.cpp-direct', 'smoke': False, 'tag': m['tag']})
+            save('trial.json', {'protocol':'uncapped-v2', 'thinking': True, 'route':'llama.cpp-direct', 'smoke': False, 'tag': m['tag']})
             save('cleanup.json', {'removed': True})
             marks = []
             with (folder / 'scores.csv').open('w', newline='', encoding='utf8') as f:
@@ -129,11 +129,11 @@ class SnapshotTests(unittest.TestCase):
                             prompt_tokens=100,
                             track=track,
                             time=m['started'],
-                            think=False,
+                            think=True,
                             options={
                                 'num_ctx': 4096,
                                 'num_predict': t['cap'],
-                                'temperature': 0,
+                                'temperature': 0.6, 'top_p': 0.95,
                                 'seed': 731,
                             },
                             env={
@@ -141,7 +141,7 @@ class SnapshotTests(unittest.TestCase):
                                 'digest': m['digest'],
                                 'before': {'total_mib': 6144},
                                 'ollama': '0.40.26',
-                                'generation': {'name':'llama.cpp', 'n_predict': -1, 'n_keep': -1},
+                                'generation': {'name':'llama.cpp', 'enable_thinking':True, 'n_predict': -1, 'n_keep': -1},
                             },
                         ),
                     )
@@ -160,6 +160,11 @@ class SnapshotTests(unittest.TestCase):
             )
             save('assessments.json', marks)
             self.assertEqual(merge(self.current, collect(folder)), self.current)
+            record = json.loads((folder / 'candidate' / (key + '.json')).read_text())
+            save('candidate/' + key + '.json', dict(record, think=False))
+            with self.assertRaisesRegex(ValueError, 'Different protocol'):
+                collect(folder)
+            save('candidate/' + key + '.json', record)
             save('assessments.json', marks[:-1])
             with self.assertRaisesRegex(ValueError, '15 judgments'):
                 collect(folder)

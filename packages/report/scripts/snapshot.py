@@ -21,9 +21,6 @@ def check(valid, message):
 
 
 def valid_stop(raw):
-    if raw.get('reason') == 'answer_boundary':
-        return (raw.get('boundary') == 'thinking_reopened' and bool(raw['answer'].strip())
-                and 'repetition' not in raw)
     if raw.get('reason') == 'stop':
         return 'repetition' not in raw and 'boundary' not in raw
     evidence = raw.get('repetition', {})
@@ -40,9 +37,11 @@ def collect(results=RESULTS):
 
     summaries = load('summary.json')
     reports = load('comparison.json')
+    check(set(summaries) == {'candidate'}, 'Only fresh v2 single-tag trials are eligible')
     if 'candidate' in summaries:
         trial = load('trial.json')
-        check(trial.get('protocol') == 'uncapped-v2' and trial.get('route') == 'llama.cpp-direct',
+        check(trial.get('protocol') == 'uncapped-v2' and trial.get('route') == 'llama.cpp-direct'
+              and trial.get('thinking') is True,
               'Expected uncapped llama.cpp trial')
         audit = load('judge.json')
         check(audit.get('model') == 'gpt-6.3-astra' and audit.get('effort') == 'high'
@@ -79,10 +78,12 @@ def collect(results=RESULTS):
                 and (raw['tokens'] + raw['prompt_tokens'] < raw['options']['num_ctx']
                      or env['generation'].get('n_keep') == -1)
                 and valid_stop(raw)
-                and not raw['answer'].lstrip().startswith('<think>')
+                and '<think>' not in raw['answer']
                 and '</think>' not in raw['answer']
-                and raw['options']['temperature'] == 0
-                and raw['think'] is False
+                and raw['options']['temperature'] == 0.6
+                and raw['options']['top_p'] == 0.95
+                and raw['think'] is True
+                and env['generation'].get('enable_thinking') is True
                 and raw['options']['seed'] == 731,
                 'Different protocol',
             )

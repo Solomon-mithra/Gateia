@@ -53,7 +53,7 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
     <div class="charts">{benchmarks.map(b => <Chart benchmark={b}/>)}</div>
     {!models.length && <section class="reading" id="models">
       <h2>New evaluations in progress</h2>
-      <div><p>We’re rerunning all 60 tasks without per-task generation limits. Results appear here after automated checks and blind review.</p>
+      <div><p>We’re rerunning all 60 tasks with thinking enabled and no output cap. Results appear here after automated checks and blind review.</p>
       <a class="more" href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
     </section>}
     <div hidden={!models.length}>
