@@ -159,10 +159,9 @@ def collect(results):
                     if k in grade
                 },
             )
-            if 'edits' in raw:
-                answers[key]['edits'] = raw['edits']
+            answers[key]['edits'] = len(raw['edits'])
             if raw['reason'] == 'repetition':
-                answers[key]['loop'] = loop_details(raw, results)
+                answers[key]['loop'] = loop_details(raw, results)['kind']
         check(len(tasks) == 60 and len(digests) == 1, model + ' incompatible results')
         tag, digest = digests.pop()
         check(re.fullmatch(r'[a-f0-9]{64}', digest), model + ' invalid manifest')

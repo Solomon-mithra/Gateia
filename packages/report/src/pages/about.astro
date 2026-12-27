@@ -2,28 +2,21 @@
 import Layout from '../components/Layout.astro';
 import Intro from '../components/Intro.astro';
 import { ArrowRight } from '@lucide/astro';
-import { models, runDate } from '../report';
 ---
-<Layout title="About the small model benchmark"
-  description="Why Gateia tests small AI models on a 6 GB laptop GPU, how we chose engineering tasks and what the scores tell you about running models locally.">
-  <Intro title="About Gateia"><p>Which small models can help with senior engineering work on a laptop you already own?</p></Intro>
+<Layout title="About Gateia"
+  description="Gateia helps you choose a small AI model for engineering work on a laptop with 6 GB of GPU memory.">
+  <Intro title="About Gateia"><p>Which AI model would you trust to fix a bug or plan a database migration on your laptop?</p></Intro>
   <div class="wrap article">
-    <section><h2>Why 6 GB?</h2>
-      <div><p>A laptop GPU has to hold model weights, context and working buffers at the same time. We picked a 6 GB RTX 3050 to see what fits and how much useful work each model can deliver within those limits.</p>
-      <p>{models.length ? `The ${runDate} snapshot covers ${models.length * 60} attempts.` : 'Fresh evaluations are in progress.'} Each model faces the same tasks, from resolving a Git conflict to planning recovery after a database failure.</p>
+    <section><h2>Why a laptop?</h2>
+      <div><p>We test on a 6 GB laptop GPU so you can compare accuracy, speed and memory use on modest hardware.</p>
       <a class="more" href="/#models">Compare models <ArrowRight size={17}/></a></div>
     </section>
-    <section><h2>Why separate scores?</h2>
-      <div><p>Recognizing the right decision and writing a correct fix are different skills. For example, a tenant export fix must check both the organization and the allowed record IDs.</p>
-      <p>You can open the same prompt and read each answer before deciding which model you would trust for a task.</p>
-      <a class="more" href="/benchmarks/execution/#tenant_export">Compare the export fixes <ArrowRight size={17}/></a></div>
-    </section>
-    <section><h2>Using the report</h2>
-      <div><p>Choose a benchmark to see all of its tasks. Select a model to isolate its answers, or expand a task to compare submissions. The CSV includes the per-task scores. The JSON includes prompts, answers, judgments and model digests.</p>
-      <a class="more" href="/methodology/">Read the methodology <ArrowRight size={17}/></a></div>
+    <section><h2>Why four scores?</h2>
+      <div><p>A model can spot a security risk and still write a faulty fix. Separate scores let you focus on the work you need help with.</p>
+      <a class="more" href="/benchmarks/execution/#tenant_export">See a data access task <ArrowRight size={17}/></a></div>
     </section>
     <figure><img src="/array.jpg" loading="lazy" alt="Satellite dishes in a snowy mountain landscape"/>
-      <figcaption>Photograph by <a href="https://unsplash.com/photos/6vKyAlLcpsY">Mickey O'neil on Unsplash</a>. Model marks identify their respective providers or base model families.</figcaption>
+      <figcaption>Photo by <a href="https://unsplash.com/photos/6vKyAlLcpsY">Mickey O'neil on Unsplash</a>.</figcaption>
     </figure>
   </div>
 </Layout>

@@ -3,48 +3,48 @@ import Layout from '../components/Layout.astro';
 import Intro from '../components/Intro.astro';
 import { benchmarks } from '../report';
 import { ArrowRight } from '@lucide/astro';
+
+const scoring = {
+  decisions: 'One point per correct choice across 26 scenarios.',
+  design: 'Eleven design memos earn up to four points each, with partial credit.',
+  execution: 'Each of 23 coding tasks earns one point only if it passes every hidden check.',
+  review: 'We also score four of those fixes on diagnosis, efficiency, regression tests and safety. Each is worth four points.',
+};
 ---
 <Layout title="Engineering benchmark methodology"
-  description="Learn how Gateia tests local AI models on 60 tasks, without per-task generation limits, automated checks, scored design memos and a separate code review rubric.">
-  <Intro title="Methodology"><p>One laptop, 60 tasks and one session per task. Each benchmark measures a different part of engineering work.</p></Intro>
+  description="See how Gateia scores decisions, system design, execution and code review on the same 60 engineering tasks.">
+  <Intro title="Methodology"><p>Every model tackles the same 60 tasks on an RTX 3050 laptop with 6 GB of GPU memory.</p></Intro>
   <div class="wrap article">
     <section>
-      <h2>The test setup</h2>
+      <h2>How we test</h2>
       <div>
-        <p>We ran one quantized model at a time on Windows 11 with an NVIDIA GeForce RTX 3050 Laptop GPU (6,144 MiB) and 15.7 GiB of system memory. Ollama 0.40.26 loaded each model. We sent the prompts directly to its bundled llama.cpp server. Docker on Ubuntu under WSL 2 ran the checks.</p>
-        <p>We enable the strongest reasoning mode each package supports. We use standard chat when the package has no reasoning mode. We use a 4,096-token context, temperature 0.6, top-p 0.95, top-k 20 and seed 731. Every model uses the same file editor and public checks across all 60 tasks. All tasks use synthetic data or disposable repositories.</p>
-        <p>We count reasoning in token totals and timings. Only the final answer goes to the tests and blind judge. If a model resumes thinking, we let it continue and take the text after its last closed thinking block. An unfinished thinking block counts as a blank answer.</p>
-        <p>Version 2 uses open-ended generation. The context determines how much text the model can consider at once. The runner keeps the prompt and replaces older generated text as it goes. For models without native context shifting, we rebuild the window from the original prompt and recent token IDs. We reject responses cut short by a length limit.</p>
-        <p>We stop a response when the same pattern of up to 2,048 text fragments repeats exactly across 8,192 streamed fragments. We also check for a counter loop. At least 512 consecutive copies must span at least 32,768 fragments, with identical text except for one number increasing or decreasing by one each time. Both count as blank. We keep all 60 tasks in the scores.</p>
+        <p>We enable reasoning where supported. Models have a 4,096-token context window and no output cap.</p>
+        <p>A failed practice check allows up to two revisions. We score only the final submission. Missing answers and repetitive loops earn zero.</p>
       </div>
     </section>
     <section>
-      <h2>One harness for all 60 tasks</h2>
+      <h2>How we score</h2>
       <div>
-        <p>For each task, the model sees a small disposable repository with the task, a starter file and public checks. It replaces one file. The runner tests Python and SQL in an isolated container or checks the format of a Git resolution. The model cannot execute shell commands.</p>
-        <p>If a public check fails, we show the diagnostic and current file and allow up to two revisions. For long files we show the beginning and end. A public pass, a repeated file, a blank or the third edit ends the session. We count time and tokens across edits and grade only the last submission. We never send hidden test results back to the model.</p>
-        <p>For decisions the runner checks for an A to D choice and a reason of up to 35 words. For design it checks the 180-word limit and unfilled template fields. Neither check reveals which choice is correct or how the memo will score. Only the final answer goes to the decision key or the blind judge. Code reviews include regression evidence.</p>
+        {benchmarks.map(b=>
+          <a class="scoring" href={'/benchmarks/'+b.id+'/'}>
+            <strong>{b.name} <ArrowRight size={17}/></strong>
+            <span>{scoring[b.id]}</span>
+          </a>
+        )}
       </div>
     </section>
-    {benchmarks.map(b=><section id={b.id}>
-      <h2>{b.name}</h2>
-      <div>
-        <p>{b.description}</p>
-        {b.id==='execution' && <p>Each of the 8 algorithm problems, 4 security repairs, 7 SQLite tasks and 4 Git conflicts earns one point only if every required check passes. A solution that passes four of five checks earns zero.</p>}
-        {b.id==='decisions' && <p>Each match earns one point out of 26. A malformed response earns zero. A uniform random guess would average 25%. The explanation remains available for inspection.</p>}
-        {b.id==='design' && <p>Eleven memos earn up to 44 points. Each criterion earns 1 for a specific correct answer, 0.5 for useful but incomplete evidence and 0 for missing, wrong or unsafe advice. Calculations need the right quantities and units.</p>}
-        {b.id==='review' && <p>Each repair can earn four points. A regression earns full credit only when verified against the original, repaired and reference behavior. These four tasks also count toward execution.</p>}
-        <a class="more" href={'/benchmarks/'+b.id+'/'}>Explore {b.name.toLowerCase()} <ArrowRight size={17}/></a>
-      </div>
-    </section>)}
     <section>
-      <h2>Reading the results</h2>
+      <h2>Who grades it?</h2>
       <div>
-        <p>Execution and decisions use automated checks. A separate GPT-6.3 Astra session with high reasoning effort grades anonymized design and repair answers. It receives the prompts, criteria and repair test evidence without model labels, speed or prior scores. Another judge could score these differently.</p>
-        <p>Speed is the median generation rate across tasks. A task’s duration includes public test time, while generation speed excludes it. Peak VRAM is the largest observed GPU memory reading during or just after a request. Sampling roughly every half second can miss short spikes and includes other programs. Even a model fully loaded on the GPU can use system RAM.</p>
-        <p>Speed and memory do not affect quality scores. We keep pilot runs and longer-budget retries outside the main comparison. Treat small differences cautiously. These results describe specific model packages and settings.</p>
-        <a class="more" href="/results.json" download>Download the full evidence (JSON) <ArrowRight size={17}/></a>
+        <p>Automated checks score decisions and execution. GPT-6.3 Astra grades design and code review without seeing model names or previous scores.</p>
+        <p>Speed and memory use don’t affect scores.</p>
       </div>
     </section>
   </div>
 </Layout>
+<style>
+  .scoring {display:block;line-height:1.55}
+  .scoring + .scoring {margin-top:22px}
+  .scoring strong {color:var(--blue);display:flex;gap:.4em;align-items:center;margin-bottom:3px}
+  .scoring:hover strong {text-decoration:underline}
+</style>

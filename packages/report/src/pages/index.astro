@@ -14,7 +14,7 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
     <div class="scene"><img src="/array-blue.webp" fetchpriority="high" alt="Satellite dishes facing the sky beneath snowy peaks" /></div>
     <div class="wrap">
       <h1><span>Small model benchmarks</span></h1>
-      <p>We put small AI models through 60 engineering tasks on one laptop, from fixing bugs to designing systems.</p>
+      <p>Compare local AI models on 60 engineering tasks, from fixing bugs to designing systems.</p>
       <div class="facts">
         <span><Cpu/>RTX 3050 6 GB</span><span><Layers/>{models.length ? models.length + (models.length === 1 ? ' model' : ' models') : 'Testing in progress'}</span>
       </div>
@@ -53,7 +53,7 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
     <div class="charts">{benchmarks.map(b => <Chart benchmark={b}/>)}</div>
     {!models.length && <section class="reading" id="models">
       <h2>New evaluations in progress</h2>
-      <div><p>We’re running all 60 tasks in the same editing and testing environment, with thinking enabled where supported. Results appear here after automated checks and blind review.</p>
+      <div><p>Explore the tasks while we test the models.</p>
       <a class="more" href="/methodology/">How scoring works <ArrowRight size={17}/></a></div>
     </section>}
     <div hidden={!models.length}>
@@ -90,14 +90,7 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
         </table>
       </div>
       <button class="expand" id="more-models" hidden>Load more models</button>
-      <p class="note">Review covers the four security repairs in execution. Speed and memory use are measured separately from quality.</p>
-    </section>
-    <section class="reading">
-      <h2>What the scores miss</h2>
-      <div>
-        <p>A SQL answer can pass four of five checks and still score zero. For example, an extra join can list an unbilled account twice. Open the answers to see where a query succeeded or failed.</p>
-        <a class="more" href="/benchmarks/execution/#unbilled">Compare the SQL answers <ArrowRight size={16}/></a>
-      </div>
+      <p class="note">Code review scores four of the fixes in execution.</p>
     </section>
     </div>
   </div>

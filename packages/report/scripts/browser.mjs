@@ -132,9 +132,18 @@ try {
     descriptions.add(meta.description);
     if (route.startsWith('/models/')) {
       assert.deepEqual(await page.locator('p.scoreLine').evaluateAll(rows=>rows.map(row=>row.firstChild.textContent.trim())),
-        ['Algorithms','Security repairs','SQL','Git']);
+        ['Algorithms','Security repairs','SQL','Git','Final answers','Median speed','Peak GPU memory']);
+      assert.equal(await page.locator('time[datetime]').count(),1);
+      assert.doesNotMatch(await page.locator('main').innerText(), /manifest digest|[a-f0-9]{64}/);
+    }
+    if(route==='/methodology/') {
+      const text = await page.locator('main').innerText();
+      assert.ok(text.split(/\s+/).length < 170);
+      assert.doesNotMatch(text,/WSL|temperature|seed 731|llama[.]cpp|Ollama/);
+      assert.equal(await page.locator('a.scoring').count(),4);
     }
     if(route.includes('/benchmarks/')) {
+      assert.doesNotMatch((await page.locator('.prompt pre').allTextContents()).join(' '), /You are editing |public-tests.txt|--- TASK.md/);
       if(route.includes('#')) assert.ok(await page.locator('#unbilled').evaluate(t=>t.open));
       else await page.locator('.task summary').first().click();
     }

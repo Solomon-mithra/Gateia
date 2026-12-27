@@ -21,16 +21,16 @@ const packages: Record<string, [string, string, string]> = {
 export const benchmarks = [
   { id: 'decisions', name: 'Decisions', total: 26, note: '26 multiple-choice scenarios',
     tracks: ['decision'],
-    description: 'Can a model choose a safe next step? Each cloud, database, delivery or security scenario has four options. Only the first answer letter counts.' },
+    description: 'Which model picks the right next step in a deployment, outage or security incident?' },
   { id: 'design', name: 'System design', total: 44, note: '11 design memos · 44 points',
     tracks: ['design'],
-    description: 'Can a model explain a technical decision under pressure? An LLM judge grades each architecture or incident memo against four criteria, with half credit for partial answers.' },
+    description: 'Compare how models plan migrations, handle outages and explain tradeoffs.' },
   { id: 'execution', name: 'Execution', total: 23, note: '23 tasks · All checks must pass',
     tracks: ['code','repair','sql','git'],
-    description: 'Can a model deliver a working solution? We test the last submission from one editing session against hidden cases for algorithms, security fixes, SQL queries and Git conflicts.' },
+    description: 'See which solutions pass every hidden test for Python, SQL and Git tasks.' },
   { id: 'review', name: 'Code review', total: 16, note: '4 security repairs · 16 points',
     tracks: ['repair'],
-    description: 'Can a model diagnose a security issue and explain a safe fix? A blind judge scores diagnosis, complexity, regression tests and implementation quality separately from automated execution.' },
+    description: 'Compare how models diagnose security bugs, fix them and test for regressions.' },
 ] as const;
 export type Benchmark = (typeof benchmarks)[number];
 export type Metric = Benchmark['id'];
@@ -40,8 +40,8 @@ export interface Attempt {
   tps: number;
   seconds: number;
   reason: string;
-  edits?: {tokens: number; passed: boolean; feedback: string; seconds: number; test_seconds: number}[];
-  loop?: { kind: string; period: number; repeats?: number; verified_chunks?: number };
+  edits: number;
+  loop?: string;
   passed: boolean | null;
   detail?: string;
   matched?: number;

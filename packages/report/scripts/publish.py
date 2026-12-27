@@ -87,7 +87,7 @@ def verify(expected, incoming):
                 for model in targets:
                     url = SITE + '/models/' + model['id'] + '/'
                     with urlopen(url, timeout=15) as page:
-                        if model['digest'].encode() not in page.read():
+                        if ('datetime="' + model['started'] + '"').encode() not in page.read():
                             raise ValueError('Model page out of date at ' + url)
                 print('Verified', len(live['models']), 'live models at', SITE)
                 for model in targets:

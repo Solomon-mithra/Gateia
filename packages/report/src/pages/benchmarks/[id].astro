@@ -10,6 +10,12 @@ export function getStaticPaths() {
 }
 const { b } = Astro.props;
 const cases = tasks.filter(t => b.tracks.some(track=>track===t.track));
+function question(prompt:string) {
+  const body = prompt.split('--- TASK.md ---\n').at(-1)!.split('\n\n--- public-tests.txt ---')[0];
+  return body.replace(/\n\n--- (decision.txt|memo.md|query.sql) ---[\s\S]*$/, '')
+    .replace(/\n\n--- solution.py ---\ndef solve\(x\):\n    raise NotImplementedError$/, '')
+    .replace('Write only file contents. Return only concise source. ', '');
+}
 const judged = b.id === 'design' || b.id === 'review';
 const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
 ---
@@ -25,7 +31,7 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
       <a class="more" href="/methodology/">Scoring methodology <ArrowRight size={16}/></a>
     </aside>
     <section>
-      <div class="tools"><h2>Task results</h2>
+      <div class="tools"><h2>{ranked.length?'Task results':'Tasks'}</h2>
         <select id="category" aria-label="Filter task results">
           <option value="">All tasks</option>
           {b.id==='execution' && b.tracks.map(track=><option value={track}>{tracks[track]}</option>)}
@@ -38,7 +44,7 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
           <summary>
             <span>{taskName(t.id)}<small>{t.domain || tracks[t.track]}</small></span>
             <span class="outcome" data-total>
-              {!ranked.length ? 'Awaiting results' : judged ? ranked.filter(m=>m.answers[t.id].mark).length+' graded' : ranked.filter(m=>m.answers[t.id].passed).length+'/'+models.length+' passed'}
+              {!ranked.length ? '' : judged ? ranked.filter(m=>m.answers[t.id].mark).length+' graded' : ranked.filter(m=>m.answers[t.id].passed).length+'/'+models.length+' passed'}
             </span>
             {ranked.map(m=>{
               const a=m.answers[t.id];
@@ -48,7 +54,7 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
             })}
             <ChevronDown size={18}/>
           </summary>
-          <div class="prompt"><h3>Prompt</h3><pre>{t.prompt}</pre></div>
+          <div class="prompt"><h3>Task</h3><pre>{question(t.prompt)}</pre></div>
           {ranked.map(m=>{
             const a=m.answers[t.id];
             return <article data-attempt={m.id}>
@@ -56,16 +62,12 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
                 <a href={'/models/'+m.id+'/'}><ModelLabel model={m}/></a>
                 <strong>{judged ? (a.mark ? a.mark.score+'/4 points' : 'Pending') : a.passed?'Passed':'Failed'}</strong>
               </div>
-              {a.edits && <div class="assessment">
-                <strong>Public checks · {a.edits.length} {a.edits.length===1?'edit':'edits'}</strong>
-                <ol>{a.edits.map(edit=><li>{edit.feedback} <small>{edit.tokens.toLocaleString('en-US')} tokens</small></li>)}</ol>
-              </div>}
               {a.fixtures != null && <p>{a.matched}/{a.fixtures} hidden checks passed</p>}
               {a.correct && <p>Selected {a.choice ?? 'no option'} · Correct answer {a.correct}</p>}
-              {a.detail && <p>{a.detail}</p>}
-              <pre>{a.answer.trim() ? a.answer : 'No final answer returned.'}</pre>
-              <small>{a.tokens} generated tokens · {a.seconds.toFixed(2)} s · {a.tps.toFixed(2)} tok/s{a.loop?.kind==='counter'?' · Counter loop ('+a.loop.repeats+' verified repeats)':a.reason==='repetition'?' · Exact repetition':''}</small>
-              {t.track==='repair' && <p>Regression test {a.regression?'verified':'unverified'}</p>}
+              {a.detail && a.answer.trim() && <p>{a.detail}</p>}
+              <pre>{a.answer.trim() ? a.answer : a.reason==='repetition'?'No answer. The model got stuck repeating itself.':'No final answer.'}</pre>
+              <small>{a.edits} {a.edits===1?'edit':'edits'} · {a.seconds.toFixed(1)} s · {a.tokens.toLocaleString('en-US')} tokens</small>
+              {t.track==='repair' && a.answer.trim() && <p>Regression test {a.regression?'verified':'unverified'}</p>}
               {a.mark && <div class="assessment">
                 <strong>{t.track==='repair'?'Code review':'Design'} · {a.mark.score}/4{a.mark.risk?' · Risk flagged':''}</strong>
                 <p>{a.mark.note}</p>
@@ -94,8 +96,8 @@ const ranked = [...models].sort((a,c) => (c[b.id] ?? -1) - (a[b.id] ?? -1));
     document.querySelectorAll<HTMLElement>('[data-single]').forEach(a=>a.hidden=a.dataset.single!==model);
     cases.forEach(t=>t.hidden=!!category.value && t.dataset.category!==category.value);
     const count = cases.filter(t=>!t.hidden).length;
-    document.querySelector('#context')!.textContent = count + (count===1?' task':' tasks') + ' · ' +
-      (selected.querySelector('.model')?.textContent?.trim() ?? 'All models');
+    document.querySelector('#context')!.textContent = count + (count===1?' task':' tasks') +
+      (model ? ' · ' + selected.querySelector('.model')?.textContent?.trim() : '');
   }
   choices.forEach(choice => choice.onclick=e=>{
     if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;

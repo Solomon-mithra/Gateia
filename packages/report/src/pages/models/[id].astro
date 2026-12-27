@@ -2,22 +2,20 @@
 import Layout from '../../components/Layout.astro';
 import Intro from '../../components/Intro.astro';
 import { ArrowRight } from '@lucide/astro';
-import { benchmarks, models, score, tasks, tracks, taskName } from '../../report';
+import { benchmarks, models, score, tasks, tracks } from '../../report';
 export function getStaticPaths() {
   return models.map(model=>({params:{id:model.id},props:{model}}));
 }
 const {model:m}=Astro.props;
 const execution = benchmarks.find(b=>b.id==='execution')!;
-const passed = tasks.filter(t=>execution.tracks.some(track=>track===t.track) && m.answers[t.id].passed);
-const loops = tasks.filter(t=>m.answers[t.id].reason==='repetition').length;
-const counters = tasks.filter(t=>m.answers[t.id].loop?.kind==='counter').length;
-const mode = /qwen2[.]5-coder|falcon3/i.test(m.tag)
-  ? 'This package uses standard chat and has no thinking switch.'
-  : /deepseek-r1/i.test(m.tag) ? 'This package uses native reasoning.' : 'Thinking was enabled.';
+const mode = /qwen2[.]5-coder|falcon3/i.test(m.tag) ? 'Standard chat'
+  : /deepseek-r1/i.test(m.tag) ? 'Native reasoning' : 'Thinking enabled';
+const quant = m.tag.split(':').at(-1);
+const date = new Date(m.started).toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
 ---
 <Layout title={m.name+' engineering benchmark'}
   description={`See how ${m.name} performed on 60 engineering tasks on an RTX 3050. Explore code, decisions, system design, speed and memory use.`}>
-  <Intro title={m.name}><p>{m.tag}</p></Intro>
+  <Intro title={m.name}><p>{m.provider} · {quant} · {mode}</p></Intro>
   <div class="wrap article">
     <section><h2>Benchmark scores</h2>
       <div>
@@ -33,18 +31,15 @@ const mode = /qwen2[.]5-coder|falcon3/i.test(m.tag)
           const group=tasks.filter(t=>t.track===track);
           return <p class="scoreLine">{tracks[track]}<strong>{group.filter(t=>m.answers[t.id].passed).length}/{group.length}</strong></p>
         })}
-        <p class="note">{passed.length?'Passed every check on these tasks':'No task passed every check.'}</p>
-        {passed.map(t=><a class="more" href={'/benchmarks/execution/?model='+m.id+'#'+t.id}>{taskName(t.id)} <ArrowRight size={15}/></a>)}
+        <a class="more" href={'/benchmarks/execution/?model='+m.id}>See all solutions <ArrowRight size={17}/></a>
       </div>
     </section>
-    <section><h2>Run details</h2>
+    <section><h2>On the laptop</h2>
       <div>
-        <p>{60-m.blanks} of 60 prompts received a final answer. {mode} We counted all generated tokens and time, including reasoning, without a per-task output limit.</p>
-        {loops > 0 && <p>We counted {loops} {loops===1?'loop':'loops'} as blank. Exact repetitions accounted for {loops-counters} and counter loops for {counters}.</p>}
-        <p>Median generation speed was {m.speed.toFixed(2)} tokens per second. The highest device reading was {m.peak.toLocaleString('en-US')} MiB {m.sampled?'across periodic and post-request samples':'in post-request samples'}.</p>
-        <p>{m.fullGpu?'Ollama reported full GPU placement on every request.':'Some requests did not confirm full GPU placement.'} Host buffers can still use system memory.</p>
-        <p>Run started {new Date(m.started).toUTCString()}.</p>
-        <small>Ollama manifest digest</small><pre>{m.digest}</pre>
+        <p class="scoreLine">Final answers<strong>{60-m.blanks}/60</strong></p>
+        <p class="scoreLine">Median speed<strong>{m.speed.toFixed(1)} tok/s</strong></p>
+        <p class="scoreLine">Peak GPU memory<strong>{(m.peak/1024).toFixed(2)} GiB</strong></p>
+        <p class="note">Tested <time datetime={m.started}>{date}</time> on an RTX 3050 with 6 GB.</p>
       </div>
     </section>
   </div>
