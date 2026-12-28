@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from snapshot import OUTPUT, ROOT, collect, update
 
@@ -85,6 +85,11 @@ def publish(incoming):
     return expected
 
 
+def fetch_public(url):
+    headers = {'User-Agent': 'SmallModelsBenchmark/1.0 (+https://smallmodelsbenchmark.com/about/)'}
+    return urlopen(Request(url, headers=headers), timeout=15)
+
+
 def verify(expected, incoming):
     requested = {m['tag'].lower() for m in incoming['models']}
     targets = [m for m in expected['models'] if m['tag'].lower() in requested]
@@ -92,14 +97,14 @@ def verify(expected, incoming):
     issue = 'waiting for the new dataset'
     while time.monotonic() < deadline:
         try:
-            with urlopen(SITE + '/results.json', timeout=15) as response:
+            with fetch_public(SITE + '/results.json') as response:
                 live = json.load(response)
             if live['tasks'] == expected['tasks'] and all(
                 m in live['models'] for m in expected['models']
             ):
                 for model in targets:
                     url = SITE + '/models/' + model['id'] + '/'
-                    with urlopen(url, timeout=15) as page:
+                    with fetch_public(url) as page:
                         if ('datetime="' + model['started'] + '"').encode() not in page.read():
                             raise ValueError('Model page out of date at ' + url)
                 print('Verified', len(live['models']), 'live models at', SITE)

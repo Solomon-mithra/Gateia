@@ -22,6 +22,7 @@ try {
     [...document.images].every(i=>i.loading==='lazy'||i.naturalWidth>0)
   ), 'Overflow or broken image on '+ page.url());
   await visit('/');
+  assert.equal(await page.locator('.hero h1').textContent(), 'Small models on real engineering tasks');
   const examples = await page.locator('.hero a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
   assert.deepEqual(examples, ['/benchmarks/execution/#rebase_rollback','/benchmarks/design/#migration']);
   for (const example of examples) {

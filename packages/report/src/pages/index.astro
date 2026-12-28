@@ -13,10 +13,10 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
   <section class="hero">
     <div class="scene"><img src="/array-blue.webp" fetchpriority="high" alt="Satellite dishes facing the sky beneath snowy peaks" /></div>
     <div class="wrap">
-      <h1><span>60 engineering tasks.</span> <span>One 6 GB GPU.</span></h1>
+      <h1><span>Small models on</span> <span>real engineering tasks</span></h1>
       <p>See how small models <a href="/benchmarks/execution/#rebase_rollback">resolve a Git conflict</a> or <a href="/benchmarks/design/#migration">plan a migration for 200 million orders</a>. Compare their answers and test results.</p>
       <div class="facts">
-        <span><Cpu/>RTX 3050 Laptop</span><span><Layers/>{models.length ? models.length + (models.length === 1 ? ' model tested' : ' models tested') : 'Testing in progress'}</span>
+        <span><Cpu/>RTX 3050 · 6 GB</span><span><Layers/>{models.length ? models.length + (models.length === 1 ? ' model tested' : ' models tested') : 'Testing in progress'}</span>
       </div>
     </div>
   </section>
