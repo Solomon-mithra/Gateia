@@ -13,16 +13,16 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
   <section class="hero">
     <div class="scene"><img src="/array-blue.webp" fetchpriority="high" alt="Satellite dishes facing the sky beneath snowy peaks" /></div>
     <div class="wrap">
-      <h1><span>Small model benchmarks</span></h1>
-      <p>Compare local AI models on 60 engineering tasks, from fixing bugs to designing systems.</p>
+      <h1><span>60 engineering tasks.</span> <span>One 6 GB GPU.</span></h1>
+      <p>See how small models <a href="/benchmarks/execution/#rebase_rollback">resolve a Git conflict</a> or <a href="/benchmarks/design/#migration">plan a migration for 200 million orders</a>. Compare their answers and test results.</p>
       <div class="facts">
-        <span><Cpu/>RTX 3050 6 GB</span><span><Layers/>{models.length ? models.length + (models.length === 1 ? ' model' : ' models') : 'Testing in progress'}</span>
+        <span><Cpu/>RTX 3050 Laptop</span><span><Layers/>{models.length ? models.length + (models.length === 1 ? ' model tested' : ' models tested') : 'Testing in progress'}</span>
       </div>
     </div>
   </section>
   <div class="wrap report">
     <div class="finder" hidden={!models.length}>
-      <label class="searchBox"><Search size={19}/><input id="find-model" type="search" autocomplete="off" placeholder="Search models by name or provider" aria-label="Find a model" aria-controls="matches" aria-expanded="false" role="combobox" aria-autocomplete="list" disabled={!models.length}/></label>
+      <label class="searchBox"><Search size={19}/><input id="find-model" type="search" autocomplete="off" placeholder="Search by model or provider" aria-label="Find a model" aria-controls="matches" aria-expanded="false" role="combobox" aria-autocomplete="list" disabled={!models.length}/><kbd aria-hidden="true">/</kbd></label>
       <div id="matches" role="listbox" aria-label="Model matches" hidden>
         {models.map(m=><a id={'match-'+m.id} data-query={[m.name,m.provider,m.tag].join(' ')} role="option" tabindex="-1" aria-selected="false" href={'/models/'+m.id+'/'}>
           <ModelLabel model={m} version/><ArrowRight size={16}/>
@@ -126,6 +126,14 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
     matches.querySelector('p')!.hidden = links.some(l=>!l.hidden);
     matches.scrollTop = 0;
   }
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || field.disabled) return;
+    if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault();
+    field.focus();
+    field.select();
+    popup(true);
+  });
   field.onfocus = field.onclick = field.oninput = () => popup(true);
   field.onkeydown = e => {
     if (e.key==='Escape') { e.preventDefault(); popup(false); return; }

@@ -30,7 +30,31 @@ button:active,.download:active { transform:scale(.97) }
 .top,nav,summary,.brand,.download,.facts,.facts span,footer .wrap,footer a,
 .tools,.controls,.switch,.model,.chart h3 a,.tools a,th button,.filters button {display:flex;align-items:center}
 .top { height:76px; gap:clamp(36px,5vw,80px); position:relative; z-index:5 }
-.brand {font:800 30px/1 var(--heading);letter-spacing:-.035em;gap:8px}
+.brand {font:800 clamp(20px,1.65vw,24px)/1 var(--heading);letter-spacing:-.035em;gap:9px;flex-shrink:0}
+.brand b {color:var(--blue);font-weight:inherit}
+.brand img {width:32px;height:auto}
+.brand:hover span {color:var(--blue)}
+.top .download {white-space:nowrap}
+.hero h1 {text-wrap:balance}
+.hero h1 span:last-child {color:var(--blue)}
+.hero p a {text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-color:var(--cornflower)}
+.hero p a:hover,.hero p a:focus-visible {color:var(--blue);text-decoration-color:currentColor}
+@media(min-width:981px) { .hero h1 {font-size:clamp(40px,3.75vw,58px)} }
+.finder kbd {display:grid;place-items:center;min-width:25px;height:25px;border:1px solid var(--line);
+  background:var(--mist);border-radius:5px;font:500 14px/1 'Geist Variable',sans-serif}
+.finder:focus-within kbd {visibility:hidden}
+@media(max-width:980px) {
+  .top .brand b {display:block}
+  .top .brand {font-size:19px;line-height:1.03}
+}
+@media(max-width:540px) {
+  .download span {display:none}
+  .top .download,.top .mobileMenu {width:42px;height:42px;justify-content:center;padding:0}
+  .top .brand {font-size:18px}
+  .top .brand img {width:32px}
+  .top .download svg {width:19px;height:19px}
+}
+@media(hover:none), (max-width:720px) { .finder kbd {display:none} }
 nav { gap:clamp(22px,2.6vw,44px); font-size:15px; font-weight:500 }
 nav a,nav summary {padding-block:12px}
 summary { list-style:none; gap:6px }
@@ -47,17 +71,17 @@ details[open]>summary svg:last-child {transform:rotate(180deg)}
 .hero { background:var(--wash); position:relative; overflow:hidden }
 .scene { position:absolute; inset:0 0 0 39%; mask-image:linear-gradient(to right,transparent,black 43%) } /* taste-skill-ignore: photo edge mask */
 .scene img { width:100%; height:100%; object-fit:cover; object-position:50% 61%; display:block }
-.hero .wrap { position:relative; padding-block:clamp(45px,4.45vw,76px) }
+.hero .wrap { position:relative; padding-block:clamp(38px,3.4vw,62px) }
 h1,h2,h3 { font-family:var(--heading); letter-spacing:-.024em; line-height:1.08; font-weight:700 }
 h1 {font-size:clamp(44px,4.16vw,68px); letter-spacing:-.034em}
 h1 span {display:block}
-.hero p { max-width:min(540px,47%); font-size:clamp(17px,1.31vw,20px); line-height:1.52; margin:16px 0 26px; text-wrap:pretty }
+.hero p { max-width:min(518px,45%); font-size:clamp(17px,1.31vw,20px); line-height:1.52; margin:16px 0 26px; text-wrap:pretty }
 .facts { gap:26px; font-size:14px; font-weight:500; color:var(--dusk); flex-wrap:wrap }
 .facts span { gap:7px }
 .facts svg { width:17px; height:17px }
 h2 {font-size:clamp(29px,2.25vw,36px)}
 h3 {font-size:23px}
-.report { padding-block:42px 75px; font-variant-numeric:tabular-nums }
+.report { padding-block:32px 75px; font-variant-numeric:tabular-nums }
 .tools { justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:24px }
 .controls {gap:14px; font-size:14px; font-weight:500}
 .switch {background:var(--wash);padding:4px;border-radius:8px}
@@ -108,7 +132,7 @@ small,.note {font-size:14px; font-weight:400; color:var(--dusk)}
 footer {background:var(--mist)}
 footer .wrap {gap:28px;padding-block:38px;flex-wrap:wrap;font-size:14px}
 footer a {gap:7px}
-footer .brand {margin-right:auto;font-size:25px}
+footer .brand {margin-right:auto;font-size:20px}
 @media (max-width:1120px) {
   :root {--gutter:3.5vw}
   .chart { padding-inline:18px }
@@ -129,8 +153,8 @@ footer .brand {margin-right:auto;font-size:25px}
   .model {gap:6px}
   .model img {width:18px;height:18px}
   .result {gap:7px}
-  .hero h1 {max-width:11em}
-  .hero p {max-width:55%}
+  .hero h1 {font-size:4.6vw}
+  .hero p {max-width:52%}
   .scene {left:48%}
   .facts {font-size:13px}
   .tablebox {border:0}
@@ -144,13 +168,13 @@ footer .brand {margin-right:auto;font-size:25px}
 }
 @media (max-width:800px) {
   .top {height:66px;gap:18px}
-  .brand {font-size:26px}
+  .brand {font-size:20px}
   .brand img {width:30px}
   .mobileMenu {display:flex!important;order:3; align-items:center; height:42px }
   nav {display:none;position:absolute;top:100%;left:calc(-1 * var(--gutter)); width:100vw; padding:8px var(--gutter) 18px;background:var(--paper); box-shadow:0 14px 16px #0915400d} /* taste-skill-ignore: floating menu */
   nav.open {display:grid;gap:0;font-size:16px}
   nav .popup[open]>div {position:static;background:var(--mist);box-shadow:none} /* taste-skill-ignore: floating menu */
-  .hero h1 {max-width:9em}
+  .hero h1 {font-size:4.75vw}
   .tools {margin-bottom:20px}
   .chart h3 a {gap:6px}
   .chart h3 svg:first-child {display:none}
@@ -161,13 +185,13 @@ footer .brand {margin-right:auto;font-size:25px}
 @media (max-width:720px) {
   :root {--gutter:20px}
   .top {gap:14px}
-  .brand {font-size:24px;gap:5px}
+  .brand {font-size:18px;gap:7px}
   .brand img {width:27px}
   .download {font-size:13px;gap:6px;padding:10px 12px}
   .hero .wrap {padding:32px 0 clamp(155px,39vw,225px)}
   .scene {inset:auto 0 0;height:clamp(160px,40vw,240px);mask-image:linear-gradient(to bottom,transparent,black 45%)} /* taste-skill-ignore: photo edge mask */
   .scene img {object-position:50% 74%}
-  .hero h1 {font-size:clamp(38px,10.8vw,48px);max-width:100%;text-wrap:balance}
+  .hero h1 {font-size:clamp(29px,8.5vw,47px);max-width:100%;text-wrap:balance}
   .hero p {max-width:100%;font-size:16px;margin:13px 0 18px}
   .facts {gap:12px;font-size:13px}
   .facts svg {width:15px;height:15px}
@@ -215,7 +239,7 @@ footer .brand {margin-right:auto;font-size:25px}
   *,*::after,*::before {transition:none!important}
 }
 .intro {background:var(--wash);padding:38px 0 45px}
-.intro h1 {margin:22px 0 14px;overflow-wrap:anywhere}
+.intro h1 {margin:22px 0 14px;overflow-wrap:anywhere;text-wrap:balance}
 .intro p {max-width:61ch;font-size:19px;overflow-wrap:anywhere}
 .more,.scoreLine,.modelLink,.task summary,.assessment li {display:flex;gap:9px;align-items:center}
 .article {max-width:1080px;padding-block:10px 70px}
@@ -322,5 +346,5 @@ th[aria-sort] .sorted {display:block}
   .filters { order:1; width:100% }
   .filters summary { justify-content:center }
   .filters>div { width:100% }
-  .finder input { font-size:15px }
+  .finder input { font-size:16px }
 }

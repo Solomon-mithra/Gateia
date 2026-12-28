@@ -8,10 +8,11 @@ interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
-const pageTitle = title + ' | Gateia';
-const preview = new URL('/gateia-benchmarks.jpg', Astro.site).href;
-const previewAlt = 'Gateia small model benchmarks. 60 engineering tasks on a 6 GB laptop GPU, with satellite dishes below snowy peaks.';
-const site = { '@type': 'WebSite', name: 'Gateia', url: Astro.site!.href };
+const brand = 'Small Models Benchmark';
+const pageTitle = path === '/' ? brand + ' | 60 engineering tasks on a 6 GB GPU' : title + ' | ' + brand;
+const preview = new URL('/benchmark-preview.jpg', Astro.site).href;
+const previewAlt = 'Small Models Benchmark. Compare local AI models on 60 engineering tasks using a 6 GB laptop GPU.';
+const site = { '@type': 'WebSite', name: brand, url: Astro.site!.href };
 const metadata = {
   '@context': 'https://schema.org',
   '@type': path === '/about/' ? 'AboutPage' : 'WebPage',
@@ -22,7 +23,7 @@ const metadata = {
       creator: { '@type': 'Organization', name: site.name, url: site.url },
       measurementTechnique: new URL('/methodology/', Astro.site).href,
       distribution: [
-        { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/gateia.csv', Astro.site).href },
+        { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/results.csv', Astro.site).href },
         { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/results.json', Astro.site).href },
       ],
     },
@@ -35,8 +36,8 @@ const metadata = {
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="theme-color" content="#1b2cc1"/>
-  <meta name="application-name" content="Gateia"/>
-  <meta name="apple-mobile-web-app-title" content="Gateia"/>
+  <meta name="application-name" content={brand}/>
+  <meta name="apple-mobile-web-app-title" content={brand}/>
   <meta name="description" content={description}/>
   <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'}/>
   {!noindex && <link rel="canonical" href={canonical}/>}
@@ -68,7 +69,7 @@ const metadata = {
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="wrap top">
-    <a class="brand" href="/"><img src="/gateia.svg" width="36" height="33" alt=""/>Gateia</a>
+    <a class="brand" href="/"><img src="/mark.svg" width="36" height="33" alt=""/><span>Small Models <b>Benchmark</b></span></a>
     <button class="mobileMenu" aria-expanded="false" aria-controls="nav" aria-label="Navigation"><Menu/></button>
     <nav id="nav">
       <a href="/" aria-current={path==='/'?'page':undefined}>Overview</a>
@@ -81,11 +82,11 @@ const metadata = {
       <a href="/methodology/" aria-current={path==='/methodology/'?'page':undefined}>Methodology</a>
       <a href="/about/" aria-current={path==='/about/'?'page':undefined}>About</a>
     </nav>
-    <a class="download" href="/gateia.csv" download aria-label="Download data as CSV"><Download size={17}/> Download data</a>
+    <a class="download" href="/results.csv" download aria-label="Download data as CSV"><Download size={17}/><span>Download data</span></a>
   </header>
   <main id="content"><slot/></main>
   <footer><div class="wrap">
-    <a class="brand" href="/"><img src="/gateia.svg" width="30" height="27" alt=""/>Gateia</a>
+    <a class="brand" href="/"><img src="/mark.svg" width="30" height="27" alt=""/><span>Small Models <b>Benchmark</b></span></a>
     <a href="/methodology/">Methodology</a>
     <a href="/about/">About the project</a>
     <a href="/results.json" download>Full data (JSON) <Download size={15}/></a>

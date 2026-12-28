@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "small-models-benchmark",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "smallmodelsbenchmark.com", "custom_domain": true },
+    { "pattern": "www.smallmodelsbenchmark.com", "custom_domain": true }
+  ]
+}

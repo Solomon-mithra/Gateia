@@ -22,11 +22,26 @@ try {
     [...document.images].every(i=>i.loading==='lazy'||i.naturalWidth>0)
   ), 'Overflow or broken image on '+ page.url());
   await visit('/');
+  const examples = await page.locator('.hero a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
+  assert.deepEqual(examples, ['/benchmarks/execution/#rebase_rollback','/benchmarks/design/#migration']);
+  for (const example of examples) {
+    await visit(example);
+    assert.ok(await page.locator('#'+example.split('#')[1]).evaluate(task=>task.open));
+  }
+  await visit('/');
   const theme = await page.locator('meta[name="theme-color"]').getAttribute('content');
   assert.equal(theme, '#1b2cc1');
   if(count) assert.equal(await page.locator('.track span').first().evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(27, 44, 193)');
   const manifest = await (await page.request.get('/site.webmanifest')).json();
   assert.equal(manifest.theme_color, theme);
+  assert.equal(manifest.name,'Small Models Benchmark');
+  assert.equal(await page.locator('header .brand').textContent(), manifest.name);
+  if (count) {
+    await page.keyboard.press('/');
+    assert.ok(await page.locator('#find-model').evaluate(el=>document.activeElement===el));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#matches').isVisible(),false);
+  }
   for (const icon of manifest.icons) assert.ok((await page.request.get(icon.src)).ok());
   const dimensions = await page.evaluate(async () => {
     const img = new Image();
@@ -111,19 +126,21 @@ try {
   const titles = new Set(), descriptions = new Set();
   for (const route of routes) {
     await visit(route);
-    const canonical = 'https://gateia.co' + route.split('#')[0];
+    const canonical = 'https://smallmodelsbenchmark.com' + route.split('#')[0];
     const meta = await page.locator('head meta').evaluateAll(tags=>Object.fromEntries(
       tags.map(tag=>[tag.name || tag.getAttribute('property'),tag.content])
     ));
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),canonical);
     assert.equal(meta['og:url'],canonical);
+    assert.equal(meta['og:site_name'], manifest.name);
+    assert.ok((await page.title()).includes(manifest.name));
     assert.equal(meta['theme-color'],theme);
     assert.equal(meta['twitter:card'],'summary_large_image');
     assert.ok(meta.description && !meta.robots.includes('noindex'));
     for(const prefix of ['og','twitter']) {
       assert.equal(meta[prefix+':title'],await page.title());
       assert.equal(meta[prefix+':description'],meta.description);
-      assert.equal(meta[prefix+':image'],'https://gateia.co/gateia-benchmarks.jpg');
+      assert.equal(meta[prefix+':image'],'https://smallmodelsbenchmark.com/benchmark-preview.jpg');
     }
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     assert.equal(schema.url,canonical);

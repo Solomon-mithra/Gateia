@@ -1,4 +1,4 @@
-"""Publish a verified Engineer Bench result to Gateia and wait for the live evidence."""
+"""Publish a verified Engineer Bench result to GitHub and Cloudflare, then verify the live evidence."""
 
 import argparse
 import json
@@ -13,20 +13,25 @@ from snapshot import OUTPUT, ROOT, collect, update
 
 REPO = ROOT.parents[1]
 DATA = OUTPUT.relative_to(REPO)
-SITE = 'https://gateia.co'
+SITE = 'https://smallmodelsbenchmark.com'
 
 
 def git(directory, *args):
     return subprocess.check_output(['git', *args], cwd=directory, text=True).strip()
 
 
-def validate(directory):
+def node_env():
     env = os.environ.copy()
     # A non-interactive Python process can inherit an older default Node from nvm.
     nvm = Path(env.get('NVM_DIR', Path.home() / '.nvm')) / 'versions/node'
     bins = [p.parent for p in nvm.glob('v24.*/bin/node')]
     if bins:
         env['PATH'] = str(max(bins, key=lambda p: p.parent.stat().st_mtime)) + os.pathsep + env['PATH']
+    return env
+
+
+def validate(directory):
+    env = node_env()
     for args in (
         ['ci', '--no-audit', '--no-fund', '--prefer-offline'],
         ['test', '-w', '@gateia/report'],
@@ -44,8 +49,8 @@ def publish(incoming):
         git(REPO, 'worktree', 'add', '--detach', str(checkout), base)
         try:
             expected = update(incoming, checkout / DATA)
+            validate(checkout)
             if git(checkout, 'status', '--porcelain', '--', str(DATA)):
-                validate(checkout)
                 git(
                     checkout,
                     'commit',
@@ -58,7 +63,15 @@ def publish(incoming):
                 git(checkout, 'push', 'origin', 'HEAD:refs/heads/main')
                 print('Pushed', git(checkout, 'rev-parse', '--short', 'HEAD'), flush=True)
             else:
-                print('Results already on main. Checking production.', flush=True)
+                print('Results already on main. Refreshing Cloudflare.', flush=True)
+            commit = git(checkout, 'rev-parse', 'HEAD')
+            if git(checkout, 'ls-remote', 'origin', 'refs/heads/main').split()[0] != commit:
+                raise SystemExit('The main branch advanced during publication. Retry with the saved evidence.')
+            # Upload only the static pages built from this verified snapshot.
+            subprocess.run(
+                ['npm', 'run', 'deploy:built', '-w', '@gateia/report'],
+                cwd=checkout, check=True, env=node_env(),
+            )
         finally:
             git(REPO, 'worktree', 'remove', '--force', str(checkout))
     # Follow the release only when the checkout was already on the unmodified base.
@@ -97,7 +110,7 @@ def verify(expected, incoming):
             issue = str(error)
         time.sleep(5)
     raise SystemExit(
-        'Gateia deployment unverified (' + issue + '). Check Vercel and retry this command.'
+        'Benchmark deployment unverified (' + issue + '). Check Cloudflare and retry this command.'
     )
 
 

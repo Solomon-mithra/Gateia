@@ -12,7 +12,7 @@
 
 </div>
 
-**[Small AI model benchmarks](packages/report/README.md)** compare local models across 60 engineering tasks on a 6 GB laptop GPU. The report includes interactive scores, individual answers and downloadable results.
+**[Small Models Benchmark](https://smallmodelsbenchmark.com/)** compares local models across 60 engineering tasks on a 6 GB laptop GPU. The [report](packages/report/README.md) includes interactive scores, individual answers and downloadable results.
 
 ---
 
