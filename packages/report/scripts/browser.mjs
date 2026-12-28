@@ -186,6 +186,15 @@ try {
   }
   for (const width of [1440, 961, 900, 390, 320]) {
     await page.setViewportSize({width,height:810});
+    const header = page.locator('header.mast');
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('header.mast')).backgroundColor==='rgba(0, 0, 0, 0)');
+    assert.equal(await header.evaluate(h=>h.getBoundingClientRect().top),0);
+    assert.equal(await page.locator('.hero').evaluate(h=>h.getBoundingClientRect().top),0);
+    await page.evaluate(()=>window.scrollTo(0,350));
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('header.mast')).backgroundColor==='rgb(255, 255, 255)');
+    assert.equal(await header.evaluate(h=>h.getBoundingClientRect().top),0);
+    await page.evaluate(()=>window.scrollTo(0,0));
     if(width<=960) await page.locator('.mobileMenu').click();
     await page.locator('nav summary').click();
     await fits();
@@ -215,6 +224,7 @@ try {
   }
   if(count) {
     await visit('/methodology/');
+    assert.equal(await page.locator('header.mast').evaluate(h=>getComputedStyle(h).backgroundColor),'rgb(255, 255, 255)');
     await page.keyboard.press('Control+k');
     const input=page.locator('#quick-model');
     await input.fill(snapshot.models[0].tag);

@@ -6,7 +6,7 @@ const path = Astro.url.pathname;
 const symbols = { decisions: Waypoints, design: Workflow, execution: CodeXml, review: ClipboardCheck };
 const notes = { decisions:'26 engineering scenarios', design:'11 architecture memos', execution:'23 coding tasks', review:'4 security fixes' };
 ---
-<header class="mast">
+<header class="mast" data-sky={path === "/" ? "" : undefined}>
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/mark.svg" width="44" height="40" alt=""/><span>Small Models <b>Benchmark</b></span></a>
     <button class="mobileMenu" aria-expanded="false" aria-controls="nav">
@@ -31,7 +31,7 @@ const notes = { decisions:'26 engineering scenarios', design:'11 architecture me
       <a class="mobileData" href="/results.csv" download><Download size={18}/>Download CSV</a>
     </nav>
     <div class="shortcuts">
-      {models.length>0 && <button class="modelJump" title="Find a model (Ctrl or ⌘ K)" aria-label="Search models" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"><Search size={21}/></button>}
+      {models.length>0 && <button class="modelJump" title="Find a model (Ctrl or ⌘ K)" aria-label="Search models" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"><Search size={20}/></button>}
       <a class="download" href="/results.csv" download><Download size={17}/>Download CSV</a>
     </div>
   </div>
@@ -110,12 +110,16 @@ const notes = { decisions:'26 engineering scenarios', design:'11 architecture me
       else findModel();
     }
   });
-  const compare = menu.querySelector('.compare');
-  const board = menu.querySelector('.leaderboard');
-  const table = document.querySelector('.comparison#models');
-  if (compare && board && table) {
+  const sky = document.querySelector('header[data-sky]');
+  if (sky) {
+    const compare = menu.querySelector('.compare');
+    const board = menu.querySelector('.leaderboard')!;
+    const table = document.querySelector('.comparison#models');
     const sync = () => {
+      sky.toggleAttribute('data-scrolled', window.scrollY > 2);
+      if (!compare || !table) return;
       const active = table.getBoundingClientRect().top < window.innerHeight * .45;
+      if (active === compare.hasAttribute('aria-current')) return;
       if (active) { compare.setAttribute('aria-current','location'); board.removeAttribute('aria-current'); }
       else { compare.removeAttribute('aria-current'); board.setAttribute('aria-current','page'); }
     };
@@ -125,36 +129,33 @@ const notes = { decisions:'26 engineering scenarios', design:'11 architecture me
   }
 </script>
 <style>
-  :global(html) {scroll-padding-top:96px}
+  :global(html) {scroll-padding-top:calc(var(--bar) + 16px)}
   :global(body:has(#model-dialog[open])) {overflow:hidden}
   .mast {
-    position:sticky; top:0; z-index:12; color:white; background:#091540;
-    isolation:isolate; --bar:76px; --ice:#c3d8ff;
+    position:sticky;top:0;z-index:12;background:var(--paper);box-shadow:0 1px 0 var(--line);
+    transition:background-color .15s,box-shadow .15s;
   }
-  .mast::before,.mast::after {
-    content:"";position:absolute;inset:0 auto 0 0;width:clamp(270px,29vw,580px);
-    background:url('/contours.svg') 90% 46%/cover no-repeat;
-    z-index:-1;pointer-events:none;opacity:.52;
-    mask-image:linear-gradient(to right,#000 6%,transparent 96%);
+  @media (scripting:enabled) {
+    .mast[data-sky]:not([data-scrolled]) {background:transparent;box-shadow:none}
+    .mast[data-sky]:not([data-scrolled]) .bar {box-shadow:0 1px 0 #20396926}
   }
-  .mast::after {left:auto;right:0;transform:rotate(180deg);background-position:85% 80%}
   .bar,nav,.tab,.shortcuts,.modelJump,.download,.mobileMenu,.dialogBar,.dialogBar button {display:flex;align-items:center}
   .bar {min-height:var(--bar);position:relative;justify-content:space-between;gap:24px}
-  .brand {gap:11px;font:800 21px/.99 var(--heading);letter-spacing:-.03em}
-  .brand img {filter:brightness(0) invert(1);width:42px}
-  .brand b {display:block;color:var(--ice);font-weight:740}
-  .brand:hover,.brand:hover span {color:white}
-  nav {gap:clamp(22px,2.3vw,38px)}
+  .brand {gap:10px;font:800 20px/.99 var(--heading);letter-spacing:-.03em}
+  .brand img {width:40px}
+  .brand b {display:block;font-weight:740}
+  nav {gap:clamp(28px,2.65vw,40px)}
   .tab {
-    position:relative;min-height:var(--bar);font-size:15px;letter-spacing:-.012em;
-    color:#d0dbf6;font-weight:500;gap:5px
+    position:relative;min-height:var(--bar);font-size:15px;letter-spacing:-.02em;
+    color:#233352;font-weight:500;gap:5px;
   }
-  .tab:hover,.tab[aria-current],.tab.current,details[open] .tab {color:white}
-  .tab::after {content:"";position:absolute;bottom:0;inset-inline:0;height:3px;
-    background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+  .tab:hover,.tab[aria-current],.tab.current,details[open] .tab {color:var(--blue)}
+  .tab[aria-current],.tab.current {font-weight:600}
+  .tab::after {content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;
+    background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
   .tab[aria-current]::after,.tab.current::after,details[open] .tab::after {transform:scaleX(1)}
   .tab:not([aria-current]):hover::after {opacity:.6;transform:scaleX(1)}
-  .bar :focus-visible {outline-color:var(--sky);outline-offset:-2px}
+  .bar :focus-visible {outline-color:var(--blue);outline-offset:-2px}
   .sections[open] .categories {
     left:50%;transform:translateX(-50%);width:330px;top:calc(100% - 4px);padding:8px;
     color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 36px #09154020
@@ -166,9 +167,10 @@ const notes = { decisions:'26 engineering scenarios', design:'11 architecture me
   .categories :global(svg:last-child) {margin-left:auto;color:var(--dusk)}
   .shortcuts {gap:13px}
   .modelJump,.dialogBar button {justify-content:center;width:42px;height:42px;border-radius:8px}
-  .modelJump:hover {color:white;background:#ffffff1c}
-  .download {font-weight:600;font-size:14px;gap:9px;padding:10px 15px;background:white;color:var(--ink);border-radius:7px}
-  .download:hover {background:var(--sky);color:var(--ink)}
+  .modelJump:hover {color:var(--blue);background:#1b2cc10d}
+  .download {font-weight:550;font-size:14px;gap:9px;padding:10px 16px;background:var(--ink);color:white;border-radius:10px}
+  .download:hover {background:var(--blue);color:white}
+  .bar .download:focus-visible {outline-offset:3px}
   .mobileMenu,.mobileData {display:none}
   dialog {
     margin:clamp(32px,15vh,150px) auto 0;width:min(540px,100vw - 28px);max-width:none;max-height:78dvh;
@@ -185,27 +187,26 @@ const notes = { decisions:'26 engineering scenarios', design:'11 architecture me
   }
   dialog :global(.matches a) {padding-inline:10px}
   dialog :global(.matches a[aria-selected=true]) {background:var(--wash)}
-  @media(max-width:1120px) {
+  @media(max-width:1160px) {
+    .bar {gap:14px}
     .tab {font-size:14px}
-    .brand {font-size:19px;gap:8px}
-    .brand img {width:36px}
+    .brand {font-size:18px;gap:8px}
+    .brand img {width:35px}
     .shortcuts {gap:7px}
-    .download {font-size:13px}
-    nav {gap:21px}
+    .download {font-size:13px;padding-inline:12px}
+    nav {gap:20px}
   }
   @media(max-width:960px) {
-    .mast {--bar:66px}
-    .mast::after {display:none}
     .bar {gap:12px}
-    .brand {margin-right:auto;font-size:18px}
-    .mobileMenu {display:flex;order:3;gap:10px;color:white;min-height:44px;font-size:14px;font-weight:550}
+    .brand {margin-right:auto}
+    .mobileMenu {display:flex;order:3;gap:10px;min-height:44px;font-size:14px;font-weight:550}
     .mobileMenu i {display:block;position:relative;width:20px;height:14px}
     .mobileMenu i::before,.mobileMenu i::after {content:"";position:absolute;background:currentColor;
       height:2px;left:0;right:0;top:2px;border-radius:2px;transition:transform .18s}
     .mobileMenu i::after {top:10px}
     .mobileMenu[aria-expanded=true] i::before {transform:translateY(4px) rotate(45deg)}
     .mobileMenu[aria-expanded=true] i::after {transform:translateY(-4px) rotate(-45deg)}
-    .shortcuts {padding-right:8px;border-right:1px solid #ffffff38;height:24px}
+    .shortcuts {padding-right:8px;border-right:1px solid #10204a30;height:24px}
     .download {display:none}
     nav {display:none;position:absolute;top:100%;inset-inline:calc(-1 * var(--gutter));max-height:calc(100dvh - var(--bar));
       padding:8px var(--gutter) 20px;background:var(--paper);color:var(--ink);box-shadow:0 14px 24px #09154020;overflow:auto}
