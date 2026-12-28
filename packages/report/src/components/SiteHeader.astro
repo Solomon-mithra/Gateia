@@ -1,0 +1,227 @@
+---
+import { Download, ChevronDown, ArrowUpRight, Search, X, ClipboardCheck, CodeXml, Workflow, Waypoints } from '@lucide/astro';
+import { benchmarks, models } from '../report';
+import ModelFinder from './ModelFinder.astro';
+const path = Astro.url.pathname;
+const symbols = { decisions: Waypoints, design: Workflow, execution: CodeXml, review: ClipboardCheck };
+const notes = { decisions:'26 engineering scenarios', design:'11 architecture memos', execution:'23 coding tasks', review:'4 security fixes' };
+---
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/mark.svg" width="44" height="40" alt=""/><span>Small Models <b>Benchmark</b></span></a>
+    <button class="mobileMenu" aria-expanded="false" aria-controls="nav">
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
+    <nav id="nav" aria-label="Primary">
+      <a class="tab leaderboard" href="/" aria-current={path==='/'?'page':undefined}>Leaderboard</a>
+      <details class="sections popup">
+        <summary class:list={['tab',{current:path.startsWith('/benchmarks/')}]}>Benchmarks <ChevronDown size={15}/></summary>
+        <div class="categories">
+          {benchmarks.map(b=>{
+            const Icon = symbols[b.id];
+            return <a href={'/benchmarks/'+b.id+'/'} aria-current={path==='/benchmarks/'+b.id+'/'?'page':undefined}>
+              <Icon size={21}/><span>{b.name}<small>{notes[b.id]}</small></span><ArrowUpRight size={16}/>
+            </a>
+          })}
+        </div>
+      </details>
+      {models.length>0 && <a class:list={['tab','compare',{current:path.startsWith('/models/')}]} href="/#models">Compare</a>}
+      <a class="tab" href="/methodology/" aria-current={path==='/methodology/'?'page':undefined}>Methodology</a>
+      <a class="tab" href="/about/" aria-current={path==='/about/'?'page':undefined}>About</a>
+      <a class="mobileData" href="/results.csv" download><Download size={18}/>Download CSV</a>
+    </nav>
+    <div class="shortcuts">
+      {models.length>0 && <button class="modelJump" title="Find a model (Ctrl or ⌘ K)" aria-label="Search models" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"><Search size={21}/></button>}
+      <a class="download" href="/results.csv" download><Download size={17}/>Download CSV</a>
+    </div>
+  </div>
+</header>
+{models.length>0 && <dialog aria-labelledby="search-title" id="model-dialog">
+  <div class="dialogBar">
+    <h2 id="search-title">Find a model</h2>
+    <button aria-label="Close model search"><X size={21}/></button>
+  </div>
+  <ModelFinder modal/>
+</dialog>}
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.mobileMenu')!;
+  const menu = document.querySelector('#nav')!;
+  const categories = menu.querySelector('details')!;
+  const popups = document.querySelectorAll<HTMLDetailsElement>('.popup');
+  const desktop = matchMedia('(min-width: 961px)');
+  const jump = document.querySelector<HTMLButtonElement>('.modelJump');
+  const picker = document.querySelector<HTMLDialogElement>('#model-dialog');
+  const inline = document.querySelector<HTMLInputElement>('#find-model');
+  const mobile = (open:boolean) => {
+    menu.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+    if (!open) categories.open=false;
+  };
+  const findModel = () => {
+    if (!picker) return;
+    mobile(false);
+    for (const item of popups) item.open=false;
+    picker.showModal();
+    picker.querySelector('input')?.focus();
+  };
+  if (jump && picker) {
+    jump.onclick = findModel;
+    picker.querySelector('button')!.onclick = () => picker.close();
+    picker.onclick = e => {
+      if (e.target !== picker) return;
+      const r=picker.getBoundingClientRect();
+      if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) picker.close();
+    };
+  }
+  toggle.onclick=()=>mobile(!menu.classList.contains('open'));
+  desktop.onchange=()=>mobile(false);
+  menu.addEventListener('click', e=>{
+    if ((e.target as Element).closest('a')) mobile(false);
+  });
+  const dismiss = (e:Event) => {
+    const target = e.target as Node;
+    popups.forEach(p => { if (!p.contains(target)) p.open=false; });
+    if (!toggle.contains(target) && !menu.contains(target)) mobile(false);
+  };
+  document.addEventListener('click',dismiss);
+  document.addEventListener('focusin',dismiss);
+  document.addEventListener('keydown', e=>{
+    if (picker?.open || e.defaultPrevented) return;
+    if (e.key==='Escape') {
+      const popup = [...popups].find(p=>p.open);
+      if (popup) {
+        popup.open=false;
+        popup.querySelector('summary')?.focus();
+      } else if (menu.classList.contains('open')) {
+        mobile(false);
+        toggle.focus();
+      }
+      return;
+    }
+    if (!picker || e.altKey || e.isComposing) return;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k') {
+      e.preventDefault();
+      findModel();
+    } else if (e.key==='/' && !e.metaKey && !e.ctrlKey && !(e.target as Element).closest('input,textarea,select,[contenteditable]')) {
+      e.preventDefault();
+      if (inline && !inline.disabled) { inline.focus(); inline.select(); inline.click(); }
+      else findModel();
+    }
+  });
+  const compare = menu.querySelector('.compare');
+  const board = menu.querySelector('.leaderboard');
+  const table = document.querySelector('.comparison#models');
+  if (compare && board && table) {
+    const sync = () => {
+      const active = table.getBoundingClientRect().top < window.innerHeight * .45;
+      if (active) { compare.setAttribute('aria-current','location'); board.removeAttribute('aria-current'); }
+      else { compare.removeAttribute('aria-current'); board.setAttribute('aria-current','page'); }
+    };
+    window.addEventListener('resize',sync);
+    window.addEventListener('scroll',sync,{passive:true});
+    sync();
+  }
+</script>
+<style>
+  :global(html) {scroll-padding-top:96px}
+  :global(body:has(#model-dialog[open])) {overflow:hidden}
+  .mast {
+    position:sticky; top:0; z-index:12; color:white; background:#091540;
+    isolation:isolate; --bar:76px; --ice:#c3d8ff;
+  }
+  .mast::before,.mast::after {
+    content:"";position:absolute;inset:0 auto 0 0;width:clamp(270px,29vw,580px);
+    background:url('/contours.svg') 90% 46%/cover no-repeat;
+    z-index:-1;pointer-events:none;opacity:.52;
+    mask-image:linear-gradient(to right,#000 6%,transparent 96%);
+  }
+  .mast::after {left:auto;right:0;transform:rotate(180deg);background-position:85% 80%}
+  .bar,nav,.tab,.shortcuts,.modelJump,.download,.mobileMenu,.dialogBar,.dialogBar button {display:flex;align-items:center}
+  .bar {min-height:var(--bar);position:relative;justify-content:space-between;gap:24px}
+  .brand {gap:11px;font:800 21px/.99 var(--heading);letter-spacing:-.03em}
+  .brand img {filter:brightness(0) invert(1);width:42px}
+  .brand b {display:block;color:var(--ice);font-weight:740}
+  .brand:hover,.brand:hover span {color:white}
+  nav {gap:clamp(22px,2.3vw,38px)}
+  .tab {
+    position:relative;min-height:var(--bar);font-size:15px;letter-spacing:-.012em;
+    color:#d0dbf6;font-weight:500;gap:5px
+  }
+  .tab:hover,.tab[aria-current],.tab.current,details[open] .tab {color:white}
+  .tab::after {content:"";position:absolute;bottom:0;inset-inline:0;height:3px;
+    background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+  .tab[aria-current]::after,.tab.current::after,details[open] .tab::after {transform:scaleX(1)}
+  .tab:not([aria-current]):hover::after {opacity:.6;transform:scaleX(1)}
+  .bar :focus-visible {outline-color:var(--sky);outline-offset:-2px}
+  .sections[open] .categories {
+    left:50%;transform:translateX(-50%);width:330px;top:calc(100% - 4px);padding:8px;
+    color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 36px #09154020
+  }
+  .categories a {justify-content:flex-start;gap:15px;font-size:16px;font-weight:620;padding:12px 15px;line-height:1.3}
+  .categories a:hover,.categories a:focus-visible {background:var(--wash)}
+  .categories small {display:block;margin-top:3px;color:var(--dusk);font-size:13px;font-weight:420}
+  .categories :global(svg) {color:var(--blue)}
+  .categories :global(svg:last-child) {margin-left:auto;color:var(--dusk)}
+  .shortcuts {gap:13px}
+  .modelJump,.dialogBar button {justify-content:center;width:42px;height:42px;border-radius:8px}
+  .modelJump:hover {color:white;background:#ffffff1c}
+  .download {font-weight:600;font-size:14px;gap:9px;padding:10px 15px;background:white;color:var(--ink);border-radius:7px}
+  .download:hover {background:var(--sky);color:var(--ink)}
+  .mobileMenu,.mobileData {display:none}
+  dialog {
+    margin:clamp(32px,15vh,150px) auto 0;width:min(540px,100vw - 28px);max-width:none;max-height:78dvh;
+    color:var(--ink);border:none;border-radius:16px;padding:18px 20px 14px;box-shadow:0 24px 72px #06102e30;
+  }
+  dialog::backdrop {background:#05123480;backdrop-filter:blur(4px)}
+  .dialogBar {justify-content:space-between;margin-bottom:12px}
+  .dialogBar h2 {font-size:24px}
+  .dialogBar button {margin-right:-8px}
+  .dialogBar button:hover {background:var(--wash)}
+  dialog :global(.finder) {margin-bottom:0}
+  dialog :global(.matches) {
+    position:static;border:0;padding:6px 0 0;box-shadow:none;max-height:min(50dvh,370px);border-radius:0;
+  }
+  dialog :global(.matches a) {padding-inline:10px}
+  dialog :global(.matches a[aria-selected=true]) {background:var(--wash)}
+  @media(max-width:1120px) {
+    .tab {font-size:14px}
+    .brand {font-size:19px;gap:8px}
+    .brand img {width:36px}
+    .shortcuts {gap:7px}
+    .download {font-size:13px}
+    nav {gap:21px}
+  }
+  @media(max-width:960px) {
+    .mast {--bar:66px}
+    .mast::after {display:none}
+    .bar {gap:12px}
+    .brand {margin-right:auto;font-size:18px}
+    .mobileMenu {display:flex;order:3;gap:10px;color:white;min-height:44px;font-size:14px;font-weight:550}
+    .mobileMenu i {display:block;position:relative;width:20px;height:14px}
+    .mobileMenu i::before,.mobileMenu i::after {content:"";position:absolute;background:currentColor;
+      height:2px;left:0;right:0;top:2px;border-radius:2px;transition:transform .18s}
+    .mobileMenu i::after {top:10px}
+    .mobileMenu[aria-expanded=true] i::before {transform:translateY(4px) rotate(45deg)}
+    .mobileMenu[aria-expanded=true] i::after {transform:translateY(-4px) rotate(-45deg)}
+    .shortcuts {padding-right:8px;border-right:1px solid #ffffff38;height:24px}
+    .download {display:none}
+    nav {display:none;position:absolute;top:100%;inset-inline:calc(-1 * var(--gutter));max-height:calc(100dvh - var(--bar));
+      padding:8px var(--gutter) 20px;background:var(--paper);color:var(--ink);box-shadow:0 14px 24px #09154020;overflow:auto}
+    nav.open {display:block}
+    .tab {min-height:49px;justify-content:space-between;font-size:16px;font-weight:550;color:var(--ink);border-bottom:1px solid var(--line)}
+    .tab::after {display:none}
+    .tab:hover,.tab.current,.tab[aria-current],details[open] .tab {color:var(--blue)}
+    .sections[open] .categories {position:static;transform:none;width:100%;min-width:0;padding:5px 0;background:var(--mist);border:0;box-shadow:none}
+    .categories a {padding:11px;font-size:15px}
+    .mobileData {display:flex;align-items:center;gap:10px;color:var(--blue);font-size:15px;font-weight:600;padding:18px 0 3px}
+  }
+  @media(max-width:380px) {
+    .bar {gap:9px}
+    .brand {font-size:16px;gap:6px}
+    .brand img {width:31px}
+    .shortcuts {padding-right:5px}
+    .mobileMenu {gap:7px}
+  }
+</style>

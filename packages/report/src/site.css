@@ -23,18 +23,16 @@ button { background:none; padding:0; border:0 }
 a:hover,summary:hover,button:hover,.active,[aria-current=page] { color:var(--blue) }
 button:active,.download:active { transform:scale(.97) }
 :focus-visible { outline:3px solid var(--cornflower); outline-offset:3px }
-[hidden],.mobileMenu {display:none!important}
-.skip { position:absolute; z-index:10; top:-100px; background:var(--paper); padding:10px }
+[hidden] {display:none!important}
+.skip { position:fixed; z-index:30; top:-100px; background:var(--paper); padding:10px }
 .skip:focus { top:0 }
 .wrap { width:min(1280px,100% - 2 * var(--gutter)); margin:auto }
-.top,nav,summary,.brand,.download,.facts,.facts span,footer .wrap,footer a,
+summary,.brand,.facts,.facts span,footer .wrap,footer a,
 .tools,.controls,.switch,.model,.chart h3 a,.tools a,th button,.filters button {display:flex;align-items:center}
-.top { height:76px; gap:clamp(36px,5vw,80px); position:relative; z-index:5 }
 .brand {font:800 clamp(20px,1.65vw,24px)/1 var(--heading);letter-spacing:-.035em;gap:9px;flex-shrink:0}
 .brand b {color:var(--blue);font-weight:inherit}
 .brand img {width:32px;height:auto}
 .brand:hover span {color:var(--blue)}
-.top .download {white-space:nowrap}
 .hero h1 {text-wrap:balance}
 .hero h1 span:last-child {color:var(--blue)}
 .hero p a {text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-color:var(--cornflower)}
@@ -43,26 +41,11 @@ button:active,.download:active { transform:scale(.97) }
 .finder kbd {display:grid;place-items:center;min-width:25px;height:25px;border:1px solid var(--line);
   background:var(--mist);border-radius:5px;font:500 14px/1 'Geist Variable',sans-serif}
 .finder:focus-within kbd {visibility:hidden}
-@media(max-width:980px) {
-  .top .brand b {display:block}
-  .top .brand {font-size:19px;line-height:1.03}
-}
-@media(max-width:540px) {
-  .download span {display:none}
-  .top .download,.top .mobileMenu {width:42px;height:42px;justify-content:center;padding:0}
-  .top .brand {font-size:18px}
-  .top .brand img {width:32px}
-  .top .download svg {width:19px;height:19px}
-}
 @media(hover:none), (max-width:720px) { .finder kbd {display:none} }
-nav { gap:clamp(22px,2.6vw,44px); font-size:15px; font-weight:500 }
-nav a,nav summary {padding-block:12px}
 summary { list-style:none; gap:6px }
 summary::-webkit-details-marker {display:none}
 summary svg:last-child {transition:transform .18s}
 details[open]>summary svg:last-child {transform:rotate(180deg)}
-.download { margin-left:auto; padding:11px 18px; gap:9px; background:var(--blue); color:var(--paper); font-size:14px; font-weight:550; border-radius:7px }
-.download:hover {color:var(--paper); background:var(--ink)}
 .popup { position:relative }
 .popup[open]>div { position:absolute; z-index:4; top:calc(100% + 6px); background:var(--paper); min-width:214px; border-radius:12px; padding:8px; box-shadow:0 5px 32px #09154024 } /* taste-skill-ignore: floating menu */
 .popup a,.popup label,.popup button { display:flex; align-items:center; padding:10px; gap:9px; border-radius:6px }
@@ -144,9 +127,6 @@ footer .brand {margin-right:auto;font-size:20px}
   .facts {gap:18px}
 }
 @media (max-width:980px) {
-  .top {gap:25px}
-  nav {gap:18px;font-size:14px}
-  .download {padding:10px 13px}
   .chart {padding-inline:14px}
   .chart h3 {font-size:20px}
   .chart p {min-height:35px;margin-bottom:7px}
@@ -167,13 +147,8 @@ footer .brand {margin-right:auto;font-size:20px}
   td small {font-size:13px;display:block}
 }
 @media (max-width:800px) {
-  .top {height:66px;gap:18px}
   .brand {font-size:20px}
   .brand img {width:30px}
-  .mobileMenu {display:flex!important;order:3; align-items:center; height:42px }
-  nav {display:none;position:absolute;top:100%;left:calc(-1 * var(--gutter)); width:100vw; padding:8px var(--gutter) 18px;background:var(--paper); box-shadow:0 14px 16px #0915400d} /* taste-skill-ignore: floating menu */
-  nav.open {display:grid;gap:0;font-size:16px}
-  nav .popup[open]>div {position:static;background:var(--mist);box-shadow:none} /* taste-skill-ignore: floating menu */
   .hero h1 {font-size:4.75vw}
   .tools {margin-bottom:20px}
   .chart h3 a {gap:6px}
@@ -184,10 +159,8 @@ footer .brand {margin-right:auto;font-size:20px}
 }
 @media (max-width:720px) {
   :root {--gutter:20px}
-  .top {gap:14px}
   .brand {font-size:18px;gap:7px}
   .brand img {width:27px}
-  .download {font-size:13px;gap:6px;padding:10px 12px}
   .hero .wrap {padding:32px 0 clamp(155px,39vw,225px)}
   .scene {inset:auto 0 0;height:clamp(160px,40vw,240px);mask-image:linear-gradient(to bottom,transparent,black 45%)} /* taste-skill-ignore: photo edge mask */
   .scene img {object-position:50% 74%}
@@ -219,7 +192,6 @@ footer .brand {margin-right:auto;font-size:20px}
   .filters summary svg:last-child,.facts svg {display:none}
   .switch button {padding-inline:7px}
   .facts {gap:8px}
-  .download {padding-inline:8px}
 }
 
 @media(prefers-reduced-motion:no-preference) {
@@ -257,7 +229,7 @@ figure img {width:100%;object-fit:cover;aspect-ratio:3/1;object-position:center 
 figcaption {font-size:14px;color:var(--dusk);margin-top:10px}
 figcaption a {text-decoration:underline}
 .evidence {gap:6%;grid-template-columns:minmax(310px,32%) minmax(0,1fr);padding-bottom:90px}
-.evidence aside {align-self:start;position:sticky;top:28px}
+.evidence aside {align-self:start;position:sticky;top:100px}
 .evidence h2 {margin-bottom:20px}
 .evidence .tools h2 {margin-bottom:0}
 .modelLink {font-size:15px;padding:13px 12px;border-radius:6px}
@@ -315,10 +287,10 @@ th[aria-sort] .sorted {display:block}
 .searchBox:focus-within { border-color:var(--blue); box-shadow:0 0 0 3px var(--wash) }
 .searchBox input { height:auto; width:100%; min-width:0; background:none; border:none; padding:13px 0; color:var(--ink); outline:none }
 .searchBox input::placeholder { color:var(--dusk); opacity:.85 }
-#matches { position:absolute; inset:calc(100% + 6px) 0 auto; max-height:min(48vh,390px); overflow-y:auto; padding:6px; background:var(--paper); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 28px #09154014 }
-#matches a { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:11px 12px; border-radius:6px }
-#matches a:hover,#matches [aria-selected=true] { background:var(--mist); color:var(--blue) }
-#matches p { padding:12px; color:var(--dusk) }
+.matches { position:absolute; inset:calc(100% + 6px) 0 auto; max-height:min(48vh,390px); overflow-y:auto; padding:6px; background:var(--paper); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 28px #09154014 }
+.matches a { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:11px 12px; border-radius:6px }
+.matches a:hover,.matches [aria-selected=true] { background:var(--mist); color:var(--blue) }
+.matches p { padding:12px; color:var(--dusk) }
 .tableSearch { display:flex; align-items:center; gap:15px; margin-bottom:18px; color:var(--dusk); font-size:14px }
 .tableSearch .searchBox { width:min(100%,350px) }
 .tableSearch input { padding:9px 0 }

@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro';
 import ModelLabel from '../components/Model.astro';
 import Chart from '../components/Chart.astro';
+import ModelFinder from '../components/ModelFinder.astro';
 import { benchmarks, models, score } from '../report';
 import { Cpu, Layers, ArrowDownUp, ArrowDown, ChevronDown, SlidersHorizontal, ArrowRight, Check, Search } from '@lucide/astro';
 const metrics = benchmarks;
@@ -21,15 +22,7 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
     </div>
   </section>
   <div class="wrap report">
-    <div class="finder" hidden={!models.length}>
-      <label class="searchBox"><Search size={19}/><input id="find-model" type="search" autocomplete="off" placeholder="Search by model or provider" aria-label="Find a model" aria-controls="matches" aria-expanded="false" role="combobox" aria-autocomplete="list" disabled={!models.length}/><kbd aria-hidden="true">/</kbd></label>
-      <div id="matches" role="listbox" aria-label="Model matches" hidden>
-        {models.map(m=><a id={'match-'+m.id} data-query={[m.name,m.provider,m.tag].join(' ')} role="option" tabindex="-1" aria-selected="false" href={'/models/'+m.id+'/'}>
-          <ModelLabel model={m} version/><ArrowRight size={16}/>
-        </a>)}
-        <p role="status" hidden>No matching models</p>
-      </div>
-    </div>
+    <ModelFinder/>
     <div class="tools">
       <h2>Benchmark results</h2>
       <div class="controls" data-ui hidden={!models.length}>
@@ -96,59 +89,13 @@ const comparison = [...models].sort((a,b)=>b.decisions-a.decisions);
   </div>
 </Layout>
 <script>
+  import { matchesQuery } from '../search';
   const root = document.querySelector('.report')!;
   const modes = root.querySelectorAll<HTMLButtonElement>('.units button');
   modes.forEach(button => button.onclick = () => {
     modes.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
     root.classList.toggle('showPoints', button.value==='points');
   });
-  const finder = root.querySelector<HTMLElement>('.finder')!;
-  const field = finder.querySelector('input')!;
-  const matches = finder.querySelector<HTMLElement>('#matches')!;
-  const links = [...matches.querySelectorAll('a')];
-  const matchesQuery = (el: HTMLElement, value: string) => value.trim().toLowerCase().split(/\s+/)
-    .every(word => el.dataset.query!.toLowerCase().includes(word));
-  let active: HTMLAnchorElement | undefined;
-  function highlight(link?: HTMLAnchorElement) {
-    active?.setAttribute('aria-selected','false');
-    active = link;
-    if (!link) return field.removeAttribute('aria-activedescendant');
-    link.setAttribute('aria-selected','true');
-    field.setAttribute('aria-activedescendant',link.id);
-    link.scrollIntoView({block:'nearest'});
-  }
-  function popup(open: boolean) {
-    matches.hidden = !open;
-    field.setAttribute('aria-expanded',String(open));
-    highlight();
-    if (!open) return;
-    links.forEach(link => link.hidden = !matchesQuery(link,field.value));
-    matches.querySelector('p')!.hidden = links.some(l=>!l.hidden);
-    matches.scrollTop = 0;
-  }
-  document.addEventListener('keydown', e => {
-    if (e.key !== '/' || e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || field.disabled) return;
-    if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]')) return;
-    e.preventDefault();
-    field.focus();
-    field.select();
-    popup(true);
-  });
-  field.onfocus = field.onclick = field.oninput = () => popup(true);
-  field.onkeydown = e => {
-    if (e.key==='Escape') { e.preventDefault(); popup(false); return; }
-    if (e.key==='Tab') return popup(false);
-    if (!['ArrowDown','ArrowUp','Enter'].includes(e.key)) return;
-    e.preventDefault();
-    if (matches.hidden) popup(true);
-    const visible = links.filter(l=>!l.hidden);
-    if (!visible.length) return;
-    if (e.key==='Enter') return (active ?? visible[0]).click();
-    const step = e.key==='ArrowDown' ? 1 : -1;
-    const pos = active ? visible.indexOf(active) : step===1 ? -1 : 0;
-    highlight(visible[(pos + step + visible.length) % visible.length]);
-  };
-  document.addEventListener('pointerdown', e => { if (!finder.contains(e.target as Node)) popup(false); });
   const tableField = root.querySelector<HTMLInputElement>('#compare-models')!;
   const more = root.querySelector<HTMLButtonElement>('#more-models')!;
   const charts = [...root.querySelectorAll<HTMLElement>('.chart')];

@@ -1,0 +1,65 @@
+---
+import { Search, ArrowRight } from '@lucide/astro';
+import { models } from '../report';
+import ModelLabel from './Model.astro';
+interface Props { modal?: boolean }
+const { modal=false } = Astro.props;
+const id = modal ? 'quick-model' : 'find-model';
+const listId = modal ? 'quick-matches' : 'matches';
+---
+<div class="finder" hidden={!models.length}>
+  <label class="searchBox"><Search size={19}/><input id={id} type="search" placeholder="Search by model or provider" autocomplete="off" aria-label="Find a model" aria-controls={listId} aria-expanded="false" role="combobox" aria-autocomplete="list" disabled={!models.length}/>{!modal && <kbd aria-hidden="true">/</kbd>}</label>
+  <div class="matches" id={listId} role="listbox" aria-label="Model matches" hidden>
+    {models.map(m=><a id={listId+'-'+m.id} data-query={[m.name,m.provider,m.tag].join(' ')} role="option" tabindex="-1" aria-selected="false" href={'/models/'+m.id+'/'}>
+      <ModelLabel model={m} version/><ArrowRight size={16}/>
+    </a>)}
+    <p role="status" hidden>No matching models</p>
+  </div>
+</div>
+<script>
+  import { matchesQuery } from '../search';
+  for (const finder of document.querySelectorAll<HTMLElement>('.finder')) {
+    const modal = finder.closest('dialog');
+    const field = finder.querySelector('input')!;
+    const matches = finder.querySelector<HTMLElement>('.matches')!;
+    const links = [...matches.querySelectorAll('a')];
+    let active: HTMLAnchorElement | undefined;
+    function highlight(link?: HTMLAnchorElement) {
+      active?.setAttribute('aria-selected','false');
+      active = link;
+      if (!link) return field.removeAttribute('aria-activedescendant');
+      link.setAttribute('aria-selected','true');
+      field.setAttribute('aria-activedescendant',link.id);
+      link.scrollIntoView({block:'nearest'});
+    }
+    function popup(open: boolean) {
+      matches.hidden = !open;
+      field.setAttribute('aria-expanded',String(open));
+      highlight();
+      if (!open) return;
+      links.forEach(link => link.hidden = !matchesQuery(link,field.value));
+      matches.querySelector('p')!.hidden = links.some(l=>!l.hidden);
+      matches.scrollTop = 0;
+    }
+    field.onfocus = field.onclick = field.oninput = () => popup(true);
+    field.onkeydown = e => {
+      if (modal && (e.key==='Escape' || e.key==='Tab')) return;
+      if (e.key==='Escape') { e.preventDefault(); popup(false); return; }
+      if (e.key==='Tab') return popup(false);
+      if (!['ArrowDown','ArrowUp','Enter'].includes(e.key)) return;
+      e.preventDefault();
+      if (matches.hidden) popup(true);
+      const visible = links.filter(l=>!l.hidden);
+      if (!visible.length) return;
+      if (e.key==='Enter') return (active ?? visible[0]).click();
+      const step = e.key==='ArrowDown' ? 1 : -1;
+      const pos = active ? visible.indexOf(active) : step===1 ? -1 : 0;
+      highlight(visible[(pos + step + visible.length) % visible.length]);
+    };
+    if (!modal) {
+      document.addEventListener('pointerdown', e => { if (!finder.contains(e.target as Node)) popup(false); });
+    } else {
+      modal.onclose = () => { field.value=''; popup(false); };
+    }
+  }
+</script>

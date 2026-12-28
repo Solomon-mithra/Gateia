@@ -184,6 +184,49 @@ try {
   await page.locator("#direction").click();
   assert.equal(Number(await speed()),Math.min(...snapshot.models.map(m=>m.speed)));
   }
+  for (const width of [1440, 961, 900, 390, 320]) {
+    await page.setViewportSize({width,height:810});
+    if(width<=960) await page.locator('.mobileMenu').click();
+    await page.locator('nav summary').click();
+    await fits();
+    assert.equal(await page.locator('nav .categories a:visible').count(), 4);
+    if(process.env.REPORT_SHOTS && [390,1440].includes(width)) {
+      await page.screenshot({path:process.env.REPORT_SHOTS+'/menu-'+width+'.jpg'});
+    }
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('nav .categories').isVisible(),false);
+    if(width<=960) {
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('nav').isVisible(),false);
+    }
+    if(count) {
+      await page.locator('.modelJump').click();
+      const field = page.locator('#quick-model');
+      assert.equal(await field.evaluate(el=>el===document.activeElement),true);
+      assert.equal(await page.locator('#quick-matches a:visible').count(),count);
+      if(process.env.REPORT_SHOTS && [390,1440].includes(width)) {
+        await page.screenshot({path:process.env.REPORT_SHOTS+'/find-'+width+'.jpg'});
+      }
+      await field.fill('zzz-no-match');
+      assert.ok(await page.locator('#quick-matches p').isVisible());
+      await page.getByRole('button',{name:'Close model search'}).click();
+      assert.equal(await page.locator('dialog').isVisible(),false);
+    }
+  }
+  if(count) {
+    await visit('/methodology/');
+    await page.keyboard.press('Control+k');
+    const input=page.locator('#quick-model');
+    await input.fill(snapshot.models[0].tag);
+    await input.press('ArrowDown');
+    await input.press('Enter');
+    await page.waitForURL('**/models/'+snapshot.models[0].id+'/');
+    await page.locator('.mobileMenu').click();
+    await page.locator('nav .compare').click();
+    await page.waitForURL('**/#models');
+    assert.ok(await page.locator('#models').evaluate(el=>el.getBoundingClientRect().top>=65 && el.getBoundingClientRect().top<window.innerHeight));
+    await visit('/');
+  }
   await page.locator('.mobileMenu').click();
   await page.locator('nav summary').click();
   await page.getByRole('link',{name:'Decisions',exact:true}).first().click();
